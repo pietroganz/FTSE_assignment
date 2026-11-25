@@ -1,0 +1,18 @@
+# Dati originali conservati in locale
+/data/raw/
+
+# File temporanei di Office e del sistema operativo
+~$*
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Ambienti locali, cache e file di sessione
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Ruserdata/
