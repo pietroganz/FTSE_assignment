@@ -1,0 +1,46 @@
+{
+  "python": "3.14.5",
+  "packages": {
+    "arch": "9.0.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.9"
+  },
+  "script_sha256": "4d953e73b5a728a2a80dd21690b9399b951d7f65832be43a10b80f1ca41a6019",
+  "input_sha256": {
+    "safran_daily.csv": "8621ba97d4d82fa5e2bd55d84d30bf7073b023d3c508e084b4d450cb6efa2677",
+    "safran_weekly.csv": "bbb34db86496f5e2153a5286b69329a107d836046ad48bf8036f30ab4c15bac1"
+  },
+  "training_rule": "floor(2*n/3), after exclusion of the single initial missing daily return",
+  "holdout_return_values_parsed": false,
+  "holdout_used_for_estimation_or_diagnostics": false,
+  "scale": 100.0,
+  "optimizer_options": {
+    "maxiter": 2000,
+    "ftol": 1e-10
+  },
+  "predefined_diagnostic_lags": {
+    "daily": [
+      5,
+      10,
+      20
+    ],
+    "weekly": [
+      4,
+      8,
+      12
+    ]
+  },
+  "predefined_acf_lags": {
+    "daily": 40,
+    "weekly": 26
+  },
+  "references": {
+    "arch_fit": "https://arch.readthedocs.io/en/stable/univariate/generated/generated/arch.univariate.base.ARCHModel.fit.html",
+    "arch_initialization": "https://arch.readthedocs.io/en/stable/_modules/arch/univariate/volatility.html",
+    "ljung_box": "https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html",
+    "arch_lm": "https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_arch.html"
+  }
+}
