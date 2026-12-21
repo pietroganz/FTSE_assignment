@@ -1,0 +1,123 @@
+{
+  "python": "3.14.5",
+  "packages": {
+    "arch": "9.0.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.9"
+  },
+  "source_sha256": {
+    "results/part2/comparison/daily/acf.csv": "b57d7073f0705f08dcbf0b05765462966123c6f459547a591d14d36c7752af99",
+    "results/part2/comparison/daily/engle_ng_coefficients.csv": "2f201d5920a48fcf3ac387bfabb5603dcdfdad610fc824fed6fa843cf3c00189",
+    "results/part2/comparison/daily/engle_ng_tests.csv": "ade5c4b72ba1bf1b803447fae01941411325be799bd84e7c4fe845145e0d3488",
+    "results/part2/comparison/daily/fitted_paths.csv": "6cfd393dde87847a3a4c83c7813dfa5ebd09c015d84f432a3b3442ff5ac704ea",
+    "results/part2/comparison/daily/model_comparison.csv": "850239c3ec742865c89b2dad601e7c90ee05456bdee50b006b29aa02b27b65db",
+    "results/part2/comparison/daily/models.json": "f137a21262d35ee1c8720038e348f092f2519cacc1465bae812315cd69f2a8c3",
+    "results/part2/comparison/daily/nic_bins.csv": "944a0ac4e8feefc718b41dcf1a58d9735137fec7ce1e452d20de4aefa37d17a4",
+    "results/part2/comparison/daily/nic_distances.csv": "a5d8af5f2cad6408a311c382d70665f11bb1c37b76b782d6027a861c91947196",
+    "results/part2/comparison/daily/optimizer_attempts.json": "01551c9bcd253f2524c05719c77db1286ada9346b47b5f88eefa04bbd49b37ec",
+    "results/part2/comparison/daily/parameters.csv": "3407e71433bd9c2b14a088404a85d474ef5eacd356e5624ac915641daf7c682d",
+    "results/part2/comparison/daily/residual_distribution.csv": "28d8cbaac5d0edce1a110bf0c7edd4d473022e8e1363843517f2c779a296e4cf",
+    "results/part2/comparison/daily/residual_tests.csv": "e9e689beb71b67dd264c48883f4da8186a2e9f9e07afe7cff275a5ea1b7a89fb",
+    "results/part2/comparison/daily/simulation_statistics.csv": "e654581f82e3f18c7597f119c5ae10058d0df2d3d2c96dc9900d17068b6a8b66",
+    "results/part2/comparison/daily/stylized_facts.csv": "cac1ad17da7415765cd94d1db9a06c43e6741185a1ae7cb08f42aa4ddf182b57",
+    "results/part2/comparison/daily/verification.json": "00f7a82e6db0e154600fa6ecaf4713f466648f1bf665f65373d0222db3bf4660",
+    "results/part2/comparison/execution_audit.json": "b0788e295d2a38619fcdda542d75680c5433396379924560494fc3681d315ba1",
+    "results/part2/comparison/manifest.json": "dd7af21fec5a3b7aa5c7140196340902e4d8529f5eb0ec56258901a455101230",
+    "results/part2/comparison/numerical_report.md": "4b9b62d2acdbce330fde9287165e19a56ed2772308be2b7fd4bba46f94b85329",
+    "results/part2/comparison/summary.md": "0a2ede1473b379f403a961347fb3f89c65720e4b5cdd04c9fb5a4804674b9eaa",
+    "results/part2/comparison/validation.json": "d1444383de3d8beeb42fac5667b68bc550c6b1615861269d5a35f365a48091a3",
+    "results/part2/comparison/weekly/acf.csv": "fe2dba546f3ef0690762b6294445727312ba4c47e9a7ce143f8326355abe7425",
+    "results/part2/comparison/weekly/engle_ng_coefficients.csv": "14917d0eb3782a139461671dba799bc87566f7ea8073c5c8a75c9d2b4eb84d08",
+    "results/part2/comparison/weekly/engle_ng_tests.csv": "189e2c75892286fd54ec92e0ef27b53ef609390ef8591fa30bf07913eaf4692e",
+    "results/part2/comparison/weekly/fitted_paths.csv": "97d59cc86016560452fd330df8affe478a4459773927e369c211bb7ea163571b",
+    "results/part2/comparison/weekly/model_comparison.csv": "8a1584b6a1ec0a38d891ad8a818066fbc9a18871bc15126c9526908381a86dc7",
+    "results/part2/comparison/weekly/models.json": "aef9bf47a36e7b991fc8c917bb2a662d058ae5c3b000dc2e94e9a1a61dd5f41b",
+    "results/part2/comparison/weekly/nic_bins.csv": "a72de3b484133b1737cc737cfe628319bfecca9655a613a2c91e9bc5469de291",
+    "results/part2/comparison/weekly/nic_distances.csv": "84664361bc23da14ba28853075084d58e331f327230c8792b4e409c371ca18f8",
+    "results/part2/comparison/weekly/optimizer_attempts.json": "15e22cf99fc6a8f9a53341f3b406bf91887cac957cce90b9dfcea346d46a5609",
+    "results/part2/comparison/weekly/parameters.csv": "c701a4f321e3e14c0cff177a2ce115d6ddbd4e77f7483d003a622d2ce2772847",
+    "results/part2/comparison/weekly/residual_distribution.csv": "d4a9d9c92a545538fa97bc8024f92d782dd2e207152e1150721ab1a21c2163ce",
+    "results/part2/comparison/weekly/residual_tests.csv": "922582ba00b168203ba69d3925623934b72bc7444d06f0a1d44e69c6a42a536c",
+    "results/part2/comparison/weekly/simulation_statistics.csv": "ffef494c5fc5eb33691f68b97a1b5ca9399a23db35952e6201f1a386d9d74046",
+    "results/part2/comparison/weekly/stylized_facts.csv": "77b7aafc1996f041cee8418199b235aa821cfac3a8c3a9a311e4d45c1bb45303",
+    "results/part2/comparison/weekly/verification.json": "ab6f8c2d1ec450cfeb4f965e88a0e0c42c400ee012978d182c1b5a4ed0a2c4b9",
+    "results/part2/daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "results/part2/daily/nic/bins.csv": "7d7476f6cb37939073bf7dc8e832add0021747fe7d1c027cd8d832f78279e398",
+    "results/part2/daily/nic/pairs.csv": "94bfcd83b5d23d711b8fadbfdecb301879374f1941686117a4d0e9b6a7c432ea",
+    "results/part2/daily/nic/summary.json": "ce48e8a40b038b9491ea6ff8143a3bb170b976df2278a43ac4b96dd54074040e",
+    "results/part2/daily/parameters.csv": "db6907bbb075c09e0f7e56d65fe8c09745a54daae069defa521cf8cb38f172a1",
+    "results/part2/daily/training_fitted.csv": "f41ea3d9415a7b425ee9baaa52c1116a392203c082a579d1a98072b770eac280",
+    "results/part2/nic_manifest.json": "4044efb0b6129e1b6ae398359ba1bcb7f16defff6a1eb87209bfc70897f8b2a0",
+    "results/part2/run_manifest.json": "d50d57fb994bb56802e975d95c3d3f403ba8854e86a8023efb49519ad0b0c154",
+    "results/part2/weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "results/part2/weekly/nic/bins.csv": "9b2706193d49520e01421ba1defd75f01f21a3103c30a2e55aa19aee7fa7fb49",
+    "results/part2/weekly/nic/pairs.csv": "992960802f44e9ed881d24ae183a346625440e3759068b0cb710bbe2f6aeba47",
+    "results/part2/weekly/nic/summary.json": "6a3c2fe951e4d3aad7284317cdf7f25564f12df745e58e0b976369c433ede9d2",
+    "results/part2/weekly/parameters.csv": "6a151395ef73b03a156eed8b367636efb2ba323a74359eb2adda1872abfc205e",
+    "results/part2/weekly/training_fitted.csv": "fd24000401c26f315f22e673472346fc4e93901e8ec893e48fa50087ed0c6a91"
+  },
+  "code_sha256": {
+    "scripts/finalize_part2_models.py": "a8d9d935493ac8f0f6142aeef5962b84d5a50d3d3460947adedd18ec243c2c98",
+    "scripts/part2_student_models.py": "18647b7a4a4889ffb31469e14e02917e31b516416a906d128d784ba0f64fb1fc",
+    "scripts/part2_volatility_models.py": "7eeb5dbdd8a96fe737cc75537fef136e76f714183af4c68eac41f604afa9fcdc",
+    "scripts/compare_part2_models.py": "4337db9e1d668fcf3ee7b6a2e4decd3e8c91310f095fbb63e72f1b67e963b369",
+    "scripts/part2_news_impact.py": "baddd9b661105ae3f43b59e3bdbb5e7ad8aae633e33c06d0f3850d47c93cc5ae",
+    "scripts/fit_part2_garch.py": "4d953e73b5a728a2a80dd21690b9399b951d7f65832be43a10b80f1ca41a6019"
+  },
+  "models": {
+    "daily": [
+      "GARCH",
+      "IGARCH",
+      "GJR",
+      "EGARCH",
+      "GJR-t",
+      "EGARCH-t"
+    ],
+    "weekly": [
+      "GARCH",
+      "IGARCH",
+      "GJR",
+      "EGARCH",
+      "GARCH-t",
+      "IGARCH-t",
+      "GJR-t",
+      "EGARCH-t"
+    ]
+  },
+  "new_models_estimated": 6,
+  "Gaussian_models_refitted": 0,
+  "diagnostic_horizons": {
+    "daily": [
+      5,
+      10,
+      20
+    ],
+    "weekly": [
+      4,
+      8,
+      12
+    ]
+  },
+  "simulation_seed": 20261221,
+  "simulations": 500,
+  "warmup": 3000,
+  "previous_inputs_unchanged": true,
+  "holdout_read_or_used": false,
+  "runtime_guard": {
+    "original_data_opens_blocked": true,
+    "previous_result_figure_writes_blocked": true
+  },
+  "student_nu_library_bounds": [
+    2.05,
+    500.0
+  ],
+  "references": {
+    "arch standardized Student distribution and likelihood": "https://arch.readthedocs.io/en/stable/univariate/generated/arch.univariate.StudentsT.html",
+    "arch distribution source and bounds": "https://arch.readthedocs.io/en/stable/_modules/arch/univariate/distribution.html",
+    "Malmsten (2004), chapter 1, moment structure of EGARCH": "https://ex.hhs.se/dissertations/221229-FULLTEXT01.pdf",
+    "statsmodels Bartlett HAC convention": "https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_hac.html"
+  }
+}

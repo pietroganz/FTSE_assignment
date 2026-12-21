@@ -579,3 +579,192 @@ AI opened the official `arch` EGARCH documentation, the original Engle-Ng (1993)
 - AI reread `AGENTS.md` and the relevant logs, inspected the pending change list, branch and remote, and verified every comparison input/code digest against the manifest. No source code, numerical output or analytical conclusion changed, so the prior successful tests and numerical/render checks were not repeated without cause.
 - Updated both cumulative logs for `Compare GARCH, IGARCH, GJR and EGARCH models` and corrected the narrative summary's publication status. These are publication/documentation changes, with no substantive new analytical decision or AI-generated econometric contribution. Preserve historical uncommitted-status entries as records of the earlier review stage.
 - Stage the complete comparison change set and verify both updated logs are included before committing. Use Git CLI to commit and push to the existing branch, then verify the remote branch and working-tree state. This entry documents authorization and preparation rather than claiming the subsequent operations have already succeeded.
+
+## 2026-12-21 — Part II: final bounded Student-t comparison and recommendations (uncommitted)
+
+### Relevant user prompt (verbatim pasted attachment)
+
+````text
+Continue Part II of the Financial and Time Series Econometrics assignment on the `PART-2` branch.
+
+Read `AGENTS.md`, `DECISIONS.md`, `USE_OF_AI.md` and the existing four-model comparison results before proceeding.
+
+This is intended to be the **final round of model estimation and selection**, not the beginning of a broader specification search.
+
+## 1. Motivation
+
+The Gaussian model comparison provided the following evidence:
+
+- Daily: EGARCH is strongly preferred by AIC and BIC and achieves the lowest NIC distance.
+- Weekly: model selection remains inconclusive. GJR minimizes AIC, IGARCH minimizes BIC and EGARCH minimizes NIC distance. Both asymmetric models retain some ARCH effects.
+- Standardized residuals remain heavy-tailed at both frequencies.
+
+We therefore investigate whether Student-t innovations improve the conditional distribution and potentially the estimated volatility dynamics.
+
+## 2. Additional models
+
+Estimate exactly the following six specifications:
+
+| Model | Daily | Weekly |
+|---|---|---|
+| GARCH-t | No | Yes |
+| IGARCH-t | No | Yes |
+| GJR-GARCH-t | Yes | Yes |
+| EGARCH-t | Yes | Yes |
+
+Maintain a constant conditional mean and exactly the same training samples used previously.
+
+Do not use holdout observations for estimation, diagnostics or model selection.
+
+Use standardized Student-t innovations with unit variance and estimate the degrees of freedom parameter nu jointly with the remaining parameters, imposing nu > 2.
+
+Use comparable initialization procedures and likelihood conventions.
+
+For EGARCH, account explicitly for the Student-t expectation of the absolute standardized innovation in the centering term, or document the alternative parameterization and its implications.
+
+Report robust standard errors where appropriate, distinguishing Student-t maximum likelihood from Gaussian QMLE. Do not assume that the distributional robustness of Gaussian QMLE automatically extends to Student-t estimation.
+
+## 3. Theoretical properties
+
+For each new specification, report:
+
+- Parameter estimates and robust standard errors.
+- Estimated degrees of freedom.
+- Persistence.
+- Strict stationarity conditions.
+- Existence of unconditional second and fourth moments.
+- Unconditional variance and kurtosis, where finite.
+- Optimizer convergence and numerical reliability.
+
+Apply model-specific moment conditions under the fitted Student-t innovation law rather than reusing Gaussian formulas.
+
+Pay particular attention to:
+
+- Exact IGARCH restrictions.
+- The implications of nu <= 4.
+- The existence of exponential moments required by EGARCH.
+- Whether EGARCH-t implies infinite unconditional return variance despite its standardized innovations having unit variance.
+
+Do not confuse strict stationarity with covariance stationarity.
+
+## 4. Final comparative evaluation
+
+Extend the existing comparative analysis to include the new models alongside all previously estimated Gaussian specifications.
+
+Maintain our five model selection criteria:
+
+1. AIC.
+2. BIC.
+3. Standardized residual diagnostics.
+4. NIC distance.
+5. Stylized facts replication.
+
+Use the same diagnostic horizons, empirical NIC bins, reference variance and distance definitions as before.
+
+For Student-t models, compare standardized residuals against their fitted Student-t distribution rather than against the Gaussian distribution alone.
+
+Include distribution-specific Q-Q plots and assess whether the fitted innovation distribution adequately captures the remaining tail behavior.
+
+Repeat the stylized facts simulations using the appropriate fitted innovation distribution.
+
+Where population moments do not exist, clearly distinguish finite-sample simulation statistics from population properties. Do not discard explosive simulation paths or silently truncate innovations.
+
+## 5. Weekly conditional mean specification
+
+Investigate the previously observed lag-one weekly return autocorrelation of approximately -0.0961.
+
+Perform an appropriate heteroskedasticity-robust test of the lag-one autocorrelation using the weekly training sample only.
+
+Also examine the lag-one autocorrelation of standardized residuals from the leading candidate models.
+
+Do not estimate AR(1) extensions at this stage. Report whether there is sufficiently convincing evidence to justify one before finalizing model selection.
+
+## 6. Final model selection
+
+Produce one comprehensive comparative table for daily returns and one for weekly returns, including both Gaussian and Student-t specifications.
+
+Recommend one final specification for each frequency, explicitly discussing:
+
+- Improvements relative to the Gaussian benchmark.
+- Trade-offs across the five selection criteria.
+- Remaining specification deficiencies.
+- Compatibility with the empirical stylized facts from Part I.
+- Theoretical implications concerning stationarity and moment existence.
+
+Do not select models mechanically based on information criteria or diagnostic p-values alone.
+
+Do not construct an arbitrary composite score.
+
+If the evidence remains mixed, identify the most defensible specification and explain why it is preferred.
+
+## 7. Outputs and scope
+
+Reuse the existing code and output structure wherever possible.
+
+Prioritize compact comparative tables and figures. Avoid unnecessary duplication of existing outputs.
+
+Do not estimate FIGARCH, APARCH, AGARCH, GED or skewed Student-t extensions.
+
+Do not calculate the five largest standardized losses or begin Part III yet. These tasks will follow once the final specifications have been approved.
+
+Update `README.md`, `DECISIONS.md` and `USE_OF_AI.md` according to the repository instructions.
+
+Run the complete analysis and relevant tests. Verify numerical results, likelihood comparability, moment conditions and training sample isolation.
+
+Provide a concise final report with the recommended daily and weekly specifications and their economic and econometric justification.
+
+Do not stage, commit or push until I have reviewed the results.
+````
+
+### Research/search queries actually used
+
+- `site.arch.readthedocs.io StudentsT standardized Student t distribution bounds 2.05 loglikelihood robust`
+- `EGARCH Student t innovations infinite unconditional variance exponential moments Nelson 1991`
+- `heteroskedasticity robust test autocorrelation sample autocorrelation martingale difference covariance HAC test lag one`
+
+AI opened official arch standardized-Student documentation/source, official statsmodels Bartlett HAC documentation, and the institution-hosted Malmsten (2004) dissertation chapter on EGARCH moments, including the moment-product theorem and Student-tail discussion. Search results from secondary/irrelevant pages were not used as technical authority. Web PDF screenshots for the primary chapter failed; the relevant parsed chapter text was read, without claiming visual verification of that source. Local installed arch 9.0.0 distribution bounds, t density/moments and EGARCH recursion were inspected; online stable arch documentation identifies 7.2. The cited formulas and fitted-model tail implications are documented in the generated report/manifest. No new market-data download or other specification search was performed.
+
+### AI implementation and reasoning actually performed
+
+- Read repository instructions/documentation and the existing four-model comparison. Confirmed a clean `PART-2` starting tree at 5c6ad9f. Interpreted the new prompt's explicit no-stage/commit/push restriction as superseding the earlier publication authorization. Reused the exact saved training data and existing empirical NIC/Gaussian artifacts; did not open original data for analysis or use any holdout return.
+- Implemented `scripts/part2_student_models.py` and `scripts/finalize_part2_models.py`. Estimated only daily GJR-t/EGARCH-t and weekly GARCH-t/exact IGARCH-t/GJR-t/EGARCH-t, with constant means. Preserved all eight Gaussian fits and reused their simulations without re-estimation/duplicate path outputs. Added combined comparative tables and new-only Student fitted paths, attempts, replicate statistics, distributions, model properties/covariances and verification metadata in dedicated final-comparison directories.
+- Used joint standardized-Student conditional likelihood, library bounds 2.05<=nu<=500 and Student-score robust sandwich covariance. Distinguished correctly specified Student ML from pseudo-ML and from Gaussian conditional-moment QML; did not assume sandwich covariance repairs Student variance-scale inconsistency under density misspecification. Kept exact IGARCH-t beta=1-alpha, its four-free-parameter covariance/IC count and derived beta covariance. Used four deterministic starts per new fit, plus exact restricted/nested starts for weekly GARCH-t/GJR-t, recording all 26 numerical attempts.
+- Reused fixed backcasts, comparable GARCH likelihood engines/variance bounds, percentage scaling and decimal likelihood adjustment. Implemented the full EGARCH unit/covariance transform. Explicitly retained the library's Gaussian absolute-shock centering as an alternative parameterization; computed actual Student E|Z| and the equivalent Student-centered intercept/robust SE including alpha/nu cross-covariance. Verified the necessary presample correction as well as subsequent centered-recursion equality. Did not simply substitute a new centering constant into an old filter.
+- Derived/evaluated Student-specific strict/covariance stationarity and fourth-moment conditions. Used the fitted t kurtosis when nu>4 and analytic divergent-moment flags otherwise. Distinguished daily GJR-t's finite innovation fourth moment from its infinite unconditional return fourth moment. Classified EGARCH-t positive exponential-tail slopes analytically: both fitted models are log-variance stationary yet have infinite unconditional variance and even infinite absolute first return moment. Did not apply Gaussian moment products to Student tails or infer population moment existence from finite simulation output. Exceptional bounded-exponential/constant-log-variance cases are handled separately.
+- Reused diagnostic horizons, preliminary LB/ARCH/Engle-Ng definitions and limitations. Added fitted-law standardized-t Q-Q plots, PIT KS/CvM distances, empirical/fitted quantiles and tail counts. Omitted invalid ordinary fitted-parameter KS/CvM p-values. After implementation review, suppressed zero-null nu Wald p-values because nu=0 is outside the parameter space and normality is the nu=infinity limit; retained nu estimates and SEs. Other normal Wald p-values keep their boundary/regularity caveats.
+- Preserved every empirical NIC point/boundary/count and baseline-centered innovation, common median reference variance, three existing widths and all pairs. Separated fixed-state curves from actual varying-state bin averages and calculated the unchanged weighted/unweighted distances and mean-centering sensitivity. Original Gaussian EGARCH remains the NIC winner at both frequencies. Explicitly disclosed that the recommended GJR-t is worst on daily primary NIC losses and weekly unweighted loss, rather than describing Student innovations as universally improving variance fit.
+- Repeated stylized-fact simulations only for the new t fits, using 500 paths, 3000 warmup observations, sample-matched lengths, the common finite initial variance and frequency seeds 20261221/20261222. Converted the previous seeded normal draws to common uniforms and fitted standardized-t inverse CDF draws. Added fitted means before comparing raw-return statistics. Every path is retained; no truncation, clipping or explosive-path deletion is used. Numerical non-finiteness raises an explicit failure. Flagged nonexistent population targets and described fixed-parameter finite-start Monte Carlo ranges without treating them as fit tests or parameter-uncertainty intervals.
+- Implemented a heteroskedasticity/autocorrelation-robust lag-one covariance moment test on weekly raw returns, using Bartlett HAC of centered adjacent products, primary bandwidth six and sensitivities 0/4/8/12. Applied the same preliminary screens to all weekly standardized residuals, disclosing omitted fitted-filter/post-selection corrections. This is an intercept-only covariance moment test, not an AR(1) conditional-mean model. No AR extension was estimated.
+- Wrote the generated comprehensive daily/weekly numerical tables/methods, distribution-specific comparative figures and a separate concise final interpretive report. Added `selection.json` with recommendations pending review, unresolved weekly mean adequacy and `approved_for_Part_III=false`; it is not an assertion of student approval. Updated README and both cumulative logs. The narrative, recommendation metadata and separately performed validation/audit records are preserved by ordinary reruns, as documented.
+
+### Actual execution and verification attributable to AI
+
+- Ran exploratory fits of the six authorized Student specifications, an initial full comparison execution, then a final complete execution after adding the nu-Wald caveat and explicit moment metadata. All six final fits and all 26 deterministic attempts in the final execution converged with status 0 and no captured warnings. Nu values are away from the bounds; free robust covariance eigenvalues are positive, with scaled condition numbers about 2.9e4 to 1.8e6. Local/multistart convergence is not a global-optimum proof.
+- The final analysis's runtime audit hook blocked original `data/` opens and previous Part II result/figure writes. Before/after preservation checks showed all **122 pre-existing tracked files unchanged during execution**; source bytes were hashed outside the analysis solely to verify preservation. Documentation edits occurred afterward. The execution record is saved in `execution_audit.json`; manifests retain source/code digests, versions and settings.
+- The full suite passes **26 tests**, including eight new meaningful density/unit/variance, Student absolute-moment/quadrature/derivative, centering/presample-equivalence, full intercept covariance, exact restricted shape/covariance, Student GJR fourth-moment, EGARCH infinite-moment/special-case and independent statsmodels HAC/scale-invariance checks. Existing 18 baseline/NIC/Gaussian comparison tests remain passing. The suite was rerun after final source changes; no pass is inferred solely from inspection.
+- Independently reopened exported Student paths and reconstructed recursions without importing the new recursion helper. Independently evaluated the standardized-t log density via gamma functions/log1p, decimal likelihoods, AIC/BIC/free parameter counts, Student moment inequalities and robust covariance SEs. Maximum selected variance discrepancies are below 4e-17 and log-likelihood discrepancies below 2e-12. Verified exact weekly IGARCH-t persistence and restricted-parent likelihood difference -1.000855247. Gaussian core fit/IC/NIC values are exactly reused.
+- Independently checked **1546 comparative bin rows** (786 daily/760 weekly), original boundaries/counts/empirical means, actual fitted conditional variance averages, and weighted/unweighted losses at all three widths and all candidates. Verified every new replicate-statistic row finite, 500 per new candidate (1000 daily/2000 weekly), with nonexistent population-moment targets marked false. Recomputed all **45 weekly HAC rows** against independent statsmodels intercept-only moment covariance calculations. Every input/code digest matched at validation. Checks are saved in `validation.json`.
+- Opened all eight final PDFs, confirmed one page and expected model labels, rendered with bundled Poppler, and visually inspected every rendered volatility/ACF/distribution-Q-Q/NIC figure. Checked companion PNG exports. Dense marker plots triggered pypdf form-invocation extraction limits; final visual rendering was inspected rather than assuming full text extraction. No final clipping/overlap/unreadable labels were observed. Scratch renders remain outside the repository. No unchanged source/previous figure is represented as a new deliverable.
+
+### Findings and final recommendations generated by AI
+
+- Recommend **constant-mean GJR-t at both frequencies within the prescribed candidate set**, pending student review. Daily GJR-t has nu=5.53036 (robust SE 0.49461), persistence 0.995958, finite variance about 0.000733591 and infinite unconditional fourth moment. EGARCH-t wins daily AIC/BIC by 24.8193, but its infinite variance/absolute first moment weakens compatibility with a finite-variance stylized-fact interpretation. GJR-t still improves AIC by 189.09 over Gaussian EGARCH and greatly improves fitted tail counts/QQ/PIT distances. Its weak NIC fit and infinite fourth moment are explicit costs, not suppressed findings. Preferring finite variance here is an AI econometric judgment, not a hard restriction supplied by the student or an arbitrary composite score.
+- Weekly GJR-t has nu=8.42429 (SE 2.38954), persistence 0.976944, point-estimate finite variance about 0.00157582 and Pearson kurtosis 13.2396. It narrowly wins AIC/BIC (-2729.2988/-2701.5704) over EGARCH-t by 0.0961; IGARCH-t BIC is only 0.9732 worse. GJR-t combines stronger leverage-type gamma evidence and better tail distribution fit with finite second/fourth moments at the point estimate. It nevertheless retains ARCH (lag-12 p=0.01357), worse NIC distances and negative residual autocorrelation. Parameter uncertainty can change the moment conclusions. EGARCH-t's remaining ARCH and infinite variance are material drawbacks. No fully adequate model is asserted.
+- The weekly mean result is not dismissed to force convenient finality: raw lag-one ACF=-0.096115, primary HAC p=0.047917, and GJR-t standardized-residual ACF=-0.082208 with preliminary HAC p=0.015657. Bandwidth sensitivity is reported. AI concludes an AR(1) check is justified, while respecting the explicit prohibition on estimating one now. The weekly recommendation is conditional on the requested constant-mean scope; unqualified final mean adequacy remains unresolved. No additional authorization is inferred and no follow-on model is fit.
+- Part I compatibility is discussed through training-only clustering/persistence/heavy tails/leverage/linear-dependence counterparts. This branch contains no Part I tail-index/leverage diagnostic report to verify numerically; no unobserved Part I result or full-sample/holdout finding is invented or used for selection. Positive gamma is predictive asymmetry, not causal leverage identification. Symmetric fitted laws also leave marginal-skewness limitations.
+- All implementation, outputs, verification and recommendations above are AI-performed/generated. They are not represented as independent student decisions or reproduction. No broader model search, largest-standardized-loss computation or Part III analysis was performed. Nothing has been staged, committed or pushed for this round; student review and independent verification remain pending.
+
+- Final AI cleanup used the operating system temporary directory for Matplotlib cache portability, then reran the complete analysis and all 26 tests. Independently verified all six final fits against the exploratory likelihoods/parameters and the final manifest/selection metadata. Re-rendered every current PDF and verified byte-identical PNGs against all eight inspected renders. Git whitespace checks pass, the verbatim prompt is present, and the index is empty. This cleanup introduces no new model, data use, analytical choice or student verification.
+
+## 2026-12-21 — Publish Student-t models and final Part II comparison
+
+### Relevant user prompt (verbatim)
+
+> pusha tutto
+
+### AI contribution and publication preparation
+
+- The student authorized committing and pushing all completed final-comparison outputs to `PART-2`, superseding the earlier instruction to leave them unpublished. This authorization is not represented as independent student verification or approval of the selected specifications for Part III.
+- AI reread AGENTS and the relevant cumulative logs, inspected branch/remote/pending files, and verified all final-comparison input/code digests against the manifest. No implementation or numerical result changed, so the existing successful 26-test suite, numerical verification and rendered-figure checks were not repeated without cause.
+- Updated both cumulative logs for `Add Student-t models and final Part II comparison` and corrected the narrative publication status. Preserved historical review-stage entries, analytical conclusions, recommendation metadata and the unresolved weekly mean issue. No new substantive analytical decision or AI-generated econometric result accompanies publication.
+- Stage the complete change set and verify both updated logs are included before committing. Use Git CLI to commit and push to the existing branch, then verify the remote hash and clean working tree. This entry records authorization and preparation rather than claiming those subsequent operations have already succeeded.

@@ -1,0 +1,40 @@
+{
+  "status": "recommended_pending_student_review",
+  "candidate_search_closed": true,
+  "Gaussian_fits_reused": 8,
+  "new_Student_specifications": 6,
+  "holdout_used": false,
+  "approved_for_Part_III": false,
+  "recommendations": {
+    "daily": {
+      "model": "GJR-t",
+      "mean": "constant",
+      "parameters_decimal": {
+        "mu": 0.000743857632119184,
+        "omega": 2.9648849751834017e-06,
+        "alpha[1]": 0.01813311449971494,
+        "gamma[1]": 0.07919316091629777,
+        "beta[1]": 0.9382286984633984,
+        "nu": 5.530359939944603
+      },
+      "mean_adequacy_issue_unresolved": false,
+      "finite_variance_at_point_estimate": true,
+      "finite_fourth_moment_at_point_estimate": false
+    },
+    "weekly": {
+      "model": "GJR-t",
+      "mean": "constant",
+      "parameters_decimal": {
+        "mu": 0.004163097138474067,
+        "omega": 3.633165596493154e-05,
+        "alpha[1]": 0.011640064348472968,
+        "gamma[1]": 0.11528338268010403,
+        "beta[1]": 0.9076625196847989,
+        "nu": 8.424286936500566
+      },
+      "mean_adequacy_issue_unresolved": true,
+      "finite_variance_at_point_estimate": true,
+      "finite_fourth_moment_at_point_estimate": true
+    }
+  }
+}
