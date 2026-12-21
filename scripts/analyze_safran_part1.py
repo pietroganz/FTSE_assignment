@@ -153,34 +153,10 @@ def distributions(freq, r):
     kurt = float(np.mean(z0**4))
     jb = stats.jarque_bera(r)
     np.testing.assert_allclose(jb.statistic, n*(skew**2 + (kurt-3)**2/4)/6)
-    # Null influence scores for skewness/excess kurtosis, including the
-    # estimated mean and scale terms (Bai-Ng-style HAC moment Wald test).
-    g = np.column_stack((z0**3-3*z0, z0**4-6*z0**2+3))
-    moment = np.array([skew, kurt-3])
-    np.testing.assert_allclose(g.mean(axis=0), moment, atol=1e-12)
-    L = bandwidth(n)
-    w, p = wald(moment, hac_cov(g, L), n)
-    w2, p2 = wald(moment, hac_cov(g, 2*L), n)
-    # Complement the high-order-moment diagnostic with fixed CDF ordinates.
-    # Estimation of the mean and scale contributes the phi(c) correction
-    # to the influence score under the Gaussian marginal null.
-    c = np.array([-2., -1., 0., 1., 2.])
-    cdf_differences = (z0[:, None] <= c) - stats.norm.cdf(c)
-    adjustment = stats.norm.pdf(c) * (z0[:, None] +
-                                     (z0[:, None]**2 - 1)*c/2)
-    cdf_scores = cdf_differences + adjustment
-    cdf_moment = cdf_differences.mean(axis=0)
-    np.testing.assert_allclose(cdf_scores.mean(axis=0), cdf_moment, atol=1e-12)
-    cw, cp = wald(cdf_moment, hac_cov(cdf_scores, L), n)
-    cw2, cp2 = wald(cdf_moment, hac_cov(cdf_scores, 2*L), n)
     row = dict(frequency=freq, n=n, mean=r.mean(), sample_sd=r.std(ddof=1),
                min=r.min(), max=r.max(), skewness=skew, kurtosis=kurt,
                excess_kurtosis=kurt-3, jarque_bera=jb.statistic,
-               jb_p_value=jb.pvalue, jb_log_p_value=-jb.statistic/2,
-               hac_bandwidth=L, normality_wald=w, normality_wald_p=p,
-               doubled_bandwidth=2*L, doubled_wald=w2, doubled_wald_p=p2,
-               gaussian_cdf_wald=cw, gaussian_cdf_df=len(c), gaussian_cdf_p=cp,
-               doubled_cdf_wald=cw2, doubled_cdf_p=cp2)
+               jb_p_value=jb.pvalue, jb_log_p_value=-jb.statistic/2)
     # Expected counts are marginal expectations; independence is not assumed.
     exceed = []
     for tail, empirical, prob in (("left: z < -4", z < -4, stats.norm.cdf(-4)),

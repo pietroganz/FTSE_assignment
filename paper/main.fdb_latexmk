@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797864441.27459 "c:/Users/pietr/Documents/FTSE_assignment/paper/main.tex" "main.pdf" "main" 1797864441.83817 0
+["pdflatex"] 1797873329.57457 "c:/Users/pietr/Documents/FTSE_assignment/paper/main.tex" "main.pdf" "main" 1797873330.16528 0
   "../figures/figure_1_prices.pdf" 1797851323 98829 c5b8d905073be32085af59084eaafa66 ""
   "../figures/figure_2_returns.pdf" 1797851323 91144 4db7dbdb2522e8290a1e041c57e937aa ""
   "../figures/figure_3_autocorrelations.pdf" 1797851224 59206 31049761b7d1ed11dfbd3d3855e0f38d ""
@@ -23,7 +23,6 @@
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1790652496 1124 6c73e740cf17375f03eec0ee63599741 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1790652496 1116 933a60c408fc0a863a92debe84b2d294 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1790652496 1120 8b7d695260f3cff42e636090a8002094 ""
-  "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1790652496 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1790652541 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1790652541 32080 340ef9bf63678554ee606688e7b5339d ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1790652541 30251 6afa5cb1d0204815a708a080681d4674 ""
@@ -36,7 +35,6 @@
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1790652541 32726 39f0f9e62e84beb801509898a605dbd5 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1790652541 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1790652541 32626 5abc8bb2f28aa647d4c70f8ea38cc0d3 ""
-  "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1790652541 37944 359e864bd06cde3b1cf57bb20757fb06 ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty" 1790652556 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty" 1790652556 1057 525c2192b5febbd8c1f662c9468335bb ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty" 1793621239 2222 19e175673ef879f3f232f36ac15767a8 ""
@@ -63,9 +61,9 @@
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1795367944 95084 186fbb6d90887f6e1d6a73f0d2fe407b ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1793630025 2263072 424af4d74f669b37f4c73e256a7e067b ""
   "c:/Users/pietr/AppData/Roaming/TinyTeX/texmf.cnf" 1790696633 956 69313aa9f050df65f9acc311b4262934 ""
-  "c:/Users/pietr/Documents/FTSE_assignment/paper/main.tex" 1797863126 11066 46d71822cfaee3455983b28d41842088 ""
-  "main.aux" 1797864441 3171 fb5da7e4a926dee91181452b1fe9d47e "pdflatex"
-  "main.tex" 1797863126 11066 46d71822cfaee3455983b28d41842088 ""
+  "c:/Users/pietr/Documents/FTSE_assignment/paper/main.tex" 1797873328 10579 c7563425a894b5cdfa5c3641f6809ddc ""
+  "main.aux" 1797873329 2477 ce1c43dc44aae2ef17a7f45cc71199b5 "pdflatex"
+  "main.tex" 1797873328 10579 c7563425a894b5cdfa5c3641f6809ddc ""
   (generated)
   "main.aux"
   "main.log"

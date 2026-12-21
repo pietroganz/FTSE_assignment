@@ -16,25 +16,27 @@ Pietro Ganzerli & Pietro Menci & Gianluca Tisci\\
 \small 0001226495 & \small 0001233621 & \small 0001223282
 \end{tabular*}
 \end{center}
-\section{Prices and returns at daily and weekly frequencies}
-Does aggregating returns over a week attenuate the volatility clustering and extreme losses evident in daily data? For Safran, aggregation reduces sample kurtosis, yet the frequency of losses exceeding four standard deviations remains close to one in 300 observations at either frequency.
 
-\subsection{Data and return construction}
-We obtained daily closing prices for Safran SA (SAF.PA, Euronext Paris) from Yahoo Finance on 21 December 2026. We start on 11 May 2005, the date of the Snecma--Sagem merger, to exclude the predecessor series. The sample ends on 18 December 2026. We exclude three zero-volume records with unchanged prices and retain all extreme returns. The resulting series contains 5,529 dividend- and split-adjusted closing prices $P_t$ in euros.
+\begin{center}
+\section*{Part 1}
+\end{center}
+
+\subsection*{Data and return construction}
+We obtained daily closing prices for Safran SA (SAF.PA, Euronext Paris) from Yahoo Finance. The sample starts on 11 May 2005 and ends on 18 December 2026. The resulting series contains 5,529 closing prices $P_t$ in euros.
 
 Writing $p_t=\log P_t$, we compute daily log-returns and aggregate them over non-overlapping calendar weeks,
 \begin{equation}
 r_t=p_t-p_{t-1},\qquad r(t,t+k)=\sum_{j=1}^{k}r_{t+j}=p_{t+k}-p_t.
 \end{equation}
 Here $t$ is the last trading session of the preceding week and $k$ counts the sessions in the current week. This convention accommodates holidays without imputing prices. We obtain 5,528 daily and 1,127 weekly returns.
-\chart{.75}{figure_1_prices}{Safran adjusted closing prices and log-prices. The logarithmic transformation makes the proportional declines in 2008 and 2020 easier to compare.}
+\par\begingroup\centering\includegraphics[width=.57\linewidth]{figure_1_prices.pdf}\captionof{figure}{Safran closing prices and log-prices.}\par\endgroup\vspace{10pt}
+\par\begingroup\centering\includegraphics[width=.57\linewidth]{figure_2_returns.pdf}\captionof{figure}{Log-returns in decimal units on a common scale.}\par\endgroup
 \newpage
-\subsection{Price persistence and return autocorrelation}
-\chart{.82}{figure_2_returns}{Log-returns in decimal units on a common scale. Large movements in both directions cluster around the financial crisis and the onset of the pandemic.}
-We test for a unit root in $p_t$ and $r_t$ using Dickey--Fuller (DF) regressions with an intercept. The augmented specification (ADF) selects lagged differences by BIC. It selects one lag for weekly log-prices and zero elsewhere. Table~1 supports an $I(1)$ interpretation of log-prices. A unit root alone leaves open whether returns are serially correlated.
+\subsection*{Random walk hypothesis and order of integration}
+A random walk with drift, $p_t=p_{t-1}+\mu+\varepsilon_t$ with i.i.d. innovations, implies $I(1)$ log-prices. Dickey--Fuller (DF) and augmented DF (ADF) tests include an intercept; BIC selects one lagged difference for weekly log-prices and zero elsewhere. Non-rejection in levels alone cannot establish $I(1)$: testing $r_t=\Delta p_t$ assesses whether differencing once suffices. Table~\ref{tab:unit-roots} supports $I(1)$ log-prices and $I(0)$ returns at both frequencies, since the unit-root null is strongly rejected only for returns.
 
-\begin{center}
-\captionof{table}{Unit roots, serial correlation and conditional heteroskedasticity}
+\par\vspace{10pt}\begingroup\centering
+\captionof{table}{Unit-root tests on log-prices and returns}\label{tab:unit-roots}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -44,28 +46,47 @@ Test & Statistic & $p$-value & Statistic & $p$-value\\\midrule
 DF, log-price & $-0.372$ & .915 & $-0.362$ & .916\\
 ADF, log-price & $-0.372$ & .915 & $-0.221$ & .936\\
 DF and ADF, return & $-75.187$ & $<.001$ & $-37.169$ & $<.001$\\
-Ljung--Box $Q(12)$ & 47.955 & $<.001$ & 41.484 & $<.001$\\
-HAC Wald (12) & 7.742 & .805 & 15.854 & .198\\
-ARCH-LM (12) & 1568.340 & $<.001$ & 357.742 & $<.001$\\
 \bottomrule
 \end{tabular*}
-\end{center}
-The conventional Ljung--Box test rejects zero autocorrelation through lag 12 at both frequencies. To allow for conditional heteroskedasticity, we use the full long-run covariance of lag products, following the approach of Lobato, Nankervis and Savin (2002). Let $z_t$ denote demeaned returns scaled to unit sample second moment and $g_t=(z_tz_{t-j})_{j=1}^{12}$, with missing initial products set to zero. Under the joint null, weak dependence and suitable moment conditions,
-\[
-W=T\bar g^{\prime}\widehat S^{-1}\bar g\ \overset{d}{\longrightarrow}\ \chi^2_{12}.
-\]
-We estimate $S$ with Bartlett weights and bandwidth $\lfloor4(T/100)^{2/9}\rfloor$. The robust test fails to reject at either frequency. Doubling the bandwidth from 9 to 18 days and from 6 to 12 weeks gives $p$-values of .871 and .251.
+\par\endgroup\vspace{10pt}
+\subsection*{Uncorrelatedness of returns}
+\par\begingroup\centering
+\vbox{\offinterlineskip
+\hbox{\includegraphics[width=.92\linewidth,trim=0 318bp 0 0,clip]{figure_3_autocorrelations.pdf}}
+\hbox{\includegraphics[width=.92\linewidth,trim=0 0 0 429bp,clip]{figure_3_autocorrelations.pdf}}}
+\captionof{figure}{Sample ACFs of returns. Dashed lines: $\pm1.96/\sqrt T$; solid orange lines: pointwise 95\% HAC null bands based on lag-product scores.}\label{fig:raw-acf}
+\par\endgroup\vspace{10pt}
+To assess uncorrelatedness, we test $H_0:\rho_r(1)=\cdots=\rho_r(12)=0$. The conventional Ljung--Box test may have an invalid asymptotic distribution when returns are uncorrelated but statistically dependent, as under conditional heteroskedasticity. We therefore use heteroskedasticity- and autocorrelation-consistent (HAC) inference to account for statistical dependence when testing for zero autocorrelation.
+\par\vspace{10pt}\begingroup\centering
+\captionof{table}{Joint tests of return autocorrelation through lag 12}\label{tab:return-autocorrelation}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Daily}&\multicolumn{2}{c}{Weekly}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test & Statistic & $p$-value & Statistic & $p$-value\\\midrule
+Ljung--Box $Q(12)$ & 47.955 & $<.001$ & 41.484 & $<.001$\\
+HAC Wald (12) & 7.742 & .805 & 15.854 & .198\\
+\bottomrule
+\end{tabular*}
+\par\endgroup\vspace{10pt}
+Table~\ref{tab:return-autocorrelation} shows that the conventional Ljung--Box test rejects at both frequencies, whereas the HAC Wald test fails to reject. The conclusion is unchanged when doubling the HAC bandwidth (with $p$-values of .871 and .251). Thus, there is no robust evidence of autocorrelation at the tested lags.
 \newpage
-\subsection{Volatility clustering and asymmetric responses}
-\chart{.63}{figure_3_autocorrelations}{Sample autocorrelations. Dashed lines mark $\pm1.96/\sqrt T$. Solid orange lines give pointwise 95\% HAC null bands for returns, using the lag-specific variances of the product scores.}
-The magnitudes of returns show persistent dependence. At lag one, the sample autocorrelation of $|r_t|$ is .255 daily and .326 weekly. For $r_t^2$ it is .262 and .505. Engle's (1982) ARCH-LM statistic, $(T-12)R^2$ from regressing squared demeaned returns on a constant and twelve own lags, strongly rejects under conventional calibration (Table~1). The persistence of absolute returns is particularly informative because the population autocorrelation of squares requires a finite fourth moment.
-\chart{.63}{figure_4_leverage}{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}
-Negative returns tend to precede higher volatility. At lead one, correlations with future absolute returns are $-.037$ daily and $-.147$ weekly, versus $-.032$ and $-.132$ for squares. None rejects zero at 5\%. Several later leads cross the bands, which do not adjust for multiple comparisons. The pattern suggests asymmetry, though one week and one day measure different horizons.
+\subsection*{Volatility clustering and asymmetric responses}
+\par\begingroup\centering
+\includegraphics[width=.72\linewidth,trim=0 0 0 145bp,clip]{figure_3_autocorrelations.pdf}
+\captionof{figure}{Sample autocorrelations of absolute and squared returns. Dashed lines mark $\pm1.96/\sqrt T$.}
+\par\endgroup\vspace{10pt}
+The magnitudes of returns show persistent dependence. At lag one, the sample autocorrelation of $|r_t|$ is .255 daily and .326 weekly. For $r_t^2$ it is .262 and .505. Absolute returns are particularly useful for assessing volatility clustering because their autocorrelations require only a finite second moment of returns, whereas those of squared returns require a finite fourth moment. Engle's (1982) ARCH-LM statistic, from regressing squared demeaned returns on a constant and twelve own lags, equals 1568.340 daily and 357.742 weekly (both $p<.001$ under conventional calibration), indicating conditional heteroskedasticity.
+
+Unlike magnitude autocorrelations, which measure volatility persistence, the leverage effect is assessed through $\operatorname{Corr}(r_t,r_{t+k}^2)$ and $\operatorname{Corr}(r_t,|r_{t+k}|)$ for $k=1,\ldots,24$. These relate signed returns to future volatility proxies. Negative values indicate that lower returns tend to precede larger return magnitudes, consistent with stronger volatility responses to negative shocks.
+\par\vspace{10pt}\begingroup\centering\includegraphics[width=.61\linewidth]{figure_4_leverage.pdf}\captionof{figure}{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}\par\endgroup\vspace{10pt}
+Most estimated cross-correlations are negative. At lead one, correlations with future absolute returns are $-.037$ daily and $-.147$ weekly, versus $-.032$ and $-.132$ for squares. None is statistically significant at 5\%. Several later leads cross the pointwise bands, which do not adjust for multiple comparisons. The evidence is therefore suggestive, not conclusive, of a leverage effect.
 \newpage
-\subsection{Marginal distributions and extreme losses}
-\chart{.83}{figure_5_distributions}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates (Scott bandwidth) are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
+\subsection*{Marginal distributions and extreme losses}
+\chart{.83}{figure_5_distributions}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
 \begin{center}
-\captionof{table}{Distribution of log-returns by sampling frequency}
+\captionof{table}{Distribution of log-returns by sampling frequency}\label{tab:return-distribution}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
@@ -74,41 +95,31 @@ Daily & .061 & 2.142 & $-.437$ & 15.398 & 35,581.09\\
 Weekly & .298 & 4.712 & $-.739$ & 10.134 & 2,492.40\\\bottomrule
 \end{tabular*}
 \end{center}
-Weekly returns have lower sample kurtosis but greater negative skewness. Both distributions concentrate more mass near zero than the Gaussian benchmark and depart sharply from it in the tails. The conventional Jarque--Bera test rejects at both frequencies ($p<.001$), although its usual calibration assumes independent observations.
+Both distributions concentrate more mass near zero than the Gaussian benchmark and depart sharply from it in the tails. The conventional Jarque--Bera statistic gives nominal $p$-values below .001 at both frequencies. The distributional plots corroborate the departures from Gaussianity.
 
-Allowing for dependence changes the moment-based inference. A HAC Wald test of zero skewness and kurtosis three, in the spirit of Bai and Ng (2005), yields $p=.195$ daily and $.209$ weekly. Extreme observations make the estimated covariance of these higher moments unstable. As an exploratory check, we jointly compare the empirical and fitted Gaussian distribution functions at $-2,-1,0,1,2$ standard deviations. A HAC Wald test accounting for estimated location and scale rejects at both frequencies ($p<.001$). These diagnostics concern unconditional returns. The distribution of innovations after conditioning on volatility remains an open question.
-\newpage
-\begin{center}
-\captionof{table}{Five largest daily losses and fitted Gaussian recurrence intervals}
+Under the Gaussian benchmark, $200\Phi(-4)\approx0.00633\%$ of standardized returns are expected to lie outside $[-4,4]$. In our sample, the corresponding percentages are 0.579\% for daily returns and 0.532\% for weekly returns, approximately 91 and 84 times the Gaussian benchmark, respectively.
+\par\vspace{10pt}\begingroup\centering
+\captionof{table}{Five largest daily losses and fitted Gaussian recurrence intervals}\label{tab:largest-losses}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Date & $r_t$ & Loss (\%) & $\tilde r_t$ & $\Phi(\tilde r_t)$ & Trading days\\\midrule
+Date & $r_t$ & Loss (\%) & $\tilde r_t$ & $\Phi(\tilde r_t)$ & Interval (days)\\\midrule
 18 Mar 2020 & $-.25973$ & 22.87 & $-12.15$ & $2.72\times10^{-34}$ & $3.68\times10^{33}$\\
 12 Mar 2020 & $-.18454$ & 16.85 & $-8.64$ & $2.71\times10^{-18}$ & $3.69\times10^{17}$\\
 1 Apr 2020 & $-.17968$ & 16.45 & $-8.42$ & $1.93\times10^{-17}$ & $5.19\times10^{16}$\\
 31 Jul 2008 & $-.17171$ & 15.78 & $-8.04$ & $4.31\times10^{-16}$ & $2.32\times10^{15}$\\
 23 Mar 2020 & $-.14893$ & 13.84 & $-6.98$ & $1.46\times10^{-12}$ & $6.85\times10^{11}$\\\bottomrule
 \end{tabular*}
-\end{center}
-Table~3 reports simple losses $100(1-e^{r_t})$ and the mean interval $1/\Phi(\tilde r_t)$ between losses at least as large under the fitted Gaussian model. Four of the five occurred within three weeks in 2020. A standard normal draw falls below $-4$ once in about 31,574 observations. We observe 17 such days (0.308\%) and four such weeks (0.355\%), against expected counts of 0.175 and 0.036.
+\par\endgroup\vspace{10pt}
+Table~\ref{tab:largest-losses} ranks the five most negative daily log-returns and reports simple percentage losses, $100(1-e^{r_t})$. Standardizing returns as $\tilde r_t=(r_t-\bar r)/s_r$ measures their distance from the mean in standard deviations. The standard normal CDF $\Phi(\tilde r_t)$ gives the probability of a loss at least as large under the fitted Gaussian model; $1/\Phi(\tilde r_t)$ is the expected waiting time in trading days under independent draws.
 
-\subsection{Tail indices and existence of moments}
+\subsection*{Tail indices and existence of moments}
 For losses $X=-r_t$ and gains $X=r_t$, assume $\Pr(X>x)\sim c x^{-\alpha}$ as $x\to\infty$. With positive magnitudes ordered from largest to smallest, Hill's (1975) estimator is
 \[
 \widehat\alpha(k)=\left[\frac1k\sum_{j=1}^k\log\frac{X_{(j)}}{X_{(k+1)}}\right]^{-1}.
 \]
-\chart{.68}{figure_6_tails}{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}
-At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly. Only 11 weekly extremes enter each estimate, compared with 55 daily. The smaller index falls to 2.56 daily and 2.28 weekly at 5\%. Under the assumed tails, $E|r_t|^q$ exists for $q<\min(\alpha_L,\alpha_R)$ and diverges above it. The three thresholds suggest finite means and variances, an uncertain third absolute moment and an infinite fourth moment. Threshold sensitivity and clustered extremes preclude definitive conclusions and warrant caution with ARCH-LM and HAC inference.
-\newpage
-\subsection{Implications for volatility modelling}
-Weekly aggregation leaves substantial dependence in return magnitudes even though the robust tests detect little linear dependence in returns. A parsimonious conditional mean and a time-varying conditional variance therefore provide a natural starting point at both frequencies. The negative lead correlations motivate comparing symmetric and asymmetric volatility specifications. The smaller weekly sample limits our ability to distinguish between them. To assess the innovation distribution, we will need to revisit the tail diagnostics after filtering out conditional volatility.
-% Insert Parts 2 and 3 here.
-\begin{thebibliography}{9}
-\small
-\bibitem{bai} Bai, J. and S. Ng (2005). Tests for skewness, kurtosis, and normality for time series data. \emph{Journal of Business \& Economic Statistics} 23, 49--60.
-\bibitem{engle} Engle, R. F. (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. \emph{Econometrica} 50, 987--1007.
-\bibitem{hill} Hill, B. M. (1975). A simple general approach to inference about the tail of a distribution. \emph{Annals of Statistics} 3, 1163--1174.
-\bibitem{lobato} Lobato, I. N., J. C. Nankervis and N. E. Savin (2002). Testing for zero autocorrelation in the presence of statistical dependence. \emph{Econometric Theory} 18, 730--743.
-\end{thebibliography}
+\par\vspace{10pt}\begingroup\centering\includegraphics[width=.64\linewidth]{figure_6_tails.pdf}\captionof{figure}{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}\par\endgroup\vspace{10pt}
+At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly. Only 11 weekly extremes enter each estimate, compared with 55 daily. The smaller index falls to 2.56 daily and 2.28 weekly at 5\%. Under the assumed tails, $E|r_t|^q$ exists for $q<\min(\alpha_L,\alpha_R)$ and diverges above it. The three thresholds suggest finite means and variances, an uncertain third absolute moment and an infinite fourth moment.
+
+
 \end{document}

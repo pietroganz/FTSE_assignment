@@ -59,3 +59,39 @@
 ## 2026-12-21 - Part 1 manuscript
 
 Use six A4 pages including references, with daily and weekly results side by side and existing vector figures. Report simple percentage losses alongside log returns to clarify the Gaussian comparison. Interpret Hill estimates as threshold-sensitive evidence and distinguish unconditional moments from innovation moments. Retain the analysed sample for consistency pending review of its end date against the assignment deadline. Tables in paper/main.tex require updating if the sample changes.
+
+## 2026-12-21 - Clarify the integration-order interpretation in Part 1
+
+- Explain in `paper/main.tex` why DF/ADF tests are applied to log-returns as well as log-prices: non-rejection in levels alone does not establish I(1); testing first differences assesses whether one difference suffices. The reported joint pattern is consistent with I(1) log-prices and I(0) returns, not evidence that returns are necessarily serially uncorrelated. No estimation, data or table values changed.
+
+## 2026-12-21 - Separate integration and serial-dependence diagnostics
+
+- At the student's request, separate Part 1 into `Random walk hypothesis and order of integration` (Table 1: DF/ADF for log-prices and returns) and `Uncorrelatedness of returns` (Table 2: Ljung-Box and HAC Wald joint tests through lag 12). Distinguish evidence of I(1) from the stronger classical random-walk assumption of i.i.d. increments and the weaker implication of zero autocorrelation. Non-rejection of the robust tests is not proof of independence or of zero autocorrelation at all lags.
+- Move the daily/weekly raw-return ACF to the uncorrelatedness section as Figure 3, including the conventional and pointwise HAC bands; retain the absolute- and squared-return ACFs separately as Figure 4 in the volatility section. Reuse the existing vector figure by cropping its panels in LaTeX, including the original shared lag labels; the statistical code, original figures, data and estimates are unchanged. Report the existing ARCH-LM statistics in the volatility-clustering text rather than in the return-autocorrelation table.
+- Place the price and return-path figures together on page 1 at reduced widths, retaining six pages and the 12-point body text. Update downstream table/figure numbering and LaTeX cross-references.
+
+## 2026-12-21 - Simplify the HAC explanation in Part 1
+
+- At the student's request, streamline the uncorrelatedness discussion: explain why standard Ljung-Box calibration can fail under conditional heteroskedasticity and how HAC estimation of the asymptotic covariance of sample autocorrelations provides both pointwise null bands and a robust joint Wald test. Keep the Lobato, Nankervis and Savin (2002) methodological attribution and the bandwidth sensitivity results, but omit the score-vector derivation, Wald formula and kernel/bandwidth construction from the main text. These implementation details remain in the analysis code and earlier documentation. No estimates or statistical procedures changed.
+
+## 2026-12-21 - Clarify leverage diagnostics in Part 1
+
+- Explain the distinction between magnitude autocorrelations (volatility persistence) and signed-return/future-magnitude cross-correlations (evidence of asymmetric volatility responses). Define the two plotted correlations for leads 1-24, explain why negative values are consistent with leverage, and retain the lead-one results, pointwise HAC uncertainty, multiple-comparison caveat and different daily/weekly horizons. The evidence is suggestive rather than conclusive. Compact figure spacing and reduce the leverage figure width slightly to retain six pages. No statistical procedures or estimates changed.
+
+## 2026-12-21 - Remove HAC normality diagnostics from Part 1
+
+- Student chose to remove both HAC normality diagnostics (skewness/excess-kurtosis Wald and Gaussian CDF Wald) while retaining conventional Jarque-Bera and the graphical/tail evidence. The higher-moment score estimates were exceptionally unstable in these data; the separately computed daily/weekly HAC standard errors of excess kurtosis were 6.880/4.441 versus conventional Gaussian standard errors 0.066/0.146. The conventional JB p-values are nominal because return dependence is not accommodated; the manuscript explicitly treats JB as a descriptive diagnostic, not a dependence-robust test. Retain the density/histogram, Q-Q plots, extreme-loss comparisons and tail-index analysis. This is a revision after seeing results; the superseded results are preserved in this cumulative log to avoid concealing the earlier findings. The discarded moment Wald p-values were .195/.209 (.281/.210 with doubled bandwidths); the discarded CDF Wald p-values were 2.19e-53/6.20e-9 (1.70e-48/4.26e-8 with doubled bandwidths). No selection of a replacement based on significance was performed.
+- Considered, but did not implement, Gel and Gastwirth (2008), A robust modification of the Jarque-Bera test of normality (robust scale against extreme observations; i.i.d. setup), and Lobato and Velasco (2004), A simple test of normality for time series (dependence adjustment under a Gaussian process null). Neither is a direct replacement for a general marginal Gaussianity test robust to the observed nonlinear dependence. No change was made to HAC autocorrelation/leverage diagnostics or data.
+- The analysis script and distribution CSV/README now omit both HAC normality tests, and the manuscript has been updated and recompiled. The retained distribution statistics were independently verified from the original processed return samples; the complete SciPy/statsmodels/Matplotlib pipeline could not be rerun in the available execution environment.
+
+## 2026-12-21 - Explain Gaussian extreme-loss comparisons
+
+- Clarify Table 4 by defining simple percentage losses, standardized log-returns, the fitted Gaussian left-tail probability and its reciprocal as an expected waiting time under independent Gaussian draws, rather than a prediction of actual recurrence. Rename the final column `Interval (days)`. Explain the four-standard-deviation comparison in the preceding distribution discussion, including its Gaussian probability, expected counts and observed counts at both frequencies. Move this comparison and slightly reduce the tail-figure width to preserve the six-page layout. No data, estimates or statistical procedures changed.
+
+## 2026-12-21 - Compare extreme-loss frequencies on the same scale
+
+- At the student's request, present the Gaussian probability of a standardized return below -4 as a percentage (0.00317%) alongside the empirical percentages (0.308% daily and 0.355% weekly), rather than comparing probabilities and observation counts. Report the approximate empirical-to-Gaussian ratios of 97 and 112. No estimates or statistical procedures changed.
+
+## 2026-12-21 - Use two-sided Gaussian tail comparison
+
+- Following Cavaliere's Part I lecture slides (`FTSE-p1-beamer.pdf`, slide 14) and the student's approval, compare the percentage of standardized returns outside [-4,4] to the Gaussian two-sided probability, 0.00633%. The already-computed empirical percentages are 0.579% daily and 0.532% weekly, approximately 91 and 84 times the Gaussian benchmark. This documents fat tails on both sides; Table 4 retains its separate focus on large losses. Values are from `results/part1/gaussian_exceedances.csv`; no analysis code or estimates changed.

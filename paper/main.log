@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.2)  21 DEC 2026 15:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.2)  21 DEC 2026 18:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -225,58 +225,66 @@ Package caption Info: End \AtBeginDocument code.
 <../figures/figure_1_prices.pdf, id=1, 543.22902pt x 362.55402pt>
 File: ../figures/figure_1_prices.pdf Graphic file (type pdf)
 <use ../figures/figure_1_prices.pdf>
-Package pdftex.def Info: ../figures/figure_1_prices.pdf  used on input line 30.
-(pdftex.def)             Requested size: 362.77264pt x 242.11884pt.
- [1
-
-{c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <../figures/figure_1_prices.pdf>]
-<../figures/figure_2_returns.pdf, id=46, 543.22902pt x 362.55402pt>
+Package pdftex.def Info: ../figures/figure_1_prices.pdf  used on input line 32.
+(pdftex.def)             Requested size: 275.71075pt x 184.00943pt.
+<../figures/figure_2_returns.pdf, id=2, 543.22902pt x 362.55402pt>
 File: ../figures/figure_2_returns.pdf Graphic file (type pdf)
 <use ../figures/figure_2_returns.pdf>
 Package pdftex.def Info: ../figures/figure_2_returns.pdf  used on input line 33.
-(pdftex.def)             Requested size: 396.63496pt x 264.71754pt.
- [2 <../figures/figure_2_returns.pdf>]
-<../figures/figure_3_autocorrelations.pdf, id=87, 543.20691pt x 463.73201pt>
+(pdftex.def)             Requested size: 275.71075pt x 184.00943pt.
+ [1
+
+{c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <../figures/figure_1_prices.pdf> <../figures/figure_2_returns.pdf>]
+<../figures/figure_3_autocorrelations.pdf, id=83, 543.20691pt x 463.73201pt>
 File: ../figures/figure_3_autocorrelations.pdf Graphic file (type pdf)
 <use ../figures/figure_3_autocorrelations.pdf>
-Package pdftex.def Info: ../figures/figure_3_autocorrelations.pdf  used on input line 60.
-(pdftex.def)             Requested size: 304.73138pt x 260.15517pt.
-<../figures/figure_4_leverage.pdf, id=88, 543.20721pt x 348.10002pt>
+Package pdftex.def Info: ../figures/figure_3_autocorrelations.pdf  used on input line 55.
+(pdftex.def)             Requested size: 445.00023pt x 118.41069pt.
+File: ../figures/figure_3_autocorrelations.pdf Graphic file (type pdf)
+<use ../figures/figure_3_autocorrelations.pdf>
+Package pdftex.def Info: ../figures/figure_3_autocorrelations.pdf  used on input line 56.
+(pdftex.def)             Requested size: 445.00023pt x 27.13545pt.
+ [2 <../figures/figure_3_autocorrelations.pdf>]
+File: ../figures/figure_3_autocorrelations.pdf Graphic file (type pdf)
+<use ../figures/figure_3_autocorrelations.pdf>
+Package pdftex.def Info: ../figures/figure_3_autocorrelations.pdf  used on input line 77.
+(pdftex.def)             Requested size: 348.26233pt x 204.00392pt.
+<../figures/figure_4_leverage.pdf, id=135, 543.20721pt x 348.10002pt>
 File: ../figures/figure_4_leverage.pdf Graphic file (type pdf)
 <use ../figures/figure_4_leverage.pdf>
-Package pdftex.def Info: ../figures/figure_4_leverage.pdf  used on input line 62.
-(pdftex.def)             Requested size: 304.73138pt x 195.28523pt.
- [3 <../figures/figure_3_autocorrelations.pdf> <../figures/figure_4_leverage.pdf>]
-<../figures/figure_5_distributions.pdf, id=174, 543.22902pt x 460.1185pt>
+Package pdftex.def Info: ../figures/figure_4_leverage.pdf  used on input line 83.
+(pdftex.def)             Requested size: 295.05537pt x 189.08133pt.
+ [3 <../figures/figure_4_leverage.pdf>]
+<../figures/figure_5_distributions.pdf, id=180, 543.22902pt x 460.1185pt>
 File: ../figures/figure_5_distributions.pdf Graphic file (type pdf)
 <use ../figures/figure_5_distributions.pdf>
-Package pdftex.def Info: ../figures/figure_5_distributions.pdf  used on input line 66.
+Package pdftex.def Info: ../figures/figure_5_distributions.pdf  used on input line 87.
 (pdftex.def)             Requested size: 401.46928pt x 340.04704pt.
  [4 <../figures/figure_5_distributions.pdf>]
-<../figures/figure_6_tails.pdf, id=231, 543.22902pt x 420.37003pt>
+<../figures/figure_6_tails.pdf, id=237, 543.22902pt x 420.37003pt>
 File: ../figures/figure_6_tails.pdf Graphic file (type pdf)
 <use ../figures/figure_6_tails.pdf>
-Package pdftex.def Info: ../figures/figure_6_tails.pdf  used on input line 101.
-(pdftex.def)             Requested size: 328.91032pt x 254.52669pt.
- [5 <../figures/figure_6_tails.pdf>] [6] (./main.aux)
+Package pdftex.def Info: ../figures/figure_6_tails.pdf  used on input line 121.
+(pdftex.def)             Requested size: 309.56569pt x 239.55566pt.
+ [5 <../figures/figure_6_tails.pdf>] (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3776 strings out of 468958
- 65507 string characters out of 5452684
- 487152 words of memory out of 5000000
- 32985 multiletter control sequences out of 15000+600000
- 635510 words of font info for 64 fonts, out of 8000000 for 9000
+ 3773 strings out of 468958
+ 65485 string characters out of 5452684
+ 488152 words of memory out of 5000000
+ 32983 multiletter control sequences out of 15000+600000
+ 635164 words of font info for 63 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,8n,65p,730b,348s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on main.pdf (6 pages, 702665 bytes).
+ 57i,8n,65p,733b,326s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on main.pdf (5 pages, 685992 bytes).
 PDF statistics:
- 359 PDF objects out of 1000 (max. 8388607)
- 195 compressed objects within 2 object streams
+ 357 PDF objects out of 1000 (max. 8388607)
+ 193 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 49 words of extra memory for PDF output out of 10000 (max. 10000000)
 

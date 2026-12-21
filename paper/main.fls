@@ -81,11 +81,11 @@ INPUT ../figures/figure_1_prices.pdf
 OUTPUT main.pdf
 INPUT ../figures/figure_1_prices.pdf
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
+INPUT ../figures/figure_2_returns.pdf
+INPUT ../figures/figure_2_returns.pdf
+INPUT ../figures/figure_2_returns.pdf
+INPUT ../figures/figure_2_returns.pdf
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map
-INPUT ../figures/figure_2_returns.pdf
-INPUT ../figures/figure_2_returns.pdf
-INPUT ../figures/figure_2_returns.pdf
-INPUT ../figures/figure_2_returns.pdf
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
@@ -93,6 +93,12 @@ INPUT ../figures/figure_3_autocorrelations.pdf
 INPUT ../figures/figure_3_autocorrelations.pdf
 INPUT ../figures/figure_3_autocorrelations.pdf
 INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
+INPUT ../figures/figure_3_autocorrelations.pdf
 INPUT ../figures/figure_4_leverage.pdf
 INPUT ../figures/figure_4_leverage.pdf
 INPUT ../figures/figure_4_leverage.pdf
@@ -105,7 +111,6 @@ INPUT ../figures/figure_6_tails.pdf
 INPUT ../figures/figure_6_tails.pdf
 INPUT ../figures/figure_6_tails.pdf
 INPUT ../figures/figure_6_tails.pdf
-INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT main.aux
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
@@ -119,4 +124,3 @@ INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfo
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
-INPUT c:/Users/pietr/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb

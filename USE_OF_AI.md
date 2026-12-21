@@ -146,3 +146,70 @@ The immediately preceding approval referred to Engle's ARCH-LM test.
 
 Prompt excerpt: "Crea il paper per la consegna e compila Part 1 rispondendo a quanto richiesto e mostrando i risultati ottenuti."
 AI drafted the English LaTeX text, equations, captions and tables from the existing Part 1 results, incorporated the supplied author details and project figures, compiled with pdfLaTeX, reviewed rendered page layouts and checked loss and distribution figures against CSV outputs. No new estimation or student verification is implied.
+
+## 2026-12-21 - Clarify unit-root testing in Part 1
+
+> non ho capito perchè qui facciamo DF e ADF su return.
+
+> specificalo meglio nel testo
+
+- AI explained the role of testing first differences, revised only the unit-root paragraph in `paper/main.tex`, recompiled with SyncTeX enabled, confirmed the PDF remains six pages, and visually inspected the revised second page. No new tests or results were produced; no student verification is implied.
+
+## 2026-12-21 - Separate unit-root and uncorrelatedness discussions
+
+> Devi fare due discorsi distinti: uno su random walk hypothesis e integration ordere e una su uncorralatedness of returns.
+
+> quindi anche le tabelle deono essere 2
+
+> io nella parte di uncorrelatedness metterei anche questo graifico
+
+- The student's attached screenshot identified the daily and weekly raw-return ACF panels. AI reorganized `paper/main.tex` into the two separate subsections and tables, moved the original raw-return ACF (with i.i.d. and HAC bands) into the uncorrelatedness section by cropping the existing vector PDF, retained the magnitude ACF panels in the volatility section, moved the ARCH-LM results into that section's prose, and updated cross-references. AI recompiled with SyncTeX, confirmed the six-page output, and visually inspected the rendered layout. The figure crops preserve the original chart data and shared lag labels. No new estimation was performed and no results or source datasets were changed; no student verification is implied.
+
+## 2026-12-21 - Simplify the HAC explanation
+
+> non ho capioto cosa si dice in questa parte, perchè si cita un paper e cosa sarebbe HAC
+
+> Non è importante che questo paragrafo sia così dettagliato, basta che spieghiamo i limiti di Ljiung-Box, quindi il perchè implementiamo HAC cofidence intervals (si dice copsì?), ovvero qual'è la caratteristica di questo tipo di procedura.
+
+- AI searched for `Lobato Nankervis Savin 2002 testing for zero autocorrelation presence statistical dependence robust test long run covariance lag products Wald` and `Newey West bandwidth floor 4(T/100)^(2/9) Bartlett HAC covariance statsmodels`, consulting the Cambridge University Press abstract of Lobato et al. (2002) and the statsmodels HAC documentation. AI explained the motivation and distinguished pointwise HAC null bands from the joint HAC Wald test.
+- AI revised the uncorrelatedness prose in `paper/main.tex` in accordance with the student's request, retained both test results and the bandwidth sensitivity check, recompiled the PDF, confirmed six pages and inspected the revised second page. No analysis was rerun or estimates changed.
+
+## 2026-12-21 - Clarify the leverage figure
+
+> cosa sono questi grafici?
+
+> spiegalo meglio sul paper
+
+- AI interpreted the attached Figure 5 and added an explanation of the cross-correlations and their relation to the leverage effect in `paper/main.tex`. AI preserved reported values and inferential qualifications, adjusted spacing, recompiled and visually inspected the affected page, and confirmed the manuscript remains six pages. No new analysis or student verification is implied.
+
+## 2026-12-21 - Remove HAC normality diagnostics and research robust JB alternatives
+
+> allora eviterei di usare HAC in qiesto caso. Modifica paper e codice. CI sono robustified versions of JB?
+
+> Remove both HAC normality diagnostics; retain conventional JB and graphical/tail evidence
+
+- AI checked `scripts/analyze_safran_part1.py` and `results/part1/distribution_statistics.csv`, including an independent calculation of the excess-kurtosis standard errors using the existing standardized returns and Bartlett bandwidths. AI explained the very large empirical HAC standard errors and why failure to reject does not establish Gaussianity. The student subsequently decided to remove both HAC normality diagnostics.
+- Actual research queries: `Gel Gastwirth 2008 robust modification Jarque Bera test normality mean absolute deviation independent sample heavy tails RJB`; `Jarque Bera test dependent time series normality robust alternative Bai Ng 2005 skewness kurtosis long run variance Lobato Velasco 2004`; `Lobato Velasco 2004 simple test of normality for time series Gaussian process skewness kurtosis studentized autocovariances gamma cubic fourth PDF`; `Gel Gastwirth robust Jarque Bera 6 64 2008 robust JB RJB formula independent time series`; `"robust Jarque" "64" "Gel" Gastwirth test MAAD pdf formula 2008`; `Gel Gastwirth robust Jarque Bera 6 64 2008 robust JB law scale absolute deviation median formula R package lawstat`. Consulted the published Gel and Gastwirth paper, Bai and Ng paper, Lobato and Velasco paper and lawstat documentation/source. These alternatives were discussed, not implemented.
+- AI removed the distribution-only HAC calculations and fields from the Python script and CSV, removed the corresponding discussion from the paper and results README, and retained the conventional JB statistic with a dependence caveat. AI parsed the edited Python source and independently recomputed the retained distribution statistics including JB from the unchanged processed CSVs using NumPy; all matched. The full pipeline was not rerun because the available embedded Python lacks SciPy, statsmodels and Matplotlib, and the user's WindowsApps Python could not be launched in the sandbox. AI recompiled with SyncTeX and visually inspected the revised distribution page. No student verification is implied.
+
+## 2026-12-21 - Explain the extreme-loss table
+
+> non ho capito bene che si fa qui
+
+> spiegalo meglio nel paper
+
+- AI explained the screenshot of Table 4 and its Gaussian benchmark, rewrote the manuscript explanation, relocated the comparison of observations below minus four standard deviations, and clarified the interval column heading. AI recompiled with SyncTeX and visually inspected pages 4 and 5, confirming that the paper remains six pages. No new analysis was performed.
+
+## 2026-12-21 - Express Gaussian and empirical tail frequencies as percentages
+
+> perchè quando usi gaussian distribution metti la percentuale e invece per actual distribution conti il numero di girni? ho bisogno di due percentuali comparabili
+
+- AI converted the Gaussian benchmark to a percentage, revised the text to directly compare it with the empirical percentages, calculated approximate frequency ratios, and recompiled the manuscript, confirming six pages. No new statistical analysis was performed.
+
+## 2026-12-21 - Align the tail comparison with lecture slides
+
+> nelle slides del prof secondo te come fa?
+
+> ok fai così
+
+- AI located the two-sided four-standard-deviation comparison on slide 14 of `FTSE-p1-beamer.pdf`, checked the existing `gaussian_exceedances.csv` and recommended using both tails in the distribution paragraph while keeping the loss table separate. The student approved; AI revised the paragraph, recompiled and visually inspected page 4, confirming six pages. No new analysis was performed.
