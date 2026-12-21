@@ -46,3 +46,22 @@ python scripts/prepare_safran_returns.py
 This uses the original snapshot at `data/raw/safran_yahoo_daily.json` and regenerates the two CSVs and metadata. To fetch the same date range again, run `python scripts/prepare_safran_returns.py --download`. Yahoo may revise historical adjustments or refuse automated downloads, so for exact replication preserve the original raw file. If necessary, open the exact `source_url` in the metadata in a browser and save the JSON at the raw path. Do not silently substitute monthly data.
 
 See `DECISIONS.md` for the cleaning policy and analytical reasoning, and `USE_OF_AI.md` for the implementation and verification record.
+
+### Part I: graphical analysis
+
+After preparing the datasets, run the plotting script from the repository root:
+
+```bash
+python -m pip install numpy matplotlib scipy
+python scripts/plot_safran.py
+```
+
+The script produces the following three figures in `figures/`, each as a vector PDF for LaTeX and a 300-dpi PNG preview:
+
+| Figure | Panels |
+| --- | --- |
+| `figure_1_prices` | Daily adjusted stock price `P_t` and log-price `p_t` over time |
+| `figure_2_returns` | Daily and weekly log-return time series on a common scale |
+| `figure_3_distributions` | Daily and weekly density-normalized histograms, Gaussian kernel density estimates, fitted Gaussian densities, and Normal Q-Q plots of standardized returns |
+
+Return units are decimals. The Gaussian benchmark uses the sample mean and sample standard deviation at each frequency. The Q-Q plots use standardized empirical quantiles versus standard-normal quantiles, with a common axis scale and a `y = x` reference line. See `DECISIONS.md` for the plotting choices.

@@ -60,3 +60,25 @@ The choice of Safran was made by the students; AI selected the data source and i
 - AI attempted to stage the seven intended files, but Git could not create `.git/index.lock` because the sandbox denies writes to `.git`. Staging, committing and pushing were therefore not completed by AI. The student was given PowerShell commands that explicitly stage the files, verify both logs, check the staged diff, commit and push.
 - AI guided the student to the desktop application's local sandbox configuration. The student changed the sandbox to workspace write and retained on-request approval. An initial retry still failed at `.git/index.lock`; the student then requested another retry after being advised to reopen the application. No data or methodological changes were made during this troubleshooting.
 - The subsequent retry also failed at the staging step with the same `.git/index.lock` permission error. No commit or push was executed.
+
+## 2026-12-21 - Part I graphical analysis of prices and returns
+
+### Relevant user prompts
+
+> hai tenuti i dati su price o solo su returns? se no, crea anche il dataset con la serie storica sui prezzi dello stock. cosa si intende con "Provide a graphical analysis of price and returns (levels, distribution, etc.)" in Part 1? Io pensavo di dare in output il sia il grafico del prezzo dello stock sia dei returns nel tempo, assieme alla distribuzione empirica dei returns.
+
+> aggiungerei anche il plot di p_t
+
+> Ok, produci le tre figure come abbiamo appena discusso, sia per i daily returns che per i weekly returns. Mi piace anche l'idea della gaussian density e QQ plot
+
+### Tasks performed by AI
+
+- Confirmed that the existing CSVs contain adjusted price and log-price as well as returns; no new price dataset was necessary. Suggested the fitted Gaussian density and Q-Q diagnostic; the student accepted both and requested the additional log-price panel.
+- Inspected the data, computed preliminary numerical distribution summaries to guide plot limits, implemented `scripts/plot_safran.py` using NumPy, Matplotlib and SciPy, and executed it to generate all three figures in PDF and PNG.
+- Visually inspected the rendered PNGs; revised the price-level lower axis limit, the Q-Q panels to have common standardized axes, and typography, then regenerated the figures. Checked the expected sample sizes. The graphical choices and preliminary visual interpretation are documented in `DECISIONS.md` and replication instructions in `README.md`. No formal statistical test or econometric estimation was performed; the data preparation was not modified.
+
+### Publication request
+
+> Esegui commit e push su un branch nominato "PART 1"
+
+- AI checked the working tree, branch name validity and pending changes. Git rejected `PART 1` because spaces are not permitted in branch names; `PART-1` is the proposed replacement. The attempt to create the branch failed because the sandbox denies writes to `.git/refs/heads/`. No commit or push was executed by AI; terminal instructions were supplied to the student. The intended commit is `Add Part 1 graphical analysis of Safran prices and returns`.
