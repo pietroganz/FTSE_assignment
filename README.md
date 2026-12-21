@@ -56,17 +56,16 @@ python -m pip install numpy matplotlib scipy statsmodels
 python scripts/analyze_safran_part1.py
 ```
 
-Tested with Python 3.14.6 and NumPy 2.4.6, SciPy 1.18.0, Matplotlib 3.11.0 and statsmodels 0.14.6. The script produces the following seven figures in `figures/`, each as a vector PDF for LaTeX and a 300-dpi PNG preview:
+Tested with Python 3.14.6 and NumPy 2.4.6, SciPy 1.18.0, Matplotlib 3.11.0 and statsmodels 0.14.6. The script produces the following six figures in `figures/`, each as a vector PDF for LaTeX and a 300-dpi PNG preview:
 
 | Figure | Panels |
 | --- | --- |
 | `figure_1_prices` | Daily adjusted stock price `P_t` and log-price `p_t` over time |
 | `figure_2_returns` | Daily and weekly log-return time series on a common scale |
 | `figure_3_autocorrelations` | ACFs of returns, absolute returns and squared returns; conventional and HAC-robust pointwise null bands for returns |
-| `figure_4_multiperiod` | Overlapping OLS long-horizon slopes (1–10 years), without inferential bands |
-| `figure_5_leverage` | Return–future-volatility-proxy cross-correlations, with pointwise HAC null bands |
-| `figure_6_distributions` | Standardized return histograms, Gaussian kernel density estimates, standard normal densities and Normal Q-Q plots |
-| `figure_7_tails` | Left and right empirical log survival curves and Hill estimates versus the number of upper order statistics |
+| `figure_4_leverage` | Return–future-volatility-proxy cross-correlations, with pointwise HAC null bands |
+| `figure_5_distributions` | Standardized return histograms, Gaussian kernel density estimates, standard normal densities and Normal Q-Q plots |
+| `figure_6_tails` | Left and right empirical log survival curves and Hill estimates versus the number of upper order statistics |
 
 Return units are decimals except for explicitly labeled percentage losses. The distribution plots standardize by the sample mean and sample standard deviation at each frequency and compare with `N(0,1)`. To regenerate only the introductory price/return figures and the distribution figure, use `python scripts/plot_safran.py`.
 

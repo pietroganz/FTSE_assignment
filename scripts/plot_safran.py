@@ -156,7 +156,7 @@ def distribution_figure(daily_returns, weekly_returns):
     qq_panel(axes[1, 1], weekly_returns, WEEKLY, "(d) Weekly Normal Q–Q plot", xlim, ylim)
     axes[0, 0].legend(loc="upper left", fontsize=8, frameon=False)
     axes[1, 0].legend(loc="upper left", fontsize=8, frameon=False)
-    save_figure(fig, "figure_6_distributions")
+    save_figure(fig, "figure_5_distributions")
 
 
 def set_style():
@@ -191,7 +191,7 @@ def main():
     price_figure(daily)
     return_figure(daily_dates, daily_returns, weekly_dates, weekly_returns)
     distribution_figure(daily_returns, weekly_returns)
-    print(f"Created figures 1, 2 and 6 in PDF and PNG in {FIGURES}")
+    print(f"Created figures 1, 2 and 5 in PDF and PNG in {FIGURES}")
 
 
 if __name__ == "__main__":

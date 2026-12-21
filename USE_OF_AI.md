@@ -119,3 +119,25 @@ The immediately preceding approval referred to Engle's ARCH-LM test.
 - AI selected the transparent BIC ADF specification, lag and HAC bandwidth rules, absolute/squared-return leverage proxies, Hill thresholds and plot organization; the student chose the core outline, explicitly approved long-horizon overlapping point estimates without inference and ARCH-LM, and declined news-impact analysis. AI additionally implemented a dependence-robust skewness/kurtosis test and, after observing its lack of rejection, a supplementary exploratory CDF-moment test; both are reported, not selectively omitted.
 - Script assertions checked daily and weekly log-price differences against returns, sample sizes, formula-equivalence for Ljung–Box and JB and multiperiod windows/OLS slopes. Independently cross-checked all ACFs against statsmodels, multiperiod slopes against direct sliding-window sums and `scipy.stats.linregress`, leverage estimates against `numpy.corrcoef`, and tabulated Hill estimates against the direct log-ratio formula. Compared all three processed data files to HEAD after normalizing Windows line endings and checked Git had no data changes. Inspected previews of the five new/revised figures and verified all seven PNGs and PDF signatures/end markers. The independent raw-byte comparison initially failed due to line endings; normalized content comparison succeeded. The data were not re-downloaded and no independent raw-source audit or student verification was claimed.
 - AI confirmed that the local branch was `PART-1`, synchronized with `origin/PART-1` before editing, and attempted to stage the intended files (both documentation logs, README, two scripts, figures and Part I numerical results). Git failed to create `.git/index.lock` because of the sandbox restriction. No commit or push was executed; the student was supplied guarded PowerShell instructions to stage both logs, verify the staged files, commit `Complete Part 1 stylized facts analysis` and push `PART-1`.
+
+## 2026-12-21 - Remove multiperiod regression analysis
+
+> Rimuoverei completamente la parte di multipriod regression
+
+- The student chose to remove the long-horizon regression exercise entirely. AI removed its functions and calls from the analysis script, its CSV and two graphics, and the corresponding section and references from the current results documentation. Renumbered the remaining figures 4-6 and updated both scripts and README files. The historical analytical and AI-use records were retained.
+- AI reran the revised analysis in a temporary directory: all ten remaining CSVs reproduced exactly after text newline normalization, all six PNGs matched byte for byte, and six PDFs were generated with the expected filenames. No remaining results or input data were changed. No new research queries were used.
+
+## 2026-12-21 - Document daily versus weekly conclusions
+
+> Come cambiano le analisi fatte in Part 1 da daily a weekly returns?
+
+> aggiungi le conclusioni a cui siamo giunti su weekly vs daily in decisions
+
+- AI compared the existing reported daily/weekly results and documented the qualitative conclusions, numerical comparisons, limitations and implications for Part II in `DECISIONS.md`. The comparison excludes the subsequently removed multiperiod regressions; no new tests, data alterations or research searches were carried out.
+
+### Publication request
+
+> esegui commit e push delle ultime modifiche
+
+- The student requested publication of the removal of multiperiod regressions and documentation of the daily-versus-weekly comparison. AI verified the pending files on `PART-1`, checked the diff for whitespace errors and confirmed that the processed data were unchanged. The intended commit is `Remove multiperiod regressions and document frequency comparison`.
+- Git staging failed because the sandbox cannot create `.git/index.lock`; the commit and push did not run. AI supplied PowerShell commands with the Git pager disabled for the staged diff and explicit verification of both logs.

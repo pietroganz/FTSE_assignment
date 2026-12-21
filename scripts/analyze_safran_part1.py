@@ -127,29 +127,6 @@ def acf_and_tests(freq, r):
     return rows, tests
 
 
-def multiperiod_rows(freq, r, periods_per_year):
-    # Adjacent past and future windows do not overlap *within* a regression row;
-    # the rows overlap as t advances by one observation. No inferential output.
-    cs = np.r_[0., np.cumsum(r)]
-    rows = []
-    for years in range(1, 11):
-        k = years * periods_per_year
-        if 2*k >= len(cs):
-            raise ValueError(f"Insufficient observations for {years}-year horizon")
-        past = cs[k:len(cs)-k] - cs[:len(cs)-2*k]
-        future = cs[2*k:] - cs[k:len(cs)-k]
-        np.testing.assert_allclose(past[0], r[:k].sum(), atol=1e-12)
-        np.testing.assert_allclose(future[0], r[k:2*k].sum(), atol=1e-12)
-        intercept, beta = np.linalg.lstsq(np.c_[np.ones(len(past)), past],
-                                         future, rcond=None)[0]
-        np.testing.assert_allclose(beta, np.cov(future, past)[0, 1] / np.var(past, ddof=1))
-        rows.append(dict(frequency=freq, horizon_years=years, k_observations=k,
-                         overlapping_regression_rows=len(past),
-                         disjoint_pair_count=len(r)//(2*k),
-                         intercept=intercept, beta_hat=beta))
-    return rows
-
-
 def leverage_rows(freq, r):
     rows = []
     for transform, proxy in (("abs(r)", np.abs(r)), ("r^2", r**2)):
@@ -313,20 +290,6 @@ def acf_figure(rows):
     save_figure(fig, "figure_3_autocorrelations")
 
 
-def multiperiod_figure(rows):
-    fig, ax = plt.subplots(figsize=(7.4, 3.4), layout="constrained")
-    ax.axhline(0, color=NEUTRAL, linewidth=.9, linestyle="--")
-    for freq, color in COLORS.items():
-        d = select(rows, frequency=freq)
-        ax.plot(cols(d, "horizon_years"), cols(d, "beta_hat"), color=color,
-                label=freq, marker="o", markersize=4, linewidth=1.5)
-    ax.set_xticks(range(1, 11)); ax.set_xlabel("Return horizon (years)")
-    ax.set_ylabel(r"OLS estimate $\widehat{\beta}_k$")
-    ax.grid(axis="y", color="#DCE2E7", linewidth=.5)
-    ax.legend(frameon=False, loc="best")
-    save_figure(fig, "figure_4_multiperiod")
-
-
 def leverage_figure(rows):
     fig, axes = plt.subplots(2, 2, figsize=(7.4, 4.7), sharex=True, layout="constrained")
     for i, (proxy, label) in enumerate((("r^2", r"$r_{t+k}^2$"), ("abs(r)", r"$|r_{t+k}|$"))):
@@ -346,7 +309,7 @@ def leverage_figure(rows):
         for ax in axes[i]:
             ax.set_ylim(lo, hi)
     axes[0, 0].legend(loc="best", fontsize=7, frameon=False)
-    save_figure(fig, "figure_5_leverage")
+    save_figure(fig, "figure_4_leverage")
 
 
 def tail_figure(curves, thresholds, survival):
@@ -377,7 +340,7 @@ def tail_figure(curves, thresholds, survival):
         for axis in (ax, hill):
             axis.grid(axis="y", color="#DCE2E7", linewidth=.5)
     axes[0, 0].legend(frameon=False, fontsize=8, loc="best")
-    save_figure(fig, "figure_7_tails")
+    save_figure(fig, "figure_6_tails")
 
 
 def main():
@@ -395,12 +358,11 @@ def main():
     if (len(rD), len(rW)) != (5528, 1127):
         raise ValueError("Unexpected main sample sizes; verify data preparation")
 
-    unit, acfs, tests, multi, leverage = [], [], [], [], []
+    unit, acfs, tests, leverage = [], [], [], []
     dist, exceed, curves, thresholds, survival = [], [], [], [], []
-    for freq, p, r, nyr in (("Daily", pD, rD, 252), ("Weekly", pW, rW, 52)):
+    for freq, p, r in (("Daily", pD, rD), ("Weekly", pW, rW)):
         unit.extend(unit_root_rows(freq, p, r))
         acf, test = acf_and_tests(freq, r); acfs.extend(acf); tests.extend(test)
-        multi.extend(multiperiod_rows(freq, r, nyr))
         leverage.extend(leverage_rows(freq, r))
         distribution, extremes = distributions(freq, r); dist.append(distribution); exceed.extend(extremes)
         hill, tail, surv = hill_and_survival(freq, r)
@@ -408,7 +370,7 @@ def main():
 
     losses = extreme_losses(datesD, rD)
     for file, rows in (("unit_root_tests.csv", unit), ("autocorrelations.csv", acfs),
-                       ("dependence_tests.csv", tests), ("multiperiod_regressions.csv", multi),
+                       ("dependence_tests.csv", tests),
                        ("leverage.csv", leverage), ("distribution_statistics.csv", dist),
                        ("gaussian_exceedances.csv", exceed), ("five_largest_daily_losses.csv", losses),
                        ("hill_curve.csv", curves), ("tail_indices.csv", thresholds),
@@ -418,11 +380,10 @@ def main():
     price_figure(daily)
     return_figure(datesD, rD, datesW, rW)
     acf_figure(acfs)
-    multiperiod_figure(multi)
     leverage_figure(leverage)
     distribution_figure(rD, rW)
     tail_figure(curves, thresholds, survival)
-    print(f"Part I complete: {OUT}, plus seven numbered figures (PDF and PNG).")
+    print(f"Part I complete: {OUT}, plus six numbered figures (PDF and PNG).")
 
 
 if __name__ == "__main__":
