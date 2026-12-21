@@ -141,3 +141,8 @@ The immediately preceding approval referred to Engle's ARCH-LM test.
 
 - The student requested publication of the removal of multiperiod regressions and documentation of the daily-versus-weekly comparison. AI verified the pending files on `PART-1`, checked the diff for whitespace errors and confirmed that the processed data were unchanged. The intended commit is `Remove multiperiod regressions and document frequency comparison`.
 - Git staging failed because the sandbox cannot create `.git/index.lock`; the commit and push did not run. AI supplied PowerShell commands with the Git pager disabled for the staged diff and explicit verification of both logs.
+
+## 2026-12-21 - Part 1 manuscript
+
+Prompt excerpt: "Crea il paper per la consegna e compila Part 1 rispondendo a quanto richiesto e mostrando i risultati ottenuti."
+AI drafted the English LaTeX text, equations, captions and tables from the existing Part 1 results, incorporated the supplied author details and project figures, compiled with pdfLaTeX, reviewed rendered page layouts and checked loss and distribution figures against CSV outputs. No new estimation or student verification is implied.
