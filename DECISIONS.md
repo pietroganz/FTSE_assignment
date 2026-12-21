@@ -19,3 +19,32 @@
 ## 2026-12-21 - Retain only the post-merger Safran sample
 
 - The student decided to retain only the main post-merger sample (11 May 2005-18 December 2026), superseding the earlier proposal to maintain a separate extended sample for robustness analysis. The processed daily and weekly series and the replication script now contain only that sample; the pre-merger data remain solely in the unchanged raw provider snapshot for provenance and exact replication. Return definitions, cleaning rules and sample counts are unchanged.
+
+## 2026-12-21 — Part II: Document preliminary model evaluation discussion
+
+- The student authorized recording the preliminary discussion about GARCH specification assessment in `USE_OF_AI.md`, preserving the distinction between the student's original ideas (standardized residuals and empirical versus model-implied News Impact Curves) and AI suggestions.
+- No substantive new econometric or implementation decision has been finalized in this documentation-only commit. Candidate diagnostics, information criteria, simulation-based stylized-fact checks and the separation of in-sample and out-of-sample evaluation remain proposals for discussion, not an adopted empirical protocol.
+- No data, code, figures or model estimates have been changed. Both cumulative logs are updated together on `PART-2` in accordance with `AGENTS.md`.
+
+## 2026-12-21 — Part II: Baseline GARCH and evidence-driven candidate selection
+
+- The student decided to begin with a GARCH(1,1) benchmark for daily and weekly Safran log-returns, estimated separately on the first two-thirds of each chronological return sample, and to construct a decision matrix linking empirical stylized facts to candidate model extensions.
+- The rationale is to establish a parsimonious benchmark before considering more elaborate specifications, and to restrict the subsequent candidate set using empirical evidence rather than estimating all possible GARCH variants indiscriminately.
+- The proposed implementation uses 3,685 daily and 751 weekly returns (floor of two-thirds of 5,528 and 1,127, respectively; counts and cutoff dates to be verified against the files), with the last third reserved for out-of-sample analysis. Because Part I uses the full sample, recheck any evidence used for specification selection on the training sample to avoid using holdout information.
+- AI proposed a constant conditional mean, Gaussian QMLE with robust standard errors, and a GARCH(1,1) conditional variance as the initial benchmark. These are starting assumptions rather than final claims about Safran; report parameter estimates, persistence, stationarity and positivity conditions, likelihood/information criteria, convergence and standardized-residual diagnostics. Preserve the decimal-return convention and document any numerical rescaling.
+- Treat conditional mean, conditional variance dynamics and innovation distribution as distinct specification dimensions. A near-unit persistence estimate is not by itself evidence for IGARCH or FIGARCH; unconditional return fat tails do not by themselves imply non-Gaussian innovations. Asymmetric volatility responses and innovation skewness are different features. Model selection and adequacy checks will follow estimation.
+- The following candidate-screening matrix was proposed during the discussion. It is a provisional theoretical guide, not a record of empirical findings; the daily and weekly candidate sets must be determined separately.
+
+| Empirical evidence | Diagnostic or evidence to consider | Candidate specification |
+| --- | --- | --- |
+| Volatility clustering | ACF of squared and absolute returns | ARCH/GARCH; GARCH(1,1) baseline |
+| Asymmetric news impact / leverage | Empirical NIC and signed-return/future-volatility dependence | GJR-GARCH, AGARCH, TGARCH, EGARCH; asymmetric log-GARCH or APARCH as further options |
+| Persistence consistent with integrated variance | Persistence estimate and additional specification evidence | IGARCH (not merely because estimated persistence is close to one) |
+| Long memory in volatility | Slow decay at long lags and dedicated long-memory analysis; distinguish from breaks and high short-memory persistence | FIGARCH |
+| Power-dependent volatility dynamics | Diagnostics across powers of absolute returns | APARCH, TGARCH |
+| Remaining heavy tails in standardized residuals | Distributional diagnostics against the fitted innovation law | Student-t innovations |
+| Remaining skewness and heavy tails in standardized residuals | Asymmetric distributional diagnostics | Skewed Student-t innovations |
+| Non-Gaussian residual shape | Distributional diagnostics | GED as an alternative |
+| Nonzero conditional mean or linear return dependence | Mean and autocorrelation diagnostics | Constant mean, AR/ARMA; zero mean as a restricted alternative |
+
+- No final candidate subset has yet been chosen, and no GARCH estimation, diagnostic or simulation was performed by ChatGPT in this interaction. The Codex implementation prompt is recorded in `USE_OF_AI.md`. This is a documentation-only commit.
