@@ -86,3 +86,83 @@ The student independently proposed recursive computation of standardized residua
 ### Status and limitations
 
 These are preliminary methodological suggestions, not implemented analysis or student-approved final specifications. No model was fitted, no empirical diagnostic was run, no simulation was performed, and no preferred specification was selected in this interaction. The student authorized documenting the discussion. This commit updates only the two documentation logs on PART-2.
+
+## 2026-12-21 — Part II: Baseline implementation prompt and candidate model decision matrix
+
+### Relevant user prompts (verbatim)
+
+> Ora, ci sono tante versioni generalizzate di GARCH. Ognuno raccoglie alcunistilized fact: asimmetrie, leverage, integrazione frazionaria, etc. Però per scegliere quale usare mi servono gli stilized facts di questi dati, che ancra non ho, corretO?
+
+> ok quindi direi due cose: 1 ) Implementiamo un GARCH(1,1) sui rendimenti dei primi 2/3 sia per frequenza giornaliera che settimanale, fammi un promp per codex per uesto. 2) Crreiamo un amatrice decisionale che ci ariuta a capire, unavolta che avremo i facts dalla part 1, qusle modello raccoglie quale facts e quindi quale subset di modelli candidare.
+
+> ok . riporta questa interazione sul git
+
+### Student input and AI contribution
+
+- The student proposed estimating the GARCH(1,1) benchmark for both frequencies on the first two-thirds and constructing a decision matrix that maps the Part I stylized facts to a restricted set of candidate specifications.
+- ChatGPT distinguished evidence-driven candidate screening from final model selection, warned about look-ahead bias if full-sample Part I findings drive training-sample specification selection, and suggested checking the evidence separately on the training samples.
+- ChatGPT drafted the implementation prompt below, proposed a constant-mean Gaussian-QMLE benchmark with robust inference, and suggested preliminary residual diagnostics and numerical outputs.
+- ChatGPT provided a qualitative comparison of ARCH, GARCH, IGARCH, GJR-GARCH, AGARCH, TGARCH, EGARCH, asymmetric log-GARCH, APARCH and FIGARCH, a mapping from empirical diagnostics to candidate extensions, separate innovation-distribution and conditional-mean decision tables, and an interactive daily/weekly candidate checklist in chat. No boxes were selected and no empirical evidence was asserted by the checklist. The operational decision matrix is recorded in `DECISIONS.md`. The qualitative mapping is not a guarantee of any model's empirical fit or moment properties.
+- AI cautioned that high persistence does not establish fractional integration, and that unconditional fat tails can arise even under Gaussian GARCH innovations. APARCH and alternative innovation distributions were presented as operational extensions rather than requirements of the assignment.
+
+### AI-generated prompt for Codex (as provided in chat)
+
+> We are starting Part II of the Financial and Time Series Econometrics assignment.
+>
+> Work exclusively on the existing `PART-2` branch. Read `AGENTS.md`, `README.md`, `DECISIONS.md` and `USE_OF_AI.md` before implementing anything.
+>
+> ### Objective
+>
+> Implement a baseline GARCH(1,1) model separately for daily and weekly Safran log-returns, using only the first two-thirds of each sample.
+>
+> ### Data
+>
+> - Reuse the existing processed datasets in `data/processed/`.
+> - Preserve the original data and course notation.
+> - Exclude the initial missing daily return before splitting the sample.
+> - Use a chronological split, rounding the training sample size down: 3,685 daily returns and 751 weekly returns, subject to verification against the actual files.
+> - Keep the remaining observations untouched for future out-of-sample analysis.
+> - Report the exact starting and ending dates of each training sample.
+>
+> ### Model specification
+>
+> Estimate a constant conditional mean and a GARCH(1,1) conditional variance using Gaussian quasi-maximum likelihood, with robust standard errors.
+>
+> Report:
+>
+> - Parameter estimates, robust standard errors, test statistics and p-values.
+> - Log-likelihood, AIC and BIC.
+> - Volatility persistence (alpha + beta).
+> - Whether positivity and covariance-stationarity conditions are satisfied.
+> - Estimated unconditional variance, when it exists.
+> - Optimizer convergence and potential numerical issues.
+>
+> Use a reliable Python econometrics library, such as `arch`. If returns are rescaled internally for numerical stability, document the transformation and report quantities consistently with the original decimal-return convention.
+>
+> ### Preliminary specification diagnostics
+>
+> Recursively compute the fitted conditional variance, conditional standard deviation and standardized residuals.
+>
+> Produce:
+>
+> - Conditional volatility time series.
+> - Standardized residual time series.
+> - ACFs of standardized residuals, squared standardized residuals and absolute standardized residuals.
+> - Normal Q-Q plots of standardized residuals.
+> - Preliminary serial-dependence and remaining ARCH-effect tests, explicitly documenting their assumptions and limitations.
+>
+> ### Implementation
+>
+> Create a dedicated, reproducible Part II Python script. Save numerical results in structured tables and figures in PDF and PNG format, following the existing repository organization and avoiding interference with Part I.
+>
+> Keep daily and weekly results clearly separated.
+>
+> Do not estimate alternative GARCH specifications yet, select a final model, or use the holdout sample for model selection.
+>
+> Update both `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, including this prompt, assumptions, implementation decisions, actual verification performed and limitations.
+>
+> Run the script and report the results. Do not commit or push until I have reviewed the implementation.
+
+### Status and verification
+
+The above prompt was drafted in chat for the student to use in Codex; whether it has actually been submitted or executed in Codex is not verified. The benchmark and matrix have been planned, not empirically validated. ChatGPT has not fitted models, generated numerical results, run tests, or selected a final specification in this interaction. At the student's request, ChatGPT records the discussion and planned workflow in the two cumulative logs on PART-2, without changing code, datasets or figures.
