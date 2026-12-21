@@ -60,3 +60,29 @@ The choice of Safran was made by the students; AI selected the data source and i
 - AI attempted to stage the seven intended files, but Git could not create `.git/index.lock` because the sandbox denies writes to `.git`. Staging, committing and pushing were therefore not completed by AI. The student was given PowerShell commands that explicitly stage the files, verify both logs, check the staged diff, commit and push.
 - AI guided the student to the desktop application's local sandbox configuration. The student changed the sandbox to workspace write and retained on-request approval. An initial retry still failed at `.git/index.lock`; the student then requested another retry after being advised to reopen the application. No data or methodological changes were made during this troubleshooting.
 - The subsequent retry also failed at the staging step with the same `.git/index.lock` permission error. No commit or push was executed.
+
+## 2026-12-21 — Part II: Preliminary GARCH model evaluation strategy
+
+### Relevant user prompts
+
+> si. Primo punto da capire è: Diciamo che scwgliamo un modello M: Come valuto se ha fatto un buon lavoro? Dagli appunti e slide ( in generake dalle lezioni) mi vengono in mente alemno 2 modi: 1) Una volta stimato il modello calcolo ricorsivamente z_t e vedo se è iid o MDS etc- 2) verifico che la news impact curve empirica e quella indotta dal mio modlelo siano simili.
+
+> In base a quello che dicno le istruzioni, questa ulrima interazione tra me e te andrebbe annotatat in use of AI?
+
+> ok trascrivile
+
+### Student input
+
+The student independently proposed recursive computation of standardized residuals and assessment of their dependence structure (i.i.d., MDS), and comparison of the empirical and model-implied News Impact Curves (NICs).
+
+### AI contribution
+
+- ChatGPT discussed standardized residuals, their centering and normalization, conditional mean and variance diagnostics (ACFs, autocorrelation tests and ARCH-LM), nonlinear dependence and innovation-distribution diagnostics. It emphasized that failure to reject autocorrelation does not establish MDS or independence.
+- Explained the asymmetric GJR-GARCH NIC and the difficulty of estimating an empirical NIC because conditional variance is unobserved; suggested using squared returns as a noisy proxy while accounting for past volatility.
+- Suggested simulating returns from estimated models and comparing empirical and simulated stylized facts, including return autocorrelations, volatility clustering, tail behavior, leverage and extreme losses.
+- Suggested comparing candidate models via AIC/BIC without treating these criteria alone as proof of adequate specification, and separating in-sample model selection from out-of-sample forecast evaluation.
+- Inspected the published GitHub branches and Part I documentation to establish that the datasets are available on PART-2 while the published PART-1 work had reached graphical analysis. Proposed recording the methodological discussion in this log.
+
+### Status and limitations
+
+These are preliminary methodological suggestions, not implemented analysis or student-approved final specifications. No model was fitted, no empirical diagnostic was run, no simulation was performed, and no preferred specification was selected in this interaction. The student authorized documenting the discussion. This commit updates only the two documentation logs on PART-2.

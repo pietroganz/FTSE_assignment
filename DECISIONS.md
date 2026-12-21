@@ -19,3 +19,9 @@
 ## 2026-12-21 - Retain only the post-merger Safran sample
 
 - The student decided to retain only the main post-merger sample (11 May 2005-18 December 2026), superseding the earlier proposal to maintain a separate extended sample for robustness analysis. The processed daily and weekly series and the replication script now contain only that sample; the pre-merger data remain solely in the unchanged raw provider snapshot for provenance and exact replication. Return definitions, cleaning rules and sample counts are unchanged.
+
+## 2026-12-21 — Part II: Document preliminary model evaluation discussion
+
+- The student authorized recording the preliminary discussion about GARCH specification assessment in `USE_OF_AI.md`, preserving the distinction between the student's original ideas (standardized residuals and empirical versus model-implied News Impact Curves) and AI suggestions.
+- No substantive new econometric or implementation decision has been finalized in this documentation-only commit. Candidate diagnostics, information criteria, simulation-based stylized-fact checks and the separation of in-sample and out-of-sample evaluation remain proposals for discussion, not an adopted empirical protocol.
+- No data, code, figures or model estimates have been changed. Both cumulative logs are updated together on `PART-2` in accordance with `AGENTS.md`.
