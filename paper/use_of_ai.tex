@@ -1,0 +1,56 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=24mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\begin{document}
+\begin{center}
+{\small Universit\`a di Bologna \quad Financial and Time Series Econometrics \quad 2026--27}\\[10pt]
+{\LARGE\bfseries Use of AI in the Safran assignment}\\[4pt]
+{\large Part I}\\[6pt]
+Pietro Ganzerli \quad Pietro Menci \quad Gianluca Tisci
+\end{center}
+We used ChatGPT and Codex to discuss econometric choices, search for sources,
+write and run Python code, and draft and revise the LaTeX paper. AI also
+helped maintain the project logs and resolve Git conflicts.
+
+\topic{Data preparation}
+We chose Safran and asked for daily prices from a free provider. Our
+follow-up prompt specified how to construct weekly returns
+(\emph{Calcola weekly returns con la formula del multiperiod returns nelle slide}).
+AI searched for \emph{Safran SAF.PA historical data Yahoo Finance adjusted close
+historic prices Euronext Paris Safran} and wrote Python code to retrieve and
+process the prices. We chose to retain only the post-merger sample.
+
+The code checked that summing daily log-returns within each week gave the
+same result as differencing consecutive week-end log-prices. This verifies
+the aggregation method but cannot establish the accuracy of the source data.
+
+\topic{Empirical properties of returns}
+We proposed unit-root tests, autocorrelation plots, normality tests and Hill
+estimates. AI implemented the calculations, produced tables and figures,
+and drafted interpretations. AI suggested Gaussian Q-Q plots and implemented
+the heteroskedasticity-robust autocorrelation tests, while we approved the
+ARCH-LM test and subsequently requested the removal of multiperiod regressions.
+We asked for separate discussions of the order of integration and serial
+correlation. One relevant search query was \emph{testing serial correlation
+robust to conditional heteroskedasticity autocorrelations Lobato Nankervis
+Savin 2002 test}.
+
+We also asked AI to check the lecture slides (\emph{nelle slides del prof
+secondo te come fa?}). Following slide 14, we compared the observed share
+of returns more than four standard deviations from the mean in either
+direction with the Gaussian probability.
+
+After seeing the results, we asked AI to remove two dependence-robust
+normality tests. The original results remain in the project logs. We retained
+the conventional Jarque--Bera statistic as a descriptive diagnostic because
+its usual calibration does not account for dependence. AI rechecked the
+retained distribution statistics separately but could not rerun the full
+Part I analysis after that revision.
+
+\medskip
+{\small The cumulative logs \texttt{USE\_OF\_AI.md} and \texttt{DECISIONS.md}
+record the detailed prompts, searches, checks and revisions.}
+\end{document}
