@@ -1,0 +1,47 @@
+{
+  "python": "3.14.5",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "matplotlib": "3.10.9"
+  },
+  "script_sha256": "baddd9b661105ae3f43b59e3bdbb5e7ad8aae633e33c06d0f3850d47c93cc5ae",
+  "baseline_input_sha256": {
+    "run_manifest.json": "d50d57fb994bb56802e975d95c3d3f403ba8854e86a8023efb49519ad0b0c154",
+    "daily/parameters.csv": "db6907bbb075c09e0f7e56d65fe8c09745a54daae069defa521cf8cb38f172a1",
+    "daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "daily/training_fitted.csv": "f41ea3d9415a7b425ee9baaa52c1116a392203c082a579d1a98072b770eac280",
+    "weekly/parameters.csv": "6a151395ef73b03a156eed8b367636efb2ba323a74359eb2adda1872abfc205e",
+    "weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "weekly/training_fitted.csv": "fd24000401c26f315f22e673472346fc4e93901e8ec893e48fa50087ed0c6a91"
+  },
+  "holdout_read_or_used": false,
+  "model_reestimated": false,
+  "alternative_model_fitted": false,
+  "bin_widths": {
+    "daily": [
+      0.005,
+      0.01,
+      0.015
+    ],
+    "weekly": [
+      0.01,
+      0.02,
+      0.03
+    ]
+  },
+  "primary_bin_widths": {
+    "daily": 0.01,
+    "weekly": 0.02
+  },
+  "minimum_bin_count_flag": 20,
+  "reference_h": "median of all fitted training conditional variances",
+  "lecture_reference": {
+    "title": "FTSE-p1-beamer.pdf",
+    "url": "https://drive.google.com/file/d/1ZZ1spmeoI7KWznHfz5flwD4Q1lMjnuBM/view",
+    "slides": [
+      30,
+      41
+    ]
+  }
+}

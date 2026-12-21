@@ -1,0 +1,32 @@
+{
+  "frequency": "weekly",
+  "n_train": 751,
+  "n_pairs": 750,
+  "train_start": "2005-05-20",
+  "train_end": "2019-10-04",
+  "first_pair_lag_date": "2005-05-20",
+  "first_pair_target_date": "2005-05-27",
+  "last_pair_target_date": "2019-10-04",
+  "reference_h_median": 0.0013588315749524685,
+  "reference_h_observations": 751,
+  "parameters_reused_decimal_units": {
+    "mu": 0.004370975805611076,
+    "omega": 1.9237609678778348e-05,
+    "alpha[1]": 0.06437394039188232,
+    "beta[1]": 0.9259940865175816
+  },
+  "primary_bin_width": 0.02,
+  "bin_widths": [
+    0.01,
+    0.02,
+    0.03
+  ],
+  "sparse_bin_count_threshold": 20,
+  "central_plot_limit": 0.060000000000000005,
+  "central_plot_rule": "symmetric span of primary-width bin midpoints with n>=20; fallback to rounded 95% absolute-news quantile",
+  "excluded_pairs": 0,
+  "baseline_recursion_max_abs_error": 0.0,
+  "method": "For each training pair (epsilon_(t-1), epsilon_t^2), use symmetric, equally spaced bins with a bin centered at zero. Bins are left-closed, right-open, except the final bin includes its right endpoint. All pairs are assigned, including extremes; empty bins remain in CSVs. The empirical point is the mean of epsilon_t^2, displayed at the bin midpoint without interpolation or smoothing. SE=sample_SD(epsilon_t^2,ddof=1)/sqrt(n_bin) when n_bin>=2, with bars mean+/-2*SE. A singleton has a mean but no SE; empty bins have neither. Bins with n_bin<20 are flagged; 20 is a display heuristic, not a validity threshold. Black filled points have n>=20 and black open points have 1<=n<20. Lower error-bar endpoints are not clipped at zero: these are descriptive bars, not constrained variance estimates.",
+  "comparison": "Empirical bins estimate E[epsilon_t^2 | epsilon_(t-1) in B], a finite-bin approximation to E[epsilon_t^2 | epsilon_(t-1)=x]. The fixed-state NIC omega+alpha*x^2+beta*h_star instead fixes h_(t-1). They need not agree. Under the maintained conditional mean/variance model, iterated expectations give E[epsilon_t^2 | epsilon_(t-1)=x] = omega+alpha*x^2 +beta*E[h_(t-1) | epsilon_(t-1)=x]. For a comparable fitted bin average, average omega+alpha*epsilon_(t-1)^2+beta*h_(t-1) over that bin's actual training pairs. This also accounts for within-bin variation in squared news; evaluating only at the midpoint would not. These fitted averages can differ between negative and positive bins even for symmetric GARCH, because lagged variance states and news magnitudes within bins differ. The paths use in-sample fitted parameters and initialization, so these are descriptive fitted comparisons, not out-of-sample validation.",
+  "limitations": "Conventional SEs ignore time dependence within and across bins, overlapping consecutive pairs, estimated-mean and GARCH-parameter uncertainty, and binning bias. The variance of squared innovations requires a finite fourth moment conditional on the bin; heavy tails can make it unstable or nonexistent. Time-series CLTs additionally need suitable dependence conditions. Bars are descriptive approximations, not calibrated 95% or simultaneous confidence intervals. Small counts are particularly unreliable, but n>=20 does not ensure valid inference. No bootstrap, HAC adjustment, formal asymmetry test or multiplicity correction is performed."
+}

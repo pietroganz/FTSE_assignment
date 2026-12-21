@@ -276,3 +276,135 @@ Run the script and report the results. Do not commit or push until I have review
 - No additional substantive analytical decision or new AI-generated econometric result accompanies this publication step. The implementation and verification contributions remain those documented in the preceding entry.
 
 - During publication preparation, `git diff --cached --check` detected trailing whitespace in the previously untracked script (the earlier unstaged check did not inspect untracked files). AI removed that single space, reran the unchanged baseline analysis to refresh the script digest/artifacts, and verified the parameter tables and combined model statistics were byte-identical to the pre-cleanup staged outputs. This was the same pair of baseline fits; no alternative model or holdout analysis was introduced.
+
+## 2026-12-21 — Part II: Empirical news impact curves (uncommitted; awaiting review)
+
+### Relevant user prompt (verbatim)
+
+```text
+We are continuing Part II of the Financial and Time Series Econometrics assignment on the `PART-2` branch.
+
+Read `AGENTS.md` and the existing documentation before implementing anything.
+
+## Objective
+
+Construct an empirical News Impact Curve (NIC) for daily and weekly Safran returns, replicating the graphical approach used in Cavaliere's lecture slides.
+
+Use only the first two-thirds of each sample, consistently with the existing GARCH(1,1) estimation.
+
+## 1. Empirical News Impact Curve
+
+Recover the innovations as:
+
+ε_t = r_t − μ̂
+
+using the estimated constant conditional mean from the baseline model.
+
+Construct pairs of consecutive observations:
+
+(ε\_{t−1}, ε_t²).
+
+Partition the lagged innovations into symmetric, equally spaced bins around zero.
+
+For each bin, compute:
+
+- The bin midpoint.
+- The number of observations.
+- The average of the subsequent squared innovations.
+- The standard error of this conditional average.
+- Error bars equal to ±2 standard errors, as in the lecture slides.
+
+Plot the resulting empirical NIC using black points and vertical error bars. Do not interpolate or smooth the points.
+
+Choose a reasonable bin width separately for daily and weekly data, considering their different scales and sample sizes. Document this choice and assess sensitivity to alternative bin widths. Flag bins containing too few observations.
+
+The conventional standard errors should be treated as descriptive approximations. Discuss their limitations under serial dependence and heavy tails.
+
+## 2. Model-implied News Impact Curve
+
+Using the previously estimated GARCH(1,1) parameters, construct:
+
+NIC(x) = ω̂ + α̂x² + β̂h\*
+
+where h\* is a fixed reference level of the lagged conditional variance.
+
+Use the median fitted conditional variance as the initial reference, given the high estimated persistence and sensitivity of the unconditional variance.
+
+Overlay the theoretical NIC on the empirical points.
+
+Importantly, acknowledge that the empirical points estimate E[ε_t² | ε\_{t−1}], whereas the theoretical GARCH NIC holds the previous conditional variance fixed. These are not necessarily equivalent objects.
+
+For a like-for-like comparison, also calculate the average model-implied conditional variance within each empirical bin, allowing the fitted lagged variance to vary across observations.
+
+## 3. Outputs
+
+Produce separate daily and weekly figures showing:
+
+- Empirical NIC points with ±2 standard error bars.
+- Fixed-variance GARCH-implied NIC.
+- Bin-averaged GARCH-implied conditional variance.
+- Clear axis labels and legends, using the course notation and decimal-return convention.
+
+Save the underlying numerical results in CSV files, including bin boundaries, observation counts, empirical conditional averages, standard errors and model-implied values.
+
+Discuss whether the empirical evidence suggests asymmetry or leverage effects and whether the symmetric GARCH benchmark adequately reproduces the observed relationship.
+
+## 4. Implementation requirements
+
+- Reuse the existing training data and fitted baseline results.
+- Do not use the holdout sample.
+- Do not estimate alternative GARCH specifications yet.
+- Keep the implementation reproducible and consistent with the existing repository structure.
+- Update `DECISIONS.md` and `USE_OF_AI.md`, documenting this prompt, methodological choices and limitations.
+- Execute the analysis and report the results.
+
+Do not commit or push until I have reviewed the outputs.
+```
+
+### Source discovery and research/search queries actually used
+
+- Web searches: `Cavaliere financial time series econometrics "news impact" slides`; `Cavaliere "empirical" "news impact curve"`; `site.unibo.it Cavaliere "news impact"`; `"Cavaliere" "FTSE" "slides"`. These did not locate the exact lecture reference and were not used as evidence about the Safran results or to substitute another author's graphical protocol.
+- Connected Google Drive searches: `Cavaliere` and `GARCH`. Selected `FTSE-p1-beamer.pdf` from the returned metadata (PDF, 3,001,861 bytes), rather than unrelated search results. Used Drive fetch to read its text and obtain the authenticated PDF, then inspected slides 30 and 41 of 66. Source: [Cavaliere lecture PDF](https://drive.google.com/file/d/1ZZ1spmeoI7KWznHfz5flwD4Q1lMjnuBM/view). The PDF is retained only as a temporary local reference; it is not added to the repository.
+- Applied the Google Drive skill for source discovery/read access and the PDF skill for source/output rendering. Located bundled Poppler and PDF libraries with `load_workspace_dependencies`. The first Python download failed because its default CA setup could not validate the certificate; the retry used the existing macOS trusted CA bundle (`SSL_CERT_FILE=/etc/ssl/cert.pem`) and succeeded without disabling verification. Temporary download code containing the short-lived authenticated URL was deleted after the download; no credentials or bearer URL are recorded in this repository.
+
+### Student requirements and AI implementation choices
+
+- The student specified the empirical pairs, symmetric equal-width binning, black unsmoothed points with two-SE bars, reuse of the baseline mean/parameters, a median fitted-variance reference, the varying-state bin comparison, sample restrictions, sensitivity analysis and the no-commit/no-push condition. Those are implemented requirements, not independent methodological choices made by AI.
+- AI read the repository instructions, documentation, baseline code/metadata and existing fitted paths and verified the clean `PART-2` branch before writing code. Implemented the separate `scripts/part2_news_impact.py`, reusing the saved baseline without calling any econometric estimator or opening the processed return files. Recovered innovations from saved training returns and the estimated mean, checked the saved residual/mean consistency, training boundaries and GARCH recursion, and formed the within-training consecutive pairs.
+- AI chose primary bin widths 0.01 daily / 0.02 weekly, sensitivity widths 0.005/0.015 daily / 0.01/0.03 weekly, zero-centered bin alignment, explicit endpoint rules, a count-below-20 display flag and explicit missing SE treatment for singleton/empty bins. Initial scale/count inspection preceded inspection of the conditional averages. No width or volatility model was selected using holdout evidence.
+- Implemented conventional sample-SE calculations, the fixed-state curve, varying-state fitted bin averages, a decomposition separating within-bin curvature from lagged-state effects, mirrored-bin difference tables and descriptive sensitivity summaries. No empirical smoothing/interpolation, asymmetric model fit, formal asymmetry test, bootstrap or HAC calibration was performed.
+- Generated full-support and central views, with central limits determined by counts in the primary bins (not outcome size), and common sensitivity scales. Added black open points for sparse bins; every tail pair remains in full-support figures and the CSVs. Revised panel spacing, point-edge padding, legend wording and pair-count titles after visual review. These were presentation changes; the model parameters and sample remain unchanged.
+- Added six NIC-specific tests to the four existing tests. Extended README and appended both logs. No subagent, new market-data source, forecast, holdout diagnostic or final-model selection was used.
+
+### Actual execution, results and limitations
+
+- Ran the script successfully: 3,684 daily pairs from 3,685 training returns and 750 weekly pairs from 751 training returns. Last target dates are 2019-10-09 / 2019-10-04; first target dates are 2005-05-13 / 2005-05-27. Reconstructed fitted one-step variance agrees exactly with the saved `h_t` at both frequencies. Median references are 0.00030693540373559085 daily and 0.0013588315749524685 weekly.
+- `.venv/bin/python -m unittest discover -s tests -v` passed all 10 tests. New checks cover hand-calculated bin-edge inclusion and symmetry, sample SEs/two-SE bars and missing singleton/empty-bin values, averaging actual squared news and variance states rather than evaluating only at a midpoint, mirrored-bin alignment, exact training-pair dates/counts, and rejection of extra saved observations or a stale baseline mean.
+- Ran the NIC script under a Python audit hook that raises if it opens any original-data file under the repository's `data/` directory or attempts to overwrite any tracked baseline data/result/figure artifact. That execution passed. It also checked that baseline result/figure hashes were unchanged. This is a runtime input-isolation check, not an out-of-sample analysis.
+- Daily mirrored-bin negative-news means are higher in 5/8, 4/5 and 3/4 well-populated comparisons across widths 0.005/0.01/0.015; weekly counts are 5/6, 3/3 and 2/2 across widths 0.01/0.02/0.03. Daily ordering reverses at the primary-grid absolute midpoint 0.05; the weekly direction is more consistent across the populated bins. These are suggestive predictive asymmetries, not calibrated significance results or proof of a causal leverage channel.
+- At primary widths, the varying-state model averages are within the descriptive two-SE bars in 10/11 daily and 6/7 weekly bins with at least 20 observations, but predict smaller negative-minus-positive differences in all 4 daily / 3 weekly positive-gap mirrored comparisons. The benchmark approximates many variance levels while leaving directional gaps; neither formal rejection nor full adequacy is established. The report distinguishes the single-news conditional second moment from the fixed-state NIC and notes that even symmetric models can generate asymmetric varying-state bin averages.
+- Conventional SEs ignore serial dependence, overlapping pairs, parameter estimation, binning bias and multiplicity. Finite conditional fourth moments and suitable dependence conditions are needed; heavy tails and sparse tail cells can invalidate ordinary approximations. The minimum-count flag does not ensure valid inference. No alternative specification or final model is selected. Findings, figures, implementation and checks are AI-generated; the student has not yet independently reviewed or verified them. Final export/provenance checks are appended below after completion. No staging, commit or push is performed for this NIC work.
+
+### Final artifact checks
+
+- Independently reopened `pairs.csv` and `bins.csv` and compared them with the saved baseline paths/parameters. At every bin of all three widths and both frequencies, checked symmetric equal-width boundaries, endpoint allocation, exact counts, empirical conditional averages, conventional sample SEs, two-SE endpoints, sparse flags and undefined singleton/empty-bin values. Verified count-weighted bin means recover the full paired-sample squared-innovation mean, model bin means equal the corresponding saved fitted-variance averages, and the dense fixed-state curve is symmetric and satisfies the stated formula.
+- Confirmed every baseline-input digest in `nic_manifest.json` matches its source. After a final wording correction, regenerated only the readable report and refreshed the NIC script digest; the numerical tables/figures were unchanged by that prose-only revision. The source digest matches the final script.
+- Opened all four final PDFs with bundled `pypdf`, confirmed each has one page and the expected Safran/frequency/training text, rendered each with bundled Poppler, and visually inspected both primary and both sensitivity figures. Confirmed all four companion PNGs exist and are nonempty. No clipping, overlap or unreadable labels were observed in the final renders. Source-slide and output previews remain outside the repository in temporary paths.
+- `git diff --check` passed, and the new Python files were separately checked for trailing whitespace because they are untracked. An initial chained `git diff --no-index --check /dev/null <new_file>` returned the expected differences exit code 1 without a whitespace diagnostic, so the subsequent Git checks were rerun separately. Git confirms no changes to original data, baseline code/results/figures/dependencies and an empty index on `PART-2`. No staging, commit or push was performed. Final review and independent student verification remain pending.
+
+## 2026-12-21 — Publish empirical NIC analysis
+
+### Relevant user prompts (verbatim)
+
+> hai pushato tutto?
+
+> push it
+
+### AI contribution and status at commit preparation
+
+- AI clarified that the earlier GARCH baseline had been pushed but the NIC analysis remained uncommitted under the student's previous restriction. The student then explicitly authorized publishing the completed NIC work to `PART-2`.
+- Re-read the repository commit instructions and the relevant cumulative documentation, inspected all pending files and the branch/index status, and checked the NIC script and every baseline-input digest against `nic_manifest.json`. No code, numerical result, sample boundary or econometric assumption was changed during this publication preparation; no new model fit or test was needed.
+- Updated both cumulative logs for `Add empirical news impact curves for daily and weekly returns`. Prepare the complete NIC change set, verify both logs are staged, and use GitHub Desktop to commit and push to the existing branch, preserving the user's earlier preference for that application. Commit/push completion is to be verified after the actions; this entry records authorization and preparation rather than claiming a future push has already succeeded.
+- No substantive new methodological decision or AI-generated analytical output accompanies publication. The implemented NIC analysis, tests, figures and limitations are documented in the preceding entry. Publication authorization does not imply independent student verification of those results.
+
+- GitHub Desktop initially showed stale file counts and then contradictory accessibility/screenshot state while entering the commit summary. No NIC commit or push was created through those UI attempts, as confirmed by Git. AI therefore switched to Git CLI to complete the student-authorized publication; the preceding Desktop method was the intended workflow, not a claim of successful execution. All 27 intended files, including both updated logs, had been staged and verified, and the final log edits are to be restaged and checked before committing.

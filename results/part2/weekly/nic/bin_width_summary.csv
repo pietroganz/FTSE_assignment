@@ -1,0 +1,4 @@
+bin_width,n_pairs,total_bins,nonempty_bins,empty_bins,singleton_bins,nonempty_sparse_bins,pairs_in_sparse_bins,well_populated_bins,well_populated_model_means_within_two_se,mirrored_comparisons_both_well_populated,mirrored_negative_empirical_mean_higher
+0.01,750,51,34,17,6,21,88,13,12,6,5
+0.02,750,27,19,8,3,12,68,7,6,3,3
+0.029999999999999999,750,17,14,3,2,8,32,6,5,2,2

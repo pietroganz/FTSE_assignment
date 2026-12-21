@@ -84,4 +84,32 @@ The filter starts from the same fixed, training-only backcast as the library: no
 
 Ljung-Box tests are reported for `z_t`, `z_t^2` and `|z_t|`, together with ARCH-LM tests on `z_t`, at fixed horizons 5/10/20 daily observations and 4/8/12 weekly observations. ACFs show 40 daily or 26 weekly lags. The conventional test p-values and pointwise iid ACF bands are preliminary: they ignore GARCH-filter estimation and rely on moment/dependence assumptions, may be distorted by heavy tails, and have no bootstrap or multiple-testing correction. Robust parameter SEs do not make these residual tests robust. Nonrejection does not establish independence or the MDS property. Normal Wald p-values for variance parameters also have boundary limitations. Full assumptions and sources are in the generated report and `DECISIONS.md`.
 
-Both fitted persistence estimates are close to one; finite unconditional variances are reported only when positivity and `alpha+beta<1` hold. This is a baseline implementation awaiting review, with no alternative specification, final-model selection or holdout analysis.
+Both fitted persistence estimates are close to one; finite unconditional variances are reported only when positivity and `alpha+beta<1` hold. This is the Part II baseline, with no alternative specification, final-model selection or holdout analysis.
+
+## Part II: empirical news impact curves
+
+Run the NIC analysis using the **existing** baseline artifacts and the same environment:
+
+```bash
+.venv/bin/python scripts/part2_news_impact.py
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The script reads only saved training paths, parameters and baseline metadata under `results/part2/`; it never opens the processed CSVs or any holdout return. It recovers `epsilon_t=r_t-mu_hat`, verifies the saved mean/innovations and variance recursion, and forms 3,684 daily / 750 weekly consecutive training pairs `(epsilon_(t-1), epsilon_t^2)`. It does not re-estimate any model. The last target dates remain 2019-10-09 daily and 2019-10-04 weekly.
+
+The black points and vertical `+/-2 SE` bars follow Cavaliere's [FTSE-p1-beamer.pdf, slides 30 and 41](https://drive.google.com/file/d/1ZZ1spmeoI7KWznHfz5flwD4Q1lMjnuBM/view), which were inspected through connected Drive. The empirical points are not connected, interpolated or smoothed. This adapts the graphical approach to Safran and decimal units; it does not reproduce the lecture's DJIA data or fit an ARCH/GJR model.
+
+- Symmetric equal-width bins have a bin centered at zero. Primary widths are 0.01 daily and 0.02 weekly, with sensitivity widths 0.005/0.015 and 0.01/0.03 respectively. These are decimal-return widths (one/two percentage points for the primary grids), not a change of reporting units.
+- Every pair is retained, including extremes; empty bins remain in CSVs. The conventional SE is the sample SD of subsequent squared innovations divided by `sqrt(n_bin)`, using `ddof=1`. Singleton-bin means have no SE; empty-bin means and SEs are missing. Black open points flag occupied bins with fewer than 20 pairs; this count is a display heuristic.
+- The fixed-state GARCH curve uses `h_star=median(fitted training h_t)`: approximately 0.0003069354 daily and 0.0013588316 weekly. Orange triangles show the average of `omega_hat+alpha_hat*epsilon_(t-1)^2+beta_hat*h_(t-1)` over the actual pairs in each bin. This allows both squared news and lagged fitted variance to vary within bins.
+- Empirical bins estimate `E[epsilon_t^2 | epsilon_(t-1) in B]`; fixing `h_(t-1)` gives a different object. Even symmetric GARCH can have asymmetric fitted bin averages because the variance states and within-bin news magnitudes differ. Mirrored-bin comparisons are descriptive evidence about predictive asymmetry, not a causal leverage finding or a formal specification test.
+
+Outputs are separated from the baseline artifacts:
+
+- `results/part2/nic_summary.md` and `nic_manifest.json`: methods, source reference, findings, sensitivity comparisons, assumptions and provenance.
+- `results/part2/daily/nic/` and `results/part2/weekly/nic/`: `pairs.csv`, `bins.csv` (all three widths with boundaries, counts, flags, means, SEs, bars and model values), `mirrored_bins.csv`, `bin_width_summary.csv`, `fixed_nic_grid.csv` and `summary.json`.
+- `figures/part2/daily/nic/` and `figures/part2/weekly/nic/`: `empirical_nic` and `nic_bin_width_sensitivity`, each in PDF and PNG format. Full-range panels retain all tail bins; central panels improve legibility without discarding observations from the analysis. Sensitivity panels use common scales across widths within each view.
+
+The script accepts `--baseline-dir`, `--results-dir` and `--figures-dir`; it refuses output roots within or above the repository's original data, scripts or tests. Existing baseline artifacts are checked for consistency and left unchanged.
+
+The conventional bars ignore serial dependence, overlapping pairs, parameter estimation and binning bias; they require suitable moment and dependence conditions and may be unreliable under heavy tails. Negative lower endpoints are displayed without clipping. There is no bootstrap/HAC calibration, simultaneous coverage claim, formal asymmetry test or alternative GARCH estimation. See the NIC report for the daily/weekly interpretation and limits of benchmark adequacy.
