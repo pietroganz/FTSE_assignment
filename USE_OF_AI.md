@@ -82,3 +82,40 @@ The choice of Safran was made by the students; AI selected the data source and i
 > Esegui commit e push su un branch nominato "PART 1"
 
 - AI checked the working tree, branch name validity and pending changes. Git rejected `PART 1` because spaces are not permitted in branch names; `PART-1` is the proposed replacement. The attempt to create the branch failed because the sandbox denies writes to `.git/refs/heads/`. No commit or push was executed by AI; terminal instructions were supplied to the student. The intended commit is `Add Part 1 graphical analysis of Safran prices and returns`.
+
+## 2026-12-21 - Complete Part I stylized-fact analysis
+
+### Relevant user prompts and methodological approvals
+
+> Proseguiamo con questa parte. Io pensavo (i) di testare la random walk hypothesis of stock prices con DF e ADF; (ii) testare uncorrelatedness of returns con gafico di sample autocorrelations e +- 1.96/sqrt(T) bands, e anche usando Ljiung-Box Q(12) (con p-value); (iii) testare predictability over longer horizons con multiperiod regressions (Poterba and Summers 1988 Journal of Financial Econometrics), calcolando OLS estimates of B_k with different k e analizzando il trend; (iv) showing returns are not independent, mostrando ACF of r, |r| and r^2; (v) showing returns are non-gaussian (al posto di metterla all'inizio, metterei i grafici della distribuzione empirica e la kernel estimate of the density in questa parte, usando però standardized returns), testing Normality con JB, computing skewness, kurtosis e, infine, come richiesto nella parte finale di PART 1, mostrare le 5 largest daily losses in the sample e calcolare how often standardized returns beyond -4 should occur if returns were Gaussian compared with actual frequency; (vi) assuming pareto tails and computing tail index with Hill estimator for k largest observations (k is tuning parameter, mostra anche robustness check, ovvero, plot di estimated tail index alpha su number of order statistics k), plottando logPhat(X>x) su log(x)  sia per left che oper right tail. Che ne pensi? Hai domande? Aggiungeresti o modificheresti qualcosa della mia scaletta?
+
+> the slides talk about Christiano and Eichenbaum (1990) news-impact analysis, di che si tratta?
+
+> il prof ci ha fatto vedere un paper dove che usa returns horizons 1 to 10 years
+
+> in cosa consiste?
+
+The immediately preceding question referred to Engle's ARCH-LM test.
+
+> ok non mettiamo christiano
+
+> io userei overlapping observations e gli horizons di Fama French, evitanto di fare infernza e specificando il perchè e i limiti dell'analisi.
+
+> ok mettiamolo
+
+The immediately preceding approval referred to Engle's ARCH-LM test.
+
+> Prosegui ad eseguire l'analisi sul branch, poi fai commit e push, oppure se non riesci mandami i comandi da incollare sul terminale
+
+### Relevant research and planning
+
+- Read the assignment from the project Library and consulted `FTSE-p1-beamer.pdf`, particularly pp. 6–18, including the lecture's multiperiod-regression and Hill-estimator notation. Confirmed the assignment specifically emphasizes heteroskedasticity-robust no-autocorrelation tests, leverage, tail indices and five daily extreme losses. Noted to the student that the PDF submission deadline precedes the sample endpoint; no answer to this cutoff question was received before the request to implement the analysis.
+- Relevant web-search queries actually used in the planning discussion: `Poterba Summers 1988 mean reversion stock prices variance ratios multiperiod regressions Fama French long horizon returns`; `autocorrelation test robust conditional heteroskedasticity Dalla Giraitis Phillips robust portmanteau tests financial returns 2022`; `Hill estimator tail index financial returns dependent data volatility clustering threshold Hill plot`; `leverage effect cross correlation returns squared future returns stylized facts Cont 2001`; `testing serial correlation robust to conditional heteroskedasticity autocorrelations Lobato Nankervis Savin 2002 test`; `Jarque Bera normality test serial dependence robust normality test time series Bai Ng 2005 skewness kurtosis`; `unit root tests conditional heteroskedasticity wild bootstrap Cavaliere Taylor 2008 unit root`; `Fama French 1988 permanent temporary components stock prices regression returns 1 to 10 years 1926 1985 horizons figure`; `Engle 1982 autoregressive conditional heteroscedasticity LM test squared residuals TR squared chi square test ARCH`.
+- In response to the student's question, searched `Christiano Eichenbaum 1990 unit roots real GNP impulse response news impact persistence Cochrane`, read passages on impulse responses and explained the cumulative-price response concept. The student explicitly declined this analysis. During implementation, consulted the Dalla–Giraitis–Phillips working-paper PDF by searching for `portmanteau` and `Q∗`; ultimately used a HAC covariance-matrix Wald test rather than claiming to reproduce that paper's exact procedure.
+
+### Implemented work and checks
+
+- AI implemented and ran `scripts/analyze_safran_part1.py`, extending the prior price/return graphics in `scripts/plot_safran.py`. Generated seven PDF/PNG figures and eleven numerical CSVs; replaced the prior unstandardized histogram/distribution figure with standardized Figure 6. Documented methodology, formulas, sources, detailed results and limitations in `results/part1/README.md` and replication instructions in the repository README. No Christiano–Eichenbaum analysis, long-horizon significance tests or Part II estimation were implemented.
+- AI selected the transparent BIC ADF specification, lag and HAC bandwidth rules, absolute/squared-return leverage proxies, Hill thresholds and plot organization; the student chose the core outline, explicitly approved long-horizon overlapping point estimates without inference and ARCH-LM, and declined news-impact analysis. AI additionally implemented a dependence-robust skewness/kurtosis test and, after observing its lack of rejection, a supplementary exploratory CDF-moment test; both are reported, not selectively omitted.
+- Script assertions checked daily and weekly log-price differences against returns, sample sizes, formula-equivalence for Ljung–Box and JB and multiperiod windows/OLS slopes. Independently cross-checked all ACFs against statsmodels, multiperiod slopes against direct sliding-window sums and `scipy.stats.linregress`, leverage estimates against `numpy.corrcoef`, and tabulated Hill estimates against the direct log-ratio formula. Compared all three processed data files to HEAD after normalizing Windows line endings and checked Git had no data changes. Inspected previews of the five new/revised figures and verified all seven PNGs and PDF signatures/end markers. The independent raw-byte comparison initially failed due to line endings; normalized content comparison succeeded. The data were not re-downloaded and no independent raw-source audit or student verification was claimed.
+- AI confirmed that the local branch was `PART-1`, synchronized with `origin/PART-1` before editing, and attempted to stage the intended files (both documentation logs, README, two scripts, figures and Part I numerical results). Git failed to create `.git/index.lock` because of the sandbox restriction. No commit or push was executed; the student was supplied guarded PowerShell instructions to stage both logs, verify the staged files, commit `Complete Part 1 stylized facts analysis` and push `PART-1`.

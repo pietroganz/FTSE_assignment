@@ -1,4 +1,4 @@
-"""Create the three publication figures for Part I from the prepared CSVs.
+"""Create the price, return-path and standardized-distribution figures for Part I.
 
 Dependencies: numpy, matplotlib, scipy. Run with Python 3.10+.
 Outputs: vector PDFs and 300-dpi PNG previews in figures/.
@@ -98,18 +98,16 @@ def return_figure(daily_dates, daily_returns, weekly_dates, weekly_returns):
     save_figure(fig, "figure_2_returns")
 
 
-def density_panel(ax, returns, color, title, xlabel):
+def density_panel(ax, standardized, color, title, xlabel, limits):
     # The histogram is density-normalized, and the KDE uses Scott's bandwidth.
-    bins = np.histogram_bin_edges(returns, bins="fd")
-    mu, sigma = np.mean(returns), np.std(returns, ddof=1)
-    margin = 0.03 * (returns.max() - returns.min())
-    x = np.linspace(returns.min() - margin, returns.max() + margin, 1600)
-    ax.hist(returns, bins=bins, density=True, color=color, alpha=0.24,
+    bins = np.histogram_bin_edges(standardized, bins="fd")
+    x = np.linspace(*limits, 1600)
+    ax.hist(standardized, bins=bins, density=True, color=color, alpha=0.24,
             edgecolor="none", label="Histogram")
-    ax.plot(x, gaussian_kde(returns, bw_method="scott")(x), color=color,
+    ax.plot(x, gaussian_kde(standardized, bw_method="scott")(x), color=color,
             linewidth=1.5, label="Kernel density")
-    ax.plot(x, norm.pdf(x, loc=mu, scale=sigma), color=GAUSSIAN,
-            linewidth=1.45, linestyle="--", label="Fitted Gaussian")
+    ax.plot(x, norm.pdf(x), color=GAUSSIAN,
+            linewidth=1.45, linestyle="--", label=r"$N(0,1)$")
     ax.set_xlim(x[0], x[-1])
     ax.set_ylim(bottom=0)
     ax.set_title(title, loc="left")
@@ -140,23 +138,28 @@ def qq_panel(ax, returns, color, title, xlim, ylim):
 
 def distribution_figure(daily_returns, weekly_returns):
     fig, axes = plt.subplots(2, 2, figsize=(7.4, 6.25), layout="constrained")
-    density_panel(axes[0, 0], daily_returns, DAILY, "(a) Daily distribution", r"$r_t$")
-    density_panel(axes[0, 1], weekly_returns, WEEKLY, "(b) Weekly distribution", r"$r(t,t+k)$")
+    z_daily, z_weekly = [(r - np.mean(r)) / np.std(r, ddof=1)
+                         for r in (daily_returns, weekly_returns)]
+    z = np.concatenate([z_daily, z_weekly])
+    limits = (z.min() - 0.25, z.max() + 0.25)
+    density_panel(axes[0, 0], z_daily, DAILY, "(a) Daily distribution", r"$\widetilde r_t$", limits)
+    density_panel(axes[0, 1], z_weekly, WEEKLY, "(b) Weekly distribution", r"$\widetilde r_t$", limits)
+    ymax = max(ax.get_ylim()[1] for ax in axes[0])
+    for ax in axes[0]:
+        ax.set_ylim(0, ymax)
     # Use common axes for the standardized Q-Q plots to make departures
     # from the Gaussian benchmark visually comparable across frequencies.
     sizes = [len(daily_returns), len(weekly_returns)]
     xlim = 1.06 * norm.ppf(1 - 0.5 / max(sizes))
-    z = np.concatenate([(r - np.mean(r)) / np.std(r, ddof=1)
-                        for r in (daily_returns, weekly_returns)])
     ylim = (min(z.min(), -xlim) - 0.5, max(z.max(), xlim) + 0.5)
     qq_panel(axes[1, 0], daily_returns, DAILY, "(c) Daily Normal Q–Q plot", xlim, ylim)
     qq_panel(axes[1, 1], weekly_returns, WEEKLY, "(d) Weekly Normal Q–Q plot", xlim, ylim)
     axes[0, 0].legend(loc="upper left", fontsize=8, frameon=False)
     axes[1, 0].legend(loc="upper left", fontsize=8, frameon=False)
-    save_figure(fig, "figure_3_distributions")
+    save_figure(fig, "figure_6_distributions")
 
 
-def main():
+def set_style():
     plt.rcParams.update({
         "font.family": "DejaVu Serif",
         "mathtext.fontset": "stix",
@@ -176,6 +179,8 @@ def main():
         "axes.axisbelow": True,
     })
 
+def main():
+    set_style()
     daily = read_csv("safran_daily.csv")
     weekly = read_csv("safran_weekly.csv")
     daily_dates, daily_returns = get_series(daily, "date", "r_t")
@@ -186,7 +191,7 @@ def main():
     price_figure(daily)
     return_figure(daily_dates, daily_returns, weekly_dates, weekly_returns)
     distribution_figure(daily_returns, weekly_returns)
-    print(f"Created three figures in PDF and PNG in {FIGURES}")
+    print(f"Created figures 1, 2 and 6 in PDF and PNG in {FIGURES}")
 
 
 if __name__ == "__main__":
