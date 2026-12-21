@@ -16,10 +16,3 @@ __pycache__/
 .Rhistory
 .RData
 .Ruserdata/
-
-# Generated LaTeX build files
-/paper/*.aux
-/paper/*.fdb_latexmk
-/paper/*.fls
-/paper/*.log
-/paper/*.synctex.gz
