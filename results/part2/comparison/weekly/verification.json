@@ -1,0 +1,25 @@
+{
+  "frequency": "weekly",
+  "n_train": 751,
+  "train_start": "2005-05-20",
+  "train_end": "2019-10-04",
+  "n_nic_pairs": 750,
+  "common_h_star": 0.0013588315749524685,
+  "nesting": {
+    "restricted_minus_unrestricted": -0.771060522539301,
+    "tolerance": 2.103303896672421e-05,
+    "baseline_log_likelihood_abs_difference": 2.7284841053187847e-12,
+    "exact_igarch_alpha_plus_beta": 1.0
+  },
+  "empirical_stylized_statistics": {
+    "sample_variance": 0.0019495461249864673,
+    "return_acf_1": -0.09611505890699538,
+    "max_abs_return_acf": 0.09714948027405443,
+    "abs_return_acf_1": 0.17923205482381008,
+    "abs_return_acf_horizon": 0.2139878733836016,
+    "squared_return_acf_1": 0.11149180658169745,
+    "squared_return_acf_horizon": 0.21122996983263492,
+    "sample_pearson_kurtosis": 6.006053657772224,
+    "leverage_correlation_1": -0.12709920575586608
+  }
+}

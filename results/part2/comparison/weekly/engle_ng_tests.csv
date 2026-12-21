@@ -1,0 +1,17 @@
+test,statistic,p_value_approx,reference,reference_df,n_effective,model
+sign_bias,2.3226681642728142,0.020464423344868442,"Student t, conventional OLS",748,750,GARCH
+negative_size_bias,-1.9145721396199591,0.055928289590230197,"Student t, conventional OLS",748,750,GARCH
+positive_size_bias,-2.103366820042059,0.03576711717370519,"Student t, conventional OLS",748,750,GARCH
+joint_sign_size_bias,6.5520286702958614,0.087633050967147477,"chi-square, n*R^2",3,750,GARCH
+sign_bias,2.2540266834173095,0.024483138713163377,"Student t, conventional OLS",748,750,IGARCH
+negative_size_bias,-1.7301731480398161,0.08401181183224396,"Student t, conventional OLS",748,750,IGARCH
+positive_size_bias,-2.2667541074684254,0.023689986041760595,"Student t, conventional OLS",748,750,IGARCH
+joint_sign_size_bias,6.5465224508104161,0.087845719478229514,"chi-square, n*R^2",3,750,IGARCH
+sign_bias,1.8459432839690133,0.065295401551958579,"Student t, conventional OLS",748,750,GJR
+negative_size_bias,-1.1683344334300432,0.24304412400197103,"Student t, conventional OLS",748,750,GJR
+positive_size_bias,-1.6550832935408797,0.098327079986827312,"Student t, conventional OLS",748,750,GJR
+joint_sign_size_bias,3.8520154519424143,0.27789355756610629,"chi-square, n*R^2",3,750,GJR
+sign_bias,1.4706945531448388,0.1417942642879437,"Student t, conventional OLS",748,750,EGARCH
+negative_size_bias,-0.97933594605717089,0.32773064905247512,"Student t, conventional OLS",748,750,EGARCH
+positive_size_bias,-1.2897144607065616,0.19754843252353135,"Student t, conventional OLS",748,750,EGARCH
+joint_sign_size_bias,2.4253504413380145,0.48893309226793513,"chi-square, n*R^2",3,750,EGARCH

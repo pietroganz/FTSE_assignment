@@ -1,0 +1,541 @@
+{
+  "GARCH": {
+    "model": "GARCH",
+    "nobs": 751,
+    "n_free_parameters": 4,
+    "parameters_decimal": {
+      "mu": 0.004370975805611076,
+      "omega": 1.9237609625098807e-05,
+      "alpha[1]": 0.06437394361265472,
+      "beta[1]": 0.9259940886647633
+    },
+    "log_likelihood_decimal": 1355.1789130046363,
+    "aic": -2702.3578260092727,
+    "bic": -2683.872203402216,
+    "optimizer": {
+      "method": "SLSQP",
+      "options": {
+        "maxiter": 3000,
+        "ftol": 1e-10
+      },
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 1
+    },
+    "backcast_variance_decimal": 0.0014391621169942985,
+    "recursive_variance_max_abs_error": 3.469446951953614e-18,
+    "independent_log_likelihood_abs_error": 6.821210263296962e-13,
+    "covariance": {
+      "free_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "beta[1]"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.713502063272373e-06,
+          1.0896355412965532e-09,
+          5.9717471839170306e-06,
+          -7.227113509043127e-06
+        ],
+        [
+          1.0896355412965516e-09,
+          1.7843533430784898e-10,
+          1.217039213220767e-07,
+          -2.4416562984431696e-07
+        ],
+        [
+          5.9717471839170365e-06,
+          1.217039213220767e-07,
+          0.0004240353749997745,
+          -0.00046453271175790254
+        ],
+        [
+          -7.227113509043127e-06,
+          -2.441656298443171e-07,
+          -0.0004645327117579027,
+          0.0006146304956215168
+        ]
+      ],
+      "reported_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "beta[1]"
+      ],
+      "reported_covariance_decimal": [
+        [
+          1.713502063272373e-06,
+          1.0896355412965532e-09,
+          5.9717471839170306e-06,
+          -7.227113509043127e-06
+        ],
+        [
+          1.0896355412965516e-09,
+          1.7843533430784898e-10,
+          1.217039213220767e-07,
+          -2.4416562984431696e-07
+        ],
+        [
+          5.9717471839170365e-06,
+          1.217039213220767e-07,
+          0.0004240353749997745,
+          -0.00046453271175790254
+        ],
+        [
+          -7.227113509043127e-06,
+          -2.441656298443171e-07,
+          -0.0004645327117579027,
+          0.0006146304956215168
+        ]
+      ],
+      "covariance_condition_scaled": 1754.8904047774176,
+      "covariance_min_eigenvalue_scaled": 1.0860144217399151e-05,
+      "covariance_warnings": []
+    },
+    "properties": {
+      "innovation_law_for_properties": "iid N(0,1), a working assumption, not established by Gaussian QML",
+      "positivity_satisfied": true,
+      "persistence_measure": 0.990368032277418,
+      "persistence_definition": "alpha+beta",
+      "strict_stationarity_gaussian": true,
+      "covariance_stationarity_gaussian": true,
+      "fourth_moment_gaussian": true,
+      "strict_stationarity_condition": "E log[beta+(alpha+gamma*I(Z<0))*Z^2]<0, with positivity",
+      "variance_recursion_log_expectation": -0.013358060357407409,
+      "log_expectation_quadrature_error": 7.132977448454481e-12,
+      "fourth_moment_coefficient_gaussian": 0.9891168485895353,
+      "moment_condition": "For return moment 2q, E[(beta+(alpha+gamma*I(Z<0))*Z^2)^q]<1 and E|Z|^(2q)<infinity; for q=1, persistence<1; for q=2, coefficient<1",
+      "unconditional_variance_gaussian": 0.0019972668284587896,
+      "unconditional_pearson_kurtosis_gaussian": 5.284634914990113,
+      "asymmetric_leverage_response": false,
+      "response_half_life_observations": 71.61606329494902
+    },
+    "distribution": {
+      "mean": -0.026722447984115747,
+      "second_moment": 1.0003881353585824,
+      "skewness": -0.3352076326266624,
+      "pearson_kurtosis": 4.156861157098571,
+      "jarque_bera_statistic": 54.76001612477395,
+      "jarque_bera_p_value_approx": 1.2853268622893235e-12
+    },
+    "numerical_cautions": [
+      "High persistence; unconditional moments/initialization deserve caution"
+    ]
+  },
+  "IGARCH": {
+    "model": "IGARCH",
+    "nobs": 751,
+    "n_free_parameters": 3,
+    "parameters_decimal": {
+      "mu": 0.0043617260454961015,
+      "omega": 9.728135826409431e-06,
+      "alpha[1]": 0.06988706244263969,
+      "beta[1]": 0.9301129375573604
+    },
+    "log_likelihood_decimal": 1354.407852482097,
+    "aic": -2702.815704964194,
+    "bic": -2688.951488008902,
+    "optimizer": {
+      "method": "SLSQP",
+      "options": {
+        "maxiter": 3000,
+        "ftol": 1e-10
+      },
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 12
+    },
+    "backcast_variance_decimal": 0.0014391621169942985,
+    "recursive_variance_max_abs_error": 5.204170427930421e-18,
+    "independent_log_likelihood_abs_error": 4.547473508864641e-13,
+    "covariance": {
+      "free_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.7160075058306037e-06,
+          4.5805094521661664e-10,
+          7.312698499770453e-06
+        ],
+        [
+          4.580509452166169e-10,
+          4.121816554828652e-11,
+          1.0155724796039622e-07
+        ],
+        [
+          7.312698499770454e-06,
+          1.0155724796039621e-07,
+          0.0005122930085002552
+        ]
+      ],
+      "reported_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "beta[1]"
+      ],
+      "reported_covariance_decimal": [
+        [
+          1.7160075058306037e-06,
+          4.5805094521661664e-10,
+          7.312698499770453e-06,
+          -7.312698499770453e-06
+        ],
+        [
+          4.580509452166169e-10,
+          4.121816554828652e-11,
+          1.0155724796039622e-07,
+          -1.0155724796039622e-07
+        ],
+        [
+          7.312698499770454e-06,
+          1.0155724796039621e-07,
+          0.0005122930085002552,
+          -0.0005122930085002552
+        ],
+        [
+          -7.312698499770454e-06,
+          -1.0155724796039621e-07,
+          -0.0005122930085002552,
+          0.0005122930085002552
+        ]
+      ],
+      "covariance_condition_scaled": 76.35576445829,
+      "covariance_min_eigenvalue_scaled": 0.00022541168710078367,
+      "covariance_warnings": []
+    },
+    "properties": {
+      "innovation_law_for_properties": "iid N(0,1), a working assumption, not established by Gaussian QML",
+      "positivity_satisfied": true,
+      "persistence_measure": 1.0,
+      "persistence_definition": "alpha+beta (fixed at 1)",
+      "strict_stationarity_gaussian": true,
+      "covariance_stationarity_gaussian": false,
+      "fourth_moment_gaussian": false,
+      "strict_stationarity_condition": "E log[beta+(alpha+gamma*I(Z<0))*Z^2]<0, with positivity",
+      "variance_recursion_log_expectation": -0.004218275747239663,
+      "log_expectation_quadrature_error": 7.430540285533205e-12,
+      "fourth_moment_coefficient_gaussian": 1.009768402993723,
+      "moment_condition": "For return moment 2q, E[(beta+(alpha+gamma*I(Z<0))*Z^2)^q]<1 and E|Z|^(2q)<infinity; for q=1, persistence<1; for q=2, coefficient<1",
+      "unconditional_variance_gaussian": null,
+      "unconditional_pearson_kurtosis_gaussian": null,
+      "asymmetric_leverage_response": false,
+      "response_half_life_observations": null
+    },
+    "distribution": {
+      "mean": -0.026238013799004124,
+      "second_moment": 0.9698925797651275,
+      "skewness": -0.33722139579819604,
+      "pearson_kurtosis": 4.113537577818541,
+      "jarque_bera_statistic": 51.913185565278305,
+      "jarque_bera_p_value_approx": 5.335744009812187e-12
+    },
+    "numerical_cautions": [
+      "High persistence; unconditional moments/initialization deserve caution"
+    ]
+  },
+  "GJR": {
+    "model": "GJR",
+    "nobs": 751,
+    "n_free_parameters": 5,
+    "parameters_decimal": {
+      "mu": 0.0034665250648090377,
+      "omega": 2.2430298348343776e-05,
+      "alpha[1]": 0.020098224746263993,
+      "gamma[1]": 0.0722351998694966,
+      "beta[1]": 0.929814462272159
+    },
+    "log_likelihood_decimal": 1359.421112002639,
+    "aic": -2708.842224005278,
+    "bic": -2685.735195746457,
+    "optimizer": {
+      "method": "SLSQP",
+      "options": {
+        "maxiter": 3000,
+        "ftol": 1e-10
+      },
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 16
+    },
+    "backcast_variance_decimal": 0.0014391621169942985,
+    "recursive_variance_max_abs_error": 4.336808689942018e-18,
+    "independent_log_likelihood_abs_error": 4.547473508864641e-13,
+    "covariance": {
+      "free_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.7750364884889476e-06,
+          -4.0293563838007425e-09,
+          3.040004241539975e-06,
+          -8.76517238325552e-06,
+          7.746328234104269e-07
+        ],
+        [
+          -4.029356383800665e-09,
+          2.3936804585889704e-10,
+          -4.801182127582507e-08,
+          3.7792736718518493e-07,
+          -2.9714900859666757e-07
+        ],
+        [
+          3.0400042415399536e-06,
+          -4.801182127582481e-08,
+          0.00020739165433713314,
+          -0.00024313912862241577,
+          -3.782774574856005e-05
+        ],
+        [
+          -8.765172383255341e-06,
+          3.7792736718518493e-07,
+          -0.00024313912862241542,
+          0.0013793035586361824,
+          -0.000673191761174555
+        ],
+        [
+          7.746328234102272e-07,
+          -2.9714900859666757e-07,
+          -3.782774574855875e-05,
+          -0.0006731917611745561,
+          0.0005687122997144657
+        ]
+      ],
+      "reported_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]"
+      ],
+      "reported_covariance_decimal": [
+        [
+          1.7750364884889476e-06,
+          -4.0293563838007425e-09,
+          3.040004241539975e-06,
+          -8.76517238325552e-06,
+          7.746328234104269e-07
+        ],
+        [
+          -4.029356383800665e-09,
+          2.3936804585889704e-10,
+          -4.801182127582507e-08,
+          3.7792736718518493e-07,
+          -2.9714900859666757e-07
+        ],
+        [
+          3.0400042415399536e-06,
+          -4.801182127582481e-08,
+          0.00020739165433713314,
+          -0.00024313912862241577,
+          -3.782774574856005e-05
+        ],
+        [
+          -8.765172383255341e-06,
+          3.7792736718518493e-07,
+          -0.00024313912862241542,
+          0.0013793035586361824,
+          -0.000673191761174555
+        ],
+        [
+          7.746328234102272e-07,
+          -2.9714900859666757e-07,
+          -3.782774574855875e-05,
+          -0.0006731917611745561,
+          0.0005687122997144657
+        ]
+      ],
+      "covariance_condition_scaled": 3106.115630674735,
+      "covariance_min_eigenvalue_scaled": 8.629214483808094e-06,
+      "covariance_warnings": []
+    },
+    "properties": {
+      "innovation_law_for_properties": "iid N(0,1), a working assumption, not established by Gaussian QML",
+      "positivity_satisfied": true,
+      "persistence_measure": 0.9860302869531713,
+      "persistence_definition": "alpha+beta+gamma/2 under symmetric unit-variance innovations",
+      "strict_stationarity_gaussian": true,
+      "covariance_stationarity_gaussian": true,
+      "fourth_moment_gaussian": true,
+      "strict_stationarity_condition": "E log[beta+(alpha+gamma*I(Z<0))*Z^2]<0, with positivity",
+      "variance_recursion_log_expectation": -0.01836303694188371,
+      "log_expectation_quadrature_error": 5.945126194907747e-12,
+      "fourth_moment_coefficient_gaussian": 0.9824896077532256,
+      "moment_condition": "For return moment 2q, E[(beta+(alpha+gamma*I(Z<0))*Z^2)^q]<1 and E|Z|^(2q)<infinity; for q=1, persistence<1; for q=2, coefficient<1",
+      "unconditional_variance_gaussian": 0.0016056377302206455,
+      "unconditional_pearson_kurtosis_gaussian": 4.753338386721307,
+      "asymmetric_leverage_response": true,
+      "response_half_life_observations": 49.27046767060352
+    },
+    "distribution": {
+      "mean": -0.005360998198188748,
+      "second_moment": 1.0018183054624838,
+      "skewness": -0.34668468098477606,
+      "pearson_kurtosis": 4.371278834530773,
+      "jarque_bera_statistic": 72.36714333029326,
+      "jarque_bera_p_value_approx": 1.9305208225546983e-16
+    },
+    "numerical_cautions": []
+  },
+  "EGARCH": {
+    "model": "EGARCH",
+    "nobs": 751,
+    "n_free_parameters": 5,
+    "parameters_decimal": {
+      "mu": 0.003398634854527346,
+      "omega": -0.09342086246975215,
+      "alpha[1]": 0.10682125330707765,
+      "gamma[1]": -0.07415554645183174,
+      "beta[1]": 0.9851999455821616
+    },
+    "log_likelihood_decimal": 1358.2802539249728,
+    "aic": -2706.5605078499457,
+    "bic": -2683.453479591125,
+    "optimizer": {
+      "method": "SLSQP",
+      "options": {
+        "maxiter": 3000,
+        "ftol": 1e-10
+      },
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 15
+    },
+    "backcast_variance_decimal": 0.0014391621169942985,
+    "recursive_variance_max_abs_error": 6.938893903907228e-17,
+    "independent_log_likelihood_abs_error": 4.547473508864641e-13,
+    "covariance": {
+      "free_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.7304958351148666e-06,
+          1.4073784213536813e-05,
+          -2.497021182726454e-07,
+          6.733989425314296e-06,
+          2.808418657732151e-06
+        ],
+        [
+          1.4073784213537067e-05,
+          0.00860552995771015,
+          -0.004190233184989219,
+          0.002332426687597642,
+          0.0013361931601717702
+        ],
+        [
+          -2.4970211827291536e-07,
+          -0.004190233184989235,
+          0.003314544748789499,
+          -0.0011912435249835113,
+          -0.0006550854759022672
+        ],
+        [
+          6.733989425314389e-06,
+          0.002332426687597648,
+          -0.0011912435249835116,
+          0.0010087703024678608,
+          0.00036424677619076507
+        ],
+        [
+          2.808418657732186e-06,
+          0.0013361931601717698,
+          -0.0006550854759022648,
+          0.00036424677619076404,
+          0.00020801650777281912
+        ]
+      ],
+      "reported_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]"
+      ],
+      "reported_covariance_decimal": [
+        [
+          1.7304958351148666e-06,
+          1.4073784213536813e-05,
+          -2.497021182726454e-07,
+          6.733989425314296e-06,
+          2.808418657732151e-06
+        ],
+        [
+          1.4073784213537067e-05,
+          0.00860552995771015,
+          -0.004190233184989219,
+          0.002332426687597642,
+          0.0013361931601717702
+        ],
+        [
+          -2.4970211827291536e-07,
+          -0.004190233184989235,
+          0.003314544748789499,
+          -0.0011912435249835113,
+          -0.0006550854759022672
+        ],
+        [
+          6.733989425314389e-06,
+          0.002332426687597648,
+          -0.0011912435249835116,
+          0.0010087703024678608,
+          0.00036424677619076507
+        ],
+        [
+          2.808418657732186e-06,
+          0.0013361931601717698,
+          -0.0006550854759022648,
+          0.00036424677619076404,
+          0.00020801650777281912
+        ]
+      ],
+      "covariance_condition_scaled": 11946.212716128719,
+      "covariance_min_eigenvalue_scaled": 1.4597300419517103e-06,
+      "covariance_warnings": []
+    },
+    "properties": {
+      "innovation_law_for_properties": "iid N(0,1), a working assumption, not established by Gaussian QML",
+      "positivity_satisfied": true,
+      "persistence_measure": 0.9851999455821616,
+      "persistence_definition": "beta in log conditional variance",
+      "strict_stationarity_gaussian": true,
+      "covariance_stationarity_gaussian": true,
+      "fourth_moment_gaussian": true,
+      "strict_stationarity_condition": "|beta|<1 and finite log-innovation moment (satisfied for Gaussian Z)",
+      "moment_condition": "Under Gaussian Z and |beta|<1, all positive return moments exist; other innovation laws require appropriate exponential moments",
+      "variance_recursion_log_expectation": null,
+      "asymmetric_leverage_response": true,
+      "unconditional_variance_gaussian": 0.002151753828033293,
+      "unconditional_pearson_kurtosis_gaussian": 4.3410744437371225,
+      "egarch_moment_product_terms": 1545,
+      "response_half_life_observations": 46.48666189230995
+    },
+    "distribution": {
+      "mean": -0.004546653107601682,
+      "second_moment": 1.0016767845213779,
+      "skewness": -0.3741229356180521,
+      "pearson_kurtosis": 4.447136758972741,
+      "jarque_bera_statistic": 81.39665154635303,
+      "jarque_bera_p_value_approx": 2.1132053134542743e-18
+    },
+    "numerical_cautions": []
+  }
+}

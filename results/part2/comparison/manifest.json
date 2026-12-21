@@ -1,0 +1,67 @@
+{
+  "python": "3.14.5",
+  "packages": {
+    "arch": "9.0.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.10.9"
+  },
+  "source_sha256": {
+    "results/part2/run_manifest.json": "d50d57fb994bb56802e975d95c3d3f403ba8854e86a8023efb49519ad0b0c154",
+    "results/part2/nic_manifest.json": "4044efb0b6129e1b6ae398359ba1bcb7f16defff6a1eb87209bfc70897f8b2a0",
+    "results/part2/daily/parameters.csv": "db6907bbb075c09e0f7e56d65fe8c09745a54daae069defa521cf8cb38f172a1",
+    "results/part2/daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "results/part2/daily/training_fitted.csv": "f41ea3d9415a7b425ee9baaa52c1116a392203c082a579d1a98072b770eac280",
+    "results/part2/daily/nic/pairs.csv": "94bfcd83b5d23d711b8fadbfdecb301879374f1941686117a4d0e9b6a7c432ea",
+    "results/part2/daily/nic/bins.csv": "7d7476f6cb37939073bf7dc8e832add0021747fe7d1c027cd8d832f78279e398",
+    "results/part2/daily/nic/fixed_nic_grid.csv": "9e67321d2094e33ccb07e5d8702b47cc0b2b090cb8a41ac7acd4a55550da7bdf",
+    "results/part2/daily/nic/summary.json": "ce48e8a40b038b9491ea6ff8143a3bb170b976df2278a43ac4b96dd54074040e",
+    "results/part2/weekly/parameters.csv": "6a151395ef73b03a156eed8b367636efb2ba323a74359eb2adda1872abfc205e",
+    "results/part2/weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "results/part2/weekly/training_fitted.csv": "fd24000401c26f315f22e673472346fc4e93901e8ec893e48fa50087ed0c6a91",
+    "results/part2/weekly/nic/pairs.csv": "992960802f44e9ed881d24ae183a346625440e3759068b0cb710bbe2f6aeba47",
+    "results/part2/weekly/nic/bins.csv": "9b2706193d49520e01421ba1defd75f01f21a3103c30a2e55aa19aee7fa7fb49",
+    "results/part2/weekly/nic/fixed_nic_grid.csv": "46845496b39fc7f2df2f4a43050506dbadd94a0bc6edc8abcfa14347fd83a410",
+    "results/part2/weekly/nic/summary.json": "6a3c2fe951e4d3aad7284317cdf7f25564f12df745e58e0b976369c433ede9d2"
+  },
+  "code_sha256": {
+    "scripts/compare_part2_models.py": "4337db9e1d668fcf3ee7b6a2e4decd3e8c91310f095fbb63e72f1b67e963b369",
+    "scripts/part2_volatility_models.py": "7eeb5dbdd8a96fe737cc75537fef136e76f714183af4c68eac41f604afa9fcdc",
+    "scripts/fit_part2_garch.py": "4d953e73b5a728a2a80dd21690b9399b951d7f65832be43a10b80f1ca41a6019",
+    "scripts/part2_news_impact.py": "baddd9b661105ae3f43b59e3bdbb5e7ad8aae633e33c06d0f3850d47c93cc5ae"
+  },
+  "holdout_read_or_used": false,
+  "models": [
+    "GARCH",
+    "IGARCH",
+    "GJR",
+    "EGARCH"
+  ],
+  "scale": 100.0,
+  "diagnostic_horizons": {
+    "daily": [
+      5,
+      10,
+      20
+    ],
+    "weekly": [
+      4,
+      8,
+      12
+    ]
+  },
+  "simulation_seed": 20261221,
+  "simulations": 500,
+  "simulation_warmup": 3000,
+  "gaussian_simulations_use_shared_draws_within_frequency": true,
+  "igarch_simulation_interpretation": "finite-start paths after warmup, never finite-variance stationary draws",
+  "nic_weights": "n_bin / n_training_pairs; all occupied original bins",
+  "references": {
+    "arch EGARCH equation": "https://arch.readthedocs.io/en/stable/univariate/generated/arch.univariate.EGARCH.html",
+    "arch robust covariance": "https://arch.readthedocs.io/en/stable/univariate/generated/generated/arch.univariate.base.ARCHModel.fit.html",
+    "Engle and Ng (1993), section II": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1993.tb05127.x",
+    "Bollerslev, Engle and Nelson (1994), sections 1.3 and 3": "https://public.econ.duke.edu/~boller/Published_Papers/ben_hand_94.pdf"
+  }
+}
