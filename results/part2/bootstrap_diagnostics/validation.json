@@ -1,0 +1,137 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "cases": {
+    "daily/GJR-t": {
+      "slots": 999,
+      "valid": 998,
+      "failed": 1,
+      "all_selected_likelihoods_and_parameter_transforms_verified": true,
+      "all_nuisance_parameter_estimates_vary_across_draws": true,
+      "max_arch_vs_independent_filter_relative_error": 1.9944812100399524e-15,
+      "refits_near_unit_variance_persistence": 86,
+      "refits_nu_at_or_below_four": 0
+    },
+    "daily/EGARCH-t": {
+      "slots": 999,
+      "valid": 999,
+      "failed": 0,
+      "all_selected_likelihoods_and_parameter_transforms_verified": true,
+      "all_nuisance_parameter_estimates_vary_across_draws": true,
+      "max_arch_vs_independent_filter_relative_error": 4.423677928594112e-14,
+      "refits_near_unit_variance_persistence": 0,
+      "refits_nu_at_or_below_four": 0
+    },
+    "weekly/GJR-t": {
+      "slots": 999,
+      "valid": 999,
+      "failed": 0,
+      "all_selected_likelihoods_and_parameter_transforms_verified": true,
+      "all_nuisance_parameter_estimates_vary_across_draws": true,
+      "max_arch_vs_independent_filter_relative_error": 2.0095123978530174e-15,
+      "refits_near_unit_variance_persistence": 4,
+      "refits_nu_at_or_below_four": 0
+    },
+    "weekly/AR1-GJR-t": {
+      "slots": 999,
+      "valid": 999,
+      "failed": 0,
+      "all_selected_likelihoods_and_parameter_transforms_verified": true,
+      "all_nuisance_parameter_estimates_vary_across_draws": true,
+      "max_arch_vs_independent_filter_relative_error": 1.7057922483673982e-15,
+      "refits_near_unit_variance_persistence": 7,
+      "refits_nu_at_or_below_four": 0
+    }
+  },
+  "requested_slots": 3996,
+  "valid_slots": 3995,
+  "failed_slots": 1,
+  "failed_slot_identity": "daily/GJR-t/510",
+  "failed_slot_reason": "All five SLSQP attempts status 8; retained without replacement",
+  "optimizer_attempts_verified": 20979,
+  "unsuccessful_attempt_statuses": {
+    "8": 37
+  },
+  "all_28_p_values_bounds_MC_intervals_and_decisions_independently_recomputed": true,
+  "MC_intervals_independently_verified_using_beta_quantiles": true,
+  "independent_library_simulation_filter_statistic_likelihood_checks": [
+    {
+      "frequency": "daily",
+      "model": "GJR-t",
+      "replication": 1,
+      "independent_diagnostic_max_abs_error": 8.180123245438153e-13,
+      "independent_student_log_likelihood_abs_error": 0.0
+    },
+    {
+      "frequency": "daily",
+      "model": "GJR-t",
+      "replication": 999,
+      "independent_diagnostic_max_abs_error": 4.0900616227190767e-13,
+      "independent_student_log_likelihood_abs_error": 0.0
+    },
+    {
+      "frequency": "daily",
+      "model": "EGARCH-t",
+      "replication": 1,
+      "independent_diagnostic_max_abs_error": 4.0900616227190767e-13,
+      "independent_student_log_likelihood_abs_error": 0.0
+    },
+    {
+      "frequency": "daily",
+      "model": "EGARCH-t",
+      "replication": 999,
+      "independent_diagnostic_max_abs_error": 8.180123245438153e-13,
+      "independent_student_log_likelihood_abs_error": 1.8189894035458565e-12
+    },
+    {
+      "frequency": "weekly",
+      "model": "GJR-t",
+      "replication": 1,
+      "independent_diagnostic_max_abs_error": 1.6653345369377348e-13,
+      "independent_student_log_likelihood_abs_error": 6.821210263296962e-13
+    },
+    {
+      "frequency": "weekly",
+      "model": "GJR-t",
+      "replication": 999,
+      "independent_diagnostic_max_abs_error": 7.105427357601002e-15,
+      "independent_student_log_likelihood_abs_error": 4.547473508864641e-13
+    },
+    {
+      "frequency": "weekly",
+      "model": "AR1-GJR-t",
+      "replication": 1,
+      "independent_diagnostic_max_abs_error": 1.7763568394002505e-15,
+      "independent_student_log_likelihood_abs_error": 4.547473508864641e-13
+    },
+    {
+      "frequency": "weekly",
+      "model": "AR1-GJR-t",
+      "replication": 999,
+      "independent_diagnostic_max_abs_error": 1.2434497875801753e-14,
+      "independent_student_log_likelihood_abs_error": 2.2737367544323206e-13
+    }
+  ],
+  "twelve_smoke_refits_equal_full_run_across_two_vs_four_workers": true,
+  "postprocessing_changed_no_raw_archive": true,
+  "input_and_final_code_hashes_match": true,
+  "preexisting_tracked_files_hashed": 279,
+  "unchanged_preexisting_files": 276,
+  "only_preexisting_files_changed": [
+    "DECISIONS.md",
+    "README.md",
+    "USE_OF_AI.md"
+  ],
+  "data_bytes_hashed_only_for_preservation_outside_analysis": true,
+  "runtime_parent_worker_isolation_guards": true,
+  "full_test_suite_passed": 54,
+  "existing_tests": 42,
+  "new_tests": 12,
+  "reviewed_comparison_rows": 28,
+  "changed_five_percent_decisions": 3,
+  "all_changed_decisions_have_MC_intervals_crossing_five_percent": true,
+  "completed_resume_regenerates_identical_artifacts_without_refits": true,
+  "reviewed_comparison_markdown_and_assessment": true,
+  "no_incomplete_checkpoints": true,
+  "new_test_source_sha256": "935763006e9f2a33e47a83f155abbba1f3c9893634fb481527b0f107fa875403"
+}

@@ -1,0 +1,28 @@
+{
+  "reason": "After the completed simulation/refit run, make failed-slot Monte Carlo intervals conservative by enveloping complete-B binomial intervals, without changing any simulation, refit or statistic. Regenerate reports from retained records only.",
+  "execution_source_sha256": "defc78e812320245a9ef36e37b5d65c03893fa818dbf5b31c5fb5ee46fa1915e",
+  "final_source_sha256": "cad0bb6045543500c38b0d788dc16c0b7bd96efdc75eaa9ce83c6eef93d1c6b0",
+  "changed_functions": [
+    "bootstrap_tail",
+    "write_comparison"
+  ],
+  "unchanged_replication_functions": [
+    "diagnostics",
+    "scaled_start",
+    "decimal_parameters",
+    "simulate_returns",
+    "replication_draws",
+    "refit",
+    "run_replication"
+  ],
+  "all_replication_function_ASTs_identical": true,
+  "raw_record_archive_sha256_before_postprocessing": {
+    "daily/GJR-t/replications.jsonl.gz": "ece5f9a58fe516e3e35a43512347d65e2cebe53b83fed1f0252bf354f17d902f",
+    "daily/EGARCH-t/replications.jsonl.gz": "ec7f375803b057bb4ade2e26a0d0d882fc005db3a8290a69e638c4965beb7b5b",
+    "weekly/GJR-t/replications.jsonl.gz": "4fde34f12a6faf85d57e0eee9b8e8066d4981cb47afd68257ef9794de2468051",
+    "weekly/AR1-GJR-t/replications.jsonl.gz": "11a4070a557beca91b38d27a4beb7a4d2da6bca68cb6bd34e1ad5421bf1fbedb"
+  },
+  "new_simulated_draws_or_refits": 0,
+  "audited_resume_fingerprint_migration": true,
+  "original_execution_source_archived": "execution_source.py.gz"
+}
