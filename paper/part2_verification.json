@@ -1,0 +1,187 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "target_branch": "main",
+  "saved_results_reference": "1845006711ff04a3118e58a0ada70e50fe879e74",
+  "source_sha256": {
+    "results/part2/final_comparison/daily/models.json": "2fdb7b900405924360a2be7a6f2a62d66084ac60aae5bc4ec2c5ecaad9aea42b",
+    "results/part2/final_comparison/weekly/models.json": "591fcaa12122213ae5fc80260488a61457b35b5de9b37747a4a63814dc30561b",
+    "results/part2/weekly_ar_comparison/models.json": "f2811b4222aa0c69ff69ae5b2199536a6d90c1a5991ae601610ecae0832f181c",
+    "results/part2/final_comparison/daily/parameters.csv": "afe03aed1ef95178bc29c9be0f8c0c19d8ff662d2e51532e6b37489bef911e39",
+    "results/part2/weekly_ar_comparison/parameters.csv": "ed98fbdefda7567416deb039f5a0e9c0a763bc3e52c1def5944fae6b503f7df9",
+    "results/part2/bootstrap_diagnostics/comparison.csv": "4888b828c8df010aafddf358c32682911e6169e6f7d5fe8628ba751578603d9c",
+    "results/part2/daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "results/part2/daily/nic/summary.json": "ce48e8a40b038b9491ea6ff8143a3bb170b976df2278a43ac4b96dd54074040e",
+    "results/part2/pnp_nic/daily/points.csv": "b8a959f684277bf85c8f23c3e72ad6ec7dea0b06c9fd486dc759016c44a5cf4b",
+    "results/part2/weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "results/part2/weekly/nic/summary.json": "6a3c2fe951e4d3aad7284317cdf7f25564f12df745e58e0b976369c433ede9d2",
+    "results/part2/pnp_nic/weekly/points.csv": "320613760701ff3ede7f29c8c9a03e2154ff667d5cf290a414b8e0ad005496a1",
+    "results/part2/weekly_ar_comparison/lag_one_robust_tests.csv": "5985386c1a955e2d68d58f1cf4c35693ef6c5d82bc53e0ad9179b388f1133154",
+    "results/part2/final_comparison/daily/stylized_facts.csv": "0ea122f7781e415ba7d89b651e59f15dd4ec210f11c85ef1a0f4bc0ab7062fc2",
+    "results/part2/weekly_ar_comparison/stylized_facts.csv": "1eac79bc2d122965fd2b2bd1c442cb28a22ac7b40f1a8e2183526bdf1871e515",
+    "figures/part2/final_comparison/daily/distribution_qq_comparison.pdf": "eebf68bdcb6d092aa07a7dc925f7be237ea2f23d78c24b2fcae2f1227a9bcb31",
+    "figures/part2/final_comparison/daily/residual_acf_comparison.pdf": "03d6b480310bc5008fc6732b67fd0b24496d87c750a988000492508554b2cd39",
+    "figures/part2/pnp_nic/daily_nic.pdf": "7668b31e131cbf097bbed8ab161e785128c4dc038a7f36f079fdd35730c6e212",
+    "figures/part2/pnp_nic/weekly_nic.pdf": "fae336d813aa3d734b30dca0bb161a9137bc7d6590a36e2302a1244ca8f3ca0c",
+    "figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf": "f59d5a651cde1b911f0150b2761faa019830543354e3d9b7a30b3a2f805e5e92",
+    "figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf": "b75a1f2e1ddd6f90d4cf5dbb8576d4241b8b9d684c5019663cd8e19211bb08c9"
+  },
+  "Part_I_and_preamble_byte_identical": true,
+  "IC_table_30_numeric_cells_verified": {
+    "GARCH": [
+      "-19160.6",
+      "-19135.7",
+      "-2702.4",
+      "-2683.9"
+    ],
+    "IGARCH": [
+      "-19156.5",
+      "-19137.9",
+      "-2702.8",
+      "-2689.0"
+    ],
+    "GJR": [
+      "-19200.1",
+      "-19169.1",
+      "-2708.8",
+      "-2685.7"
+    ],
+    "EGARCH": [
+      "-19230.0",
+      "-19198.9",
+      "-2706.6",
+      "-2683.5"
+    ],
+    "GARCH-t": [
+      "---",
+      "---",
+      "-2719.1",
+      "-2696.0"
+    ],
+    "IGARCH-t": [
+      "---",
+      "---",
+      "-2719.1",
+      "-2700.6"
+    ],
+    "GJR-t": [
+      "-19419.1",
+      "-19381.8",
+      "-2729.3",
+      "-2701.6"
+    ],
+    "EGARCH-t": [
+      "-19443.9",
+      "-19406.6",
+      "-2729.2",
+      "-2701.5"
+    ],
+    "AR1-GJR-t": [
+      "---",
+      "---",
+      "-2736.7",
+      "-2704.3"
+    ]
+  },
+  "parameter_table_26_estimate_SE_values_and_imposed_zero_verified": {
+    "c": [
+      ".000744 (.000236)",
+      ".004933 (.001332)"
+    ],
+    "\\phi": [
+      "0 (imposed)",
+      "-.1127 (.0365)"
+    ],
+    "10^5\\omega": [
+      ".2965 (.1233)",
+      "3.6236 (1.7390)"
+    ],
+    "\\alpha": [
+      ".0181 (.0066)",
+      ".0153 (.0148)"
+    ],
+    "\\gamma": [
+      ".0792 (.0216)",
+      ".1088 (.0390)"
+    ],
+    "\\beta": [
+      ".9382 (.0133)",
+      ".9063 (.0234)"
+    ],
+    "\\nu": [
+      "5.530 (.495)",
+      "8.153 (2.250)"
+    ]
+  },
+  "diagnostics_table_15_numeric_values_verified": {
+    "LB(z)": [
+      ".0513",
+      ".046--.047",
+      ".2356",
+      ".196"
+    ],
+    "LB(z^2)": [
+      ".8364",
+      ".662--.663",
+      ".0219",
+      ".037"
+    ],
+    "Engle--Ng": [
+      ".8239",
+      ".757--.758",
+      ".3457",
+      ".267"
+    ]
+  },
+  "narrative_values": {
+    "daily_training": {
+      "n_train": 3685,
+      "train_start": "2005-05-12",
+      "train_end": "2019-10-09"
+    },
+    "daily_baseline_persistence": 0.9957991182038811,
+    "daily_fixed_h_star": 0.00030693540373559085,
+    "weekly_training": {
+      "n_train": 751,
+      "train_start": "2005-05-20",
+      "train_end": "2019-10-04"
+    },
+    "weekly_baseline_persistence": 0.9903680269094639,
+    "weekly_fixed_h_star": 0.0013588315749524685,
+    "weekly_aic_gain": 7.352535902352429,
+    "weekly_bic_gain": 2.7311302505886488,
+    "daily_borderline_MC_interval": [
+      0.034009814898108635,
+      0.06188307530099171
+    ],
+    "weekly_borderline_MC_interval": [
+      0.02633904163105341,
+      0.050492563675846105
+    ],
+    "daily_selected_persistence": 0.9959583934212622,
+    "weekly_selected_persistence": 0.9759993612116443
+  },
+  "daily_AIC_and_BIC_gap": 24.81926054309588,
+  "moments_positivity_and_significance_match_saved_results": true,
+  "simulation_description_matches_saved_training_comparisons": true,
+  "all_six_original_figure_PDFs_unchanged": true,
+  "continuous_numbering_verified": true,
+  "pending_extreme_loss_comment_present": true,
+  "no_new_model_or_analysis_run": true,
+  "no_original_dataset_or_holdout_opened_for_paper_verification": true,
+  "TeX_log_clean": true,
+  "PDF_pages": 8,
+  "Part_II_pages": [
+    6,
+    7,
+    8
+  ],
+  "Part_I_render_preservation": "All five original Part I page PNGs match the final renders byte-for-byte at 1500-pixel resolution.",
+  "final_visual_inspection": "All eight final pages inspected: three Part II pages, readable tables/plots/captions, no clipping or overlap, continuous numbering.",
+  "Part_I_source_prefix_sha256": "edf5a64639053e64a8e437a96083102a7a1a1ed2023b573e1e4d084c0c5add89",
+  "paper_tex_sha256": "d5ec7c98f612b4cdcfa08ef2f3e6864ed93d7f43326e7e81afe061adaf64373a",
+  "paper_pdf_sha256": "b888fbdc6511391d54b0aca1a032ebde47aa4eac0aa7dd3dd478a38b69a0da4a",
+  "staged_changes": false,
+  "new_commit_created": false,
+  "pushed": false
+}

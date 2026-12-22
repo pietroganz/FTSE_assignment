@@ -122,4 +122,140 @@ For losses $X=-r_t$ and gains $X=r_t$, assume $\Pr(X>x)\sim c x^{-\alpha}$ as $x
 At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly. Only 11 weekly extremes enter each estimate, compared with 55 daily. The smaller index falls to 2.56 daily and 2.28 weekly at 5\%. Under the assumed tails, $E|r_t|^q$ exists for $q<\min(\alpha_L,\alpha_R)$ and diverges above it. The three thresholds suggest finite means and variances, an uncertain third absolute moment and an infinite fourth moment.
 
 
+\clearpage
+\begin{center}
+\section*{Part 2}
+\end{center}
+
+\subsection*{Candidate specifications and model selection}
+We use the first two-thirds of each sample: 3,685 daily returns (12 May 2005--9 October 2019) and 751 weekly returns (20 May 2005--4 October 2019). Clustering motivates GARCH; near-unit baseline persistence (.996 daily, .990 weekly) motivates IGARCH. Asymmetry motivates GJR-GARCH and EGARCH, while heavy residual tails motivate Student-$t$ innovations. We compare information criteria, residual diagnostics and replication of the properties documented in Part~1.
+
+\par\vspace{5pt}\begingroup\centering
+\captionof{table}{Information criteria by model and sampling frequency}\label{tab:part2-ic}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Daily}&\multicolumn{2}{c}{Weekly}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & AIC & BIC & AIC & BIC\\\midrule
+GARCH & $-19160.6$ & $-19135.7$ & $-2702.4$ & $-2683.9$\\
+IGARCH & $-19156.5$ & $-19137.9$ & $-2702.8$ & $-2689.0$\\
+GJR & $-19200.1$ & $-19169.1$ & $-2708.8$ & $-2685.7$\\
+EGARCH & $-19230.0$ & $-19198.9$ & $-2706.6$ & $-2683.5$\\
+GARCH-$t$ & --- & --- & $-2719.1$ & $-2696.0$\\
+IGARCH-$t$ & --- & --- & $-2719.1$ & $-2700.6$\\
+GJR-$t$ & $-19419.1$ & $-19381.8$ & $-2729.3$ & $-2701.6$\\
+EGARCH-$t$ & $-19443.9$ & $-19406.6$ & $-2729.2$ & $-2701.5$\\
+AR(1)-GJR-$t$ & --- & --- & $-2736.7$ & $-2704.3$\\
+\bottomrule
+\end{tabular*}
+\par\endgroup\vspace{5pt}
+For daily returns, EGARCH-$t$ minimizes both criteria but its fitted law implies infinite unconditional return variance. We select GJR-$t$: AIC and BIC are both 24.82 points higher, but its finite second and infinite fourth moments accord with the suggestive Part~1 tail evidence. Dashes in Table~\ref{tab:part2-ic} denote unestimated cases; criteria are comparable only within frequency.
+
+Weekly GJR-$t$ residuals retain negative lag-one autocorrelation ($-.082$, preliminary HAC $p=.016$). An AR(1) mean reduces it to .021 and improves AIC/BIC by 7.35/2.73 points.
+
+\subsection*{Estimation and specification analysis}
+The selected models satisfy
+\begin{align}
+r_t &= c+\phi r_{t-1}+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\label{eq:part2-mean}\\
+\sigma_t^2 &= \omega+\alpha\varepsilon_{t-1}^2
++\gamma\varepsilon_{t-1}^2\mathbf{1}_{\{\varepsilon_{t-1}<0\}}
++\beta\sigma_{t-1}^2.\label{eq:part2-gjr}
+\end{align}
+Here $z_t$ is i.i.d. standardized Student-$t$ with $\nu$ degrees of freedom, zero mean and unit variance; daily $\phi=0$. We use conditional Student likelihood and robust standard errors, reporting decimal-return units.
+
+\par\vspace{5pt}\begingroup\centering
+\captionof{table}{Selected-model estimates, with robust standard errors in parentheses}\label{tab:part2-parameters}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Parameter & Daily & Weekly\\\midrule
+$c$ & .000744 (.000236) & .004933 (.001332)\\
+$\phi$ & 0 (imposed) & $-.1127$ (.0365)\\
+$10^5\omega$ & .2965 (.1233) & 3.6236 (1.7390)\\
+$\alpha$ & .0181 (.0066) & .0153 (.0148)\\
+$\gamma$ & .0792 (.0216) & .1088 (.0390)\\
+$\beta$ & .9382 (.0133) & .9063 (.0234)\\
+$\nu$ & 5.530 (.495) & 8.153 (2.250)\\
+\bottomrule
+\end{tabular*}
+\par\endgroup\vspace{5pt}
+
+\newpage
+% Existing vector panels are cropped only for presentation; no statistics are recomputed.
+\par\begingroup\centering
+\begin{minipage}[t]{.32\linewidth}\centering
+\vbox{\offinterlineskip
+\hbox{\includegraphics[width=\linewidth,trim=650bp 352.06bp 163.8878bp 30bp,clip]{part2/final_comparison/daily/residual_acf_comparison.pdf}}
+\hbox{\includegraphics[width=\linewidth,trim=650bp 4.06bp 163.8878bp 506bp,clip]{part2/final_comparison/daily/residual_acf_comparison.pdf}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\vbox{\offinterlineskip
+\hbox{\includegraphics[width=\linewidth,trim=650bp 190.06bp 163.8878bp 190bp,clip]{part2/final_comparison/daily/residual_acf_comparison.pdf}}
+\hbox{\includegraphics[width=\linewidth,trim=650bp 4.06bp 163.8878bp 506bp,clip]{part2/final_comparison/daily/residual_acf_comparison.pdf}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\includegraphics[width=\linewidth,trim=260bp 1.892bp 260.1869bp 264bp,clip]{part2/final_comparison/daily/distribution_qq_comparison.pdf}
+\end{minipage}
+\par\vspace{6pt}
+\begin{minipage}[t]{.32\linewidth}\centering
+\vbox{\offinterlineskip
+\hbox{\includegraphics[width=\linewidth,trim=325bp 364.8775bp 1.8494bp 35bp,clip]{part2/weekly_ar_comparison/residual_acf_comparison.pdf}}
+\hbox{\includegraphics[width=\linewidth,trim=325bp 4.8775bp 1.8494bp 535bp,clip]{part2/weekly_ar_comparison/residual_acf_comparison.pdf}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\vbox{\offinterlineskip
+\hbox{\includegraphics[width=\linewidth,trim=325bp 197.8775bp 1.8494bp 205bp,clip]{part2/weekly_ar_comparison/residual_acf_comparison.pdf}}
+\hbox{\includegraphics[width=\linewidth,trim=325bp 4.8775bp 1.8494bp 535bp,clip]{part2/weekly_ar_comparison/residual_acf_comparison.pdf}}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\includegraphics[width=\linewidth,trim=355bp 3.0295bp .37bp 27bp,clip]{part2/weekly_ar_comparison/distribution_qq_comparison.pdf}
+\end{minipage}
+\captionof{figure}{Selected-model diagnostics: daily GJR-$t$ above, weekly AR(1)-GJR-$t$ below. Left and middle: ACFs of $z_t$ and $z_t^2$; shading marks pointwise i.i.d. references $\pm1.96/\sqrt T$, ignoring filter estimation. Right: Q-Q plots against each fitted standardized Student-$t$ law.}\label{fig:part2-diagnostics}
+\par\endgroup\vspace{6pt}
+The fitted-$t$ Q-Q plots in Figure~\ref{fig:part2-diagnostics} fit the centre reasonably well, with remaining tail departures, particularly weekly. To assess residual dependence and remaining asymmetry, we use Ljung--Box tests on $z_t$ and $z_t^2$ and the joint Engle--Ng sign and size bias test.
+
+We calibrate these statistics with 999 parametric-bootstrap replications, simulating under each fitted Student model and re-estimating the same specification. Calibration is conditional on the original fixed variance initialization; the weekly AR filter retains $r_0=0$.
+
+\par\vspace{5pt}\begingroup\centering
+\captionof{table}{Conventional and bootstrap diagnostic $p$-values}\label{tab:part2-diagnostics}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Daily}&\multicolumn{2}{c}{Weekly}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test & Conventional & Bootstrap & Conventional & Bootstrap\\\midrule
+LB($z$) & .0513 & .046--.047 & .2356 & .196\\
+LB($z^2$) & .8364 & .662--.663 & .0219 & .037\\
+Engle--Ng & .8239 & .757--.758 & .3457 & .267\\
+\bottomrule
+\end{tabular*}
+\par\endgroup\vspace{5pt}
+Ljung--Box uses 20 daily and 12 weekly lags. Daily bounds retain one failed optimizer replication among the 999 slots; it is not replaced or silently discarded. Daily residual autocorrelation becomes marginally significant, but its 95\% Monte Carlo interval, [.0340,.0619], includes .05. Weekly residual LB does not reject. Squared-residual LB rejects at the weekly bootstrap point estimate, although its Monte Carlo interval, [.0263,.0505], also crosses .05. Neither model rejects the joint Engle--Ng test.
+
+These are pointwise, model-based calibrations with re-estimation, not robustness to arbitrary misspecification or proof of residual independence. They qualify, rather than overturn, selection; the borderline decisions are imprecise at 999 replications.
+
+\newpage
+\subsection*{Replication of stylized facts}
+Both positive asymmetry coefficients are significant under robust Wald inference. Persistence $\alpha+\beta+\gamma/2$ is .996 daily and .976 weekly. With positivity and $|\phi|<1$, both models have finite unconditional return variance at the fitted parameters.
+
+Simulations from the fitted models broadly reproduce training-sample clustering, heavy tails and asymmetric responses. The AR mean additionally captures the negative lag-one autocorrelation of weekly training returns. These finite-sample comparisons are descriptive, not formal specification tests.
+
+The daily fitted law has an infinite fourth return moment, whereas the weekly law has a finite fourth moment despite Part~1's suggestive tail-index evidence. These are point-estimate implications under the assumed innovation laws; finite simulated sample kurtosis does not establish a finite population fourth moment.
+
+\par\vspace{6pt}\begingroup\centering
+\includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/daily_nic.pdf}\hfill
+\includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/weekly_nic.pdf}
+\captionof{figure}{News impact curves: daily GJR-$t$ (left), weekly AR(1)-GJR-$t$ (right). Black points: Engle--Ng PNP estimates at $0,\pm1,\ldots,\pm4$ innovation SDs, without connecting lines; blue curves: selected models. Both objects use the same fixed previous variance within frequency. Bars are pointwise $\pm2$ conditional HAC standard errors; open points flag local $n<20$, with bars omitted.}\label{fig:part2-nic}
+\par\endgroup\vspace{6pt}
+Writing $h_t=\sigma_t^2$ as in Figure~\ref{fig:part2-nic}, we compare theoretical NICs with partially nonparametric (PNP) estimates following Engle and Ng (1993). Previous conditional variance is fixed at the baseline median fitted training variance in both objects: .00030694 daily and .00135883 weekly. Unlike raw binned squared innovations, this comparison controls for the previous variance state.
+
+Both show stronger responses to negative news at one to two innovation SDs. The daily model overestimates the response around $-3$ SDs, while the weekly reference exhibits further curvature differences. Sparse extreme observations prevent firm conclusions about tail responses. PNP bars are conditional approximations: uncertainty in the fitted mean, shock scale and reference variance, as well as spline approximation bias, is omitted. Agreement is therefore descriptive evidence, not proof of correct specification or causal leverage.
+
+% TODO (PART II -- EXTREME LOSSES):
+% \subsection*{Extreme losses}
+% Report the five largest losses identified in Part I in units of estimated
+% conditional standard deviation. This analysis remains pending: do not compute
+% or insert extreme-loss results, re-estimate models or access the holdout here.
+
 \end{document}

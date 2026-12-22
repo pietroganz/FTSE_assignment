@@ -1383,3 +1383,159 @@ Associated commit: Merge PART-2 into main.
 - Began a non-fast-forward merge into main, pausing before committing. Only README.md, DECISIONS.md and USE_OF_AI.md conflicted. Verified that PART-2 had kept the common documentation prefix unchanged; resolved by retaining main's full edited documents and appending the entire independent Part II suffix, then added matching dated merge records. This preserves existing user edits and both cumulative histories without selecting one branch's documentation wholesale.
 - Ran the entire combined unit-test suite: 42 passed. Parsed all 18 Python scripts/test files. Independently compared the working files with source Git blobs: all 276 unique non-documentation files match exactly, with no changed data, code, numerical results, figures or compiled paper files. Checked documentation preservation and absence of conflict markers. These are AI-performed integration checks, not a new econometric rerun or independent student verification.
 - No research/search queries, new model, data source, holdout analysis, regenerated paper/figure or Part III work was introduced. The merge does not imply new student approval of selected-model adequacy. Verify both updated logs are staged in the merge commit, publish main, and verify remote commit identity and that both source tips are ancestors. Publication completion is checked after the commit/push rather than asserted prematurely in this entry.
+
+## 2026-12-22 — Review draft: Part II of the LaTeX paper
+
+Proposed change: append Part II on main; no commit is created in this task.
+
+### User request (attached text, verbatim)
+
+> Work on the `main` branch and extend the existing `paper/main.tex` with Part II.
+>
+> ### Instructions
+>
+> - Preserve Part I without modifications.
+> - Match its layout, notation, writing style, brevity, table formatting and figure captions.
+> - Convert the following draft into proper LaTeX.
+> - Maintain continuous equation, table and figure numbering.
+> - Insert the existing standardized residual ACFs, Student-t Q-Q plots and the two Engle-Ng PNP News Impact Curve figures, combining panels where appropriate to save space.
+> - Verify every numerical value against the saved results, including the latest bootstrap diagnostics.
+> - Leave a clearly marked LaTeX comment for the pending extreme-loss analysis.
+> - Aim for approximately three pages for Part II.
+> - Compile the paper and inspect the resulting PDF.
+> - Update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`.
+>
+> Do not introduce additional analyses, estimate new models or access the holdout sample. Do not stage, commit or push until reviewed.
+>
+> Use the following draft as the basis for Part II.
+>
+> ---
+>
+> # Part 2
+>
+> ### Candidate specifications and model selection
+>
+> We estimate GARCH-type models using the first two-thirds of each sample, corresponding to 3,685 daily and 751 weekly returns.
+>
+> Volatility clustering motivates the GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals motivate specifications with Student-t innovations.
+>
+> We compare models using AIC, BIC, residual diagnostics and their ability to reproduce the empirical properties documented in Part I.
+>
+> **Table: Information criteria by model and sampling frequency**
+>
+> | Model | Daily AIC | Daily BIC | Weekly AIC | Weekly BIC |
+> |---|---:|---:|---:|---:|
+> | GARCH | −19160.6 | −19135.7 | −2702.4 | −2683.9 |
+> | IGARCH | −19156.5 | −19137.9 | −2702.8 | −2689.0 |
+> | GJR | −19200.1 | −19169.1 | −2708.8 | −2685.7 |
+> | EGARCH | −19230.0 | −19198.9 | −2706.6 | −2683.5 |
+> | GARCH-t | — | — | −2719.1 | −2696.0 |
+> | IGARCH-t | — | — | −2719.1 | −2700.6 |
+> | GJR-t | −19419.1 | −19381.8 | −2729.3 | −2701.6 |
+> | EGARCH-t | −19443.9 | −19406.6 | −2729.2 | −2701.5 |
+> | AR(1)-GJR-t | — | — | −2736.7 | −2704.3 |
+>
+> For daily returns, EGARCH-t minimizes both information criteria. However, its fitted dynamics imply an infinite unconditional variance. We therefore prefer GJR-t, which ranks second in terms of both AIC and BIC (24.82 points higher) and exhibits finite second and infinite fourth moments, consistent with the suggestive tail-index evidence of Part I.
+>
+> For weekly returns, the standardized residuals of GJR-t exhibit negative first-order autocorrelation (−.082, preliminary HAC p-value .016). Introducing an AR(1) conditional mean reduces this autocorrelation to .021 and improves AIC and BIC by 7.35 and 2.73 points, respectively.
+>
+> ### Estimation and specification analysis
+>
+> The selected models are given by:
+>
+> ```latex
+> \begin{align}
+> r_t &= c+\phi r_{t-1}+\varepsilon_t,
+> \qquad \varepsilon_t=\sigma_t z_t,\\
+> \sigma_t^2 &= \omega+\alpha\varepsilon_{t-1}^2
+> +\gamma\varepsilon_{t-1}^2
+> \mathbf{1}_{\{\varepsilon_{t-1}<0\}}
+> +\beta\sigma_{t-1}^2,
+> \end{align}
+> ```
+>
+> where z_t are i.i.d. standardized Student-t innovations with ν degrees of freedom, zero mean and unit variance. We impose φ = 0 for daily returns.
+>
+> **Table: Parameter estimates and robust standard errors**
+>
+> | Parameter | Daily | Weekly |
+> |---|---:|---:|
+> | c | .000744 (.000236) | .004933 (.001332) |
+> | φ | 0 (imposed) | −.1127 (.0365) |
+> | ω (×10⁵) | .2965 (.1233) | 3.6236 (1.7400) |
+> | α | .0181 (.0066) | .0153 (.0148) |
+> | γ | .0792 (.0216) | .1088 (.0390) |
+> | β | .9382 (.0133) | .9063 (.0234) |
+> | ν | 5.530 (.495) | 8.153 (2.250) |
+>
+> Both models exhibit positive and statistically significant asymmetry coefficients, implying a stronger volatility response to negative innovations. Volatility persistence, measured by α + β + γ/2, equals .996 daily and .976 weekly. Together with the stable weekly AR coefficient, this implies finite unconditional return variances at the estimated parameters.
+>
+> [Insert standardized residual ACFs and Student-t Q-Q plots.]
+>
+> To assess residual dependence and remaining asymmetry, we use Ljung–Box tests on standardized and squared standardized residuals and the joint Engle–Ng sign and size bias test. We calibrate these statistics by parametric bootstrap, using 999 replications with model re-estimation.
+>
+> **Table: Conventional and bootstrap diagnostic p-values**
+>
+> | | Daily | | Weekly | |
+> |---|---:|---:|---:|---:|
+> | Test | Conventional | Bootstrap | Conventional | Bootstrap |
+> | LB(z) | .0513 | .046–.047 | .2356 | .196 |
+> | LB(z²) | .8364 | .662–.663 | .0219 | .037 |
+> | Engle–Ng | .8239 | .757–.758 | .3457 | .267 |
+>
+> Ljung–Box tests use 20 daily and 12 weekly lags. Daily bootstrap bounds account for one failed replication.
+>
+> For daily returns, residual autocorrelation becomes marginally significant under bootstrap calibration, although the Monte Carlo interval includes .05. For weekly returns, the tests provide no evidence of remaining linear autocorrelation but indicate residual dependence in squared innovations. Neither model is rejected by the joint Engle–Ng test.
+>
+> The bootstrap accounts for parameter estimation under the fitted model but does not ensure robustness to arbitrary misspecification. The results qualify, rather than overturn, our model selection.
+>
+> ### Replication of stylized facts
+>
+> Both models capture volatility clustering, heavy tails and asymmetric volatility responses. The AR(1) specification additionally captures the negative first-order autocorrelation observed in weekly training returns.
+>
+> The daily model implies an infinite fourth moment, whereas the weekly model implies a finite fourth moment, despite the tail-index evidence of Part I.
+>
+> [Insert daily and weekly News Impact Curves side by side.]
+>
+> We compare the theoretical News Impact Curves with partially nonparametric estimates following Engle and Ng (1993), holding previous conditional variance fixed at the same value within each frequency.
+>
+> Both specifications reproduce the stronger volatility response to moderate negative shocks. The daily model overestimates the response around −3 innovation standard deviations, while the weekly curve exhibits additional differences in curvature. The limited number of extreme observations prevents firm conclusions about tail responses.
+>
+> The fitted models therefore reproduce the main stylized facts, although some discrepancies remain.
+>
+> ### Extreme losses
+>
+> [Pending: report the five largest losses identified in Part I in units of estimated conditional standard deviation. Do not compute or insert results at this stage.]
+>
+> ---
+>
+> ### Final checks
+>
+> Ensure that the discussion accurately reflects the reported numerical evidence, including the limitations of residual diagnostics, the Monte Carlo uncertainty of borderline bootstrap decisions and the conditional nature of the PNP uncertainty bars.
+>
+> Avoid expanding the draft unnecessarily. Prioritize a compact, results-oriented presentation consistent with Part I.
+
+### AI work, corrections and actual verification
+
+- Read the attachment, AGENTS, existing documentation and the complete original LaTeX source. Used the PDF skill and bundled PDF runtime to inspect existing figure panels and compiled pages. Switched to main without merging or changing its history. Read saved results from committed PART-2 tip 1845006711ff04a3118e58a0ada70e50fe879e74 using Git, including bootstrap outputs absent from main; did not open original/holdout datasets or rerun models/simulations. No new external research/search queries were used.
+- Converted the draft into three appended LaTeX pages, preserving the original preamble and all Part I text byte-for-byte. Retained the existing booktabs/caption/heading style and continuous numbering. Combined original vector ACF/Q-Q panels through graphicx crops and put the two existing NIC figures side by side without changing their underlying plotted results or source PDFs. Added the explicit pending extreme-loss LaTeX comment, without computing conditional standardized losses.
+- Verified saved numerical results and corrected the draft weekly omega robust SE: 1.7390 rather than 1.7400 in 10^5 units. Qualified daily and weekly borderline bootstrap decisions using their saved MC intervals; retained the failed daily slot as bounds. Preserved the fitted-law moment trade-offs, conditional PNP uncertainty limits and descriptive nature of simulation/NIC comparisons. An early progress statement said table values matched; the later SE check found and corrected the exception.
+- The first compile attempt rebuilt only the original paper because a relative Python path was evaluated from the paper directory; corrected the working directory before appending Part II. An initial appended version occupied four pages because one paragraph overflowed before an explicit page break. Moved that paragraph within Part II to obtain three pages, fixed a partially cropped plot title/axis label and removed a neighboring-panel remnant. No Part I source/layout change was used to achieve the page target.
+- Final checks verified all 30 IC numbers, 26 estimated parameter/SE values plus imposed zero, 15 diagnostic values/endpoints, narrative sample dates/counts, persistence and criterion gaps, saved significance/moment properties, and six unchanged figure sources. Compiled with latexmk/pdfLaTeX including SyncTeX; final log has no warnings, unresolved references or overfull/underfull boxes. Rendered and visually inspected all eight final pages; the five original Part I renders are byte-identical at 1500-pixel resolution. Saved source fingerprints and actual checks in paper/part2_verification.json. These are AI-performed document checks, not a new econometric analysis or independent student replication.
+- Updated both cumulative logs. The draft, compiled PDF, build metadata and verification record remain unstaged; no commit or push is performed, following the explicit current review restriction. The earlier authorization to publish bootstrap results does not authorize publication of this paper draft.
+
+## 2026-12-22 — Publish the reviewed Part II paper
+
+Associated commit: Add Part II to the econometrics paper.
+
+### Relevant user prompts (verbatim)
+
+> you did not tuch the part 1 right?
+
+> pusha
+
+### AI contribution and publication preparation
+
+- Confirmed that Part I's source prefix and all five original page renders were identical to the pre-edit versions. The subsequent push instruction authorizes publication of this paper draft on main, superseding its earlier review restriction. It does not constitute independent student numerical replication or authorization to compute pending extreme-loss quantities.
+- Reread AGENTS/relevant logs, checked branch and pending paths, refreshed remote state, reverified unchanged LaTeX/PDF fingerprints, every saved-result input digest, the clean compilation log and original Part I prefix. No paper content or numerical result changed, so the prior compilation, numeric and all-page visual checks were not repeated without cause. The verification JSON remains the historical review-stage checkpoint.
+- Updated both cumulative logs for the publication commit. Stage the complete paper change set and both logs, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records authorization and preparation; publication completion is checked afterward rather than asserted prematurely.
