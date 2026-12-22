@@ -1539,3 +1539,53 @@ Associated commit: Add Part II to the econometrics paper.
 - Confirmed that Part I's source prefix and all five original page renders were identical to the pre-edit versions. The subsequent push instruction authorizes publication of this paper draft on main, superseding its earlier review restriction. It does not constitute independent student numerical replication or authorization to compute pending extreme-loss quantities.
 - Reread AGENTS/relevant logs, checked branch and pending paths, refreshed remote state, reverified unchanged LaTeX/PDF fingerprints, every saved-result input digest, the clean compilation log and original Part I prefix. No paper content or numerical result changed, so the prior compilation, numeric and all-page visual checks were not repeated without cause. The verification JSON remains the historical review-stage checkpoint.
 - Updated both cumulative logs for the publication commit. Stage the complete paper change set and both logs, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records authorization and preparation; publication completion is checked afterward rather than asserted prematurely.
+
+## 2026-12-22 — Review change: refitted-bootstrap ACF reference bands
+
+Proposed change: replay archived bootstrap results for four paper panels; no commit is created in this task.
+
+### Relevant user prompt (verbatim)
+
+> Replace the conventional ±1.96/√T reference bands in the Part II standardized residual ACF plots with 95% pointwise parametric bootstrap reference bands.
+>
+> - Use the existing bootstrap replications for the selected daily GJR-t and weekly AR(1)-GJR-t models.
+> - Reconstruct simulated returns and standardized residuals using the archived seeds and refitted parameters. Do not repeat parameter optimization.
+> - Verify reconstruction against the saved return hashes and diagnostic statistics.
+> - For each displayed lag, compute the empirical 2.5% and 97.5% quantiles of the bootstrap ACFs of standardized and squared standardized residuals.
+> - Account transparently for the failed daily replication (998 valid daily and 999 valid weekly replications).
+> - Replace the shaded areas in the existing figures, preserving their layout, scale and graphical style.
+> - Leave the Q-Q plots unchanged.
+>
+> Update the figure caption in `paper/main.tex` accordingly. Refer to the new bands as "95% pointwise parametric bootstrap reference bands with model re-estimation", not as simultaneous confidence bands or generally heteroskedasticity-robust bands.
+>
+> Preserve previous numerical results and model selection. Compile and inspect the paper, update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, and run relevant verification checks.
+>
+> Do not stage, commit or push until reviewed.
+
+### Actual AI work and sources
+
+- Before this request, AI checked the plotting code in response to the student's question about constant bands and confirmed the conventional iid formula. In the subsequent HAC explanation AI consulted the official statsmodels cov_hac documentation at https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_hac.html. That conceptual exchange changed no repository files. No new external search/research query was used to implement this replay request.
+- Read AGENTS and existing documentation/plot generators/paper references. Used the PDF skill and bundled runtime. Read archived settings, execution-source snapshot and the two selected compressed replication records directly from committed PART-2 reference 1845006711ff04a3118e58a0ada70e50fe879e74 while remaining on main; did not merge or alter history. New code compiles only the three pure archived draw/simulation/diagnostic definitions, never the optimizer or module body.
+- Replayed all original seeds, verified return hashes, used stored re-estimated parameters to reconstruct residual filters, and recomputed original diagnostic statistics solely for verification. Implemented pointwise ACF quantiles for z and z squared, data/output guards and zero-optimization instrumentation. Kept failed daily ID 510 explicit and used 998/999 valid paths without replacement or imputation. This is reconstruction of existing samples, not a new optimization or new bootstrap draw set.
+- Replaced four selected shadings in the existing comparative PDF/PNG files while freezing original axes/layout/scales and observed bars. Unrequested model/absolute-residual panels retain conventional references, disclosed in the full figure headers. Left Q-Q sources/panels unchanged. Changed only the Figure 8 caption in LaTeX, using the exact requested terminology and valid-count disclosure; paper numbers, tables, body text and model selection are unchanged. Added new band/ACF/check/provenance outputs and reproduction instructions.
+
+### Actual verification and restrictions
+
+- All 1,998 original return hashes matched. All 13,979 archived diagnostic statistics for 1,997 valid residual paths matched exactly; arch conditional-model fit and scipy minimize call counts were both zero. The failed daily sample's hash is also verified; no unavailable refit result is invented.
+- Five targeted tests passed. Independently checked all 264 quantile endpoints using sorted order statistics, and seven residual-ACF paths with the independent C GARCH engine plus direct dot-product ACF calculations (maximum difference below 1.4e-16). Every band endpoint fits the preserved original scales. Original code/numerical tables and archive inputs remain unchanged.
+- Pixel comparisons show unchanged figure dimensions and no differences outside selected shadings/explanatory headers. Verified all Q-Q PDF/PNG bytes and both paper Q-Q regions unchanged. Compiled with latexmk/pdfLaTeX including SyncTeX; final log has no warnings, unresolved references or overfull/underfull boxes. Rendered all eight paper pages and both new full figure PDFs; inspected the changed page and figures, with the remaining seven pages byte-identical to their previously inspected renders. Part I remains unchanged. Stored actual checks in the new numerical and paper verification JSON records; earlier review records remain historical.
+- These are AI-performed reconstruction/document checks, not independent student replication, a general robustness proof, a simultaneous-coverage claim or a new model-selection decision. No original/holdout dataset, new candidate, optimization or pending extreme-loss analysis was used. Updated both cumulative logs; all changes remain unstaged, uncommitted and unpushed under the user's explicit review restriction.
+
+## 2026-12-22 — Publish bootstrap ACF reference bands
+
+Associated commit: Replace iid ACF bands with archived bootstrap references.
+
+### Relevant user prompt (verbatim)
+
+> push
+
+### AI contribution and publication preparation
+
+- The new instruction authorizes publication of the completed ACF-band change on main, superseding the earlier review restriction. No independent student numerical verification is inferred.
+- Reread AGENTS and pending changes, refreshed origin and confirmed the local and remote main heads match. Reverified the replay-script hash, all archived/local input hashes, updated figure and paper hashes, unchanged Q-Q files and clean compilation log. No implementation or output changed, so the five passing targeted tests and prior reconstruction/visual checks were not repeated without cause. No new research query, model fit or original/holdout-data analysis was performed.
+- Appended publication entries to both cumulative logs while retaining historical review-stage records. Stage the complete change set and both logs, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records authorization and preparation rather than prematurely asserting publication success.

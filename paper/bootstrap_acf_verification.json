@@ -1,0 +1,25 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent",
+  "paper_pages": 8,
+  "identical_rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "Part_I_source_and_five_renders_unchanged": true,
+  "all_paper_numbers_tables_equations_and_body_text_unchanged": true,
+  "only_caption_source_changed": true,
+  "QQ_panels_in_paper_pixel_identical": true,
+  "required_caption_label_and_counts_present": true,
+  "TeX_log_clean": true,
+  "pdf_sha256": "3e1d5576786c552b3194f3e99fd2778fab16ca5bb8850010fae0d06299580860",
+  "tex_sha256": "9c1af0470ca7c29cdaeb3974d24dd3e5df600d3450c052c47cdeea7a7b78dc64",
+  "full_visual_inspection": "Both updated full figure PDFs and changed paper page 7 inspected; all eight paper pages rendered and the seven unchanged pages match the previously inspected renders byte-for-byte.",
+  "optimization_repeated": false,
+  "staged_committed_or_pushed": false
+}

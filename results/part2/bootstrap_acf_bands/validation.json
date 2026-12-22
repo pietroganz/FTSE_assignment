@@ -1,0 +1,89 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "cases": {
+    "daily": {
+      "assigned_paths": 999,
+      "all_hashes_verified": true,
+      "valid_ACF_paths": 998,
+      "displayed_lags": 40,
+      "quantile_endpoints_verified": 160,
+      "lag_zero_excluded": true,
+      "quantiles_verified_by_independent_sorted_order_statistics": true,
+      "no_band_values_clipped_at_original_axis_limits": true,
+      "failed_replications": [
+        510
+      ],
+      "changed_pixels_outside_selected_shadings_and_title": 0,
+      "PNG_dimensions_unchanged": true
+    },
+    "weekly": {
+      "assigned_paths": 999,
+      "all_hashes_verified": true,
+      "valid_ACF_paths": 999,
+      "displayed_lags": 26,
+      "quantile_endpoints_verified": 104,
+      "lag_zero_excluded": true,
+      "quantiles_verified_by_independent_sorted_order_statistics": true,
+      "no_band_values_clipped_at_original_axis_limits": true,
+      "failed_replications": [],
+      "changed_pixels_outside_selected_shadings_and_title": 0,
+      "PNG_dimensions_unchanged": true
+    }
+  },
+  "all_1998_return_hashes_verified": true,
+  "all_13979_archived_diagnostic_statistics_verified": true,
+  "maximum_diagnostic_abs_difference": 0.0,
+  "all_264_quantile_endpoints_independently_verified": true,
+  "independent_C_filter_and_direct_ACF_checks": [
+    {
+      "frequency": "daily",
+      "replication": 1,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 3.209238430557093e-17
+    },
+    {
+      "frequency": "daily",
+      "replication": 509,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 1.3877787807814457e-16
+    },
+    {
+      "frequency": "daily",
+      "replication": 511,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 6.938893903907228e-17
+    },
+    {
+      "frequency": "daily",
+      "replication": 999,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 2.7755575615628914e-17
+    },
+    {
+      "frequency": "weekly",
+      "replication": 1,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "frequency": "weekly",
+      "replication": 500,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 3.469446951953614e-17
+    },
+    {
+      "frequency": "weekly",
+      "replication": 999,
+      "independent_C_filter_dot_product_ACF_max_abs_error": 5.898059818321144e-17
+    }
+  ],
+  "unchanged_QQ_files": [
+    "figures/part2/final_comparison/daily/distribution_qq_comparison.pdf",
+    "figures/part2/final_comparison/daily/distribution_qq_comparison.png",
+    "figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf",
+    "figures/part2/weekly_ar_comparison/distribution_qq_comparison.png"
+  ],
+  "conditional_model_optimization_calls": 0,
+  "scipy_minimize_calls": 0,
+  "unit_tests_passed": 5,
+  "original_numerical_results_and_selection_unchanged": true,
+  "band_coverage": "pointwise fitted-model parametric bootstrap reference, not simultaneous or arbitrary-misspecification robust",
+  "paper_verification_pending": false,
+  "paper_verification_record": "paper/bootstrap_acf_verification.json",
+  "updated_figure_PDFs_visually_inspected": true
+}

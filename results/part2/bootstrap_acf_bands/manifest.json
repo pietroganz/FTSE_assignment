@@ -1,0 +1,529 @@
+{
+  "source_commit": "1845006711ff04a3118e58a0ada70e50fe879e74",
+  "seed": 20261222,
+  "label": "95% pointwise parametric bootstrap reference bands with model re-estimation",
+  "source_sha256": {
+    "results/part2/bootstrap_diagnostics/run_settings.json": "a67354ea2d059ce6ecc44b679fa0c2c9a1b657e855c0d46f43eefe34df0e58da",
+    "results/part2/bootstrap_diagnostics/postprocessing_revision.json": "e28ca7cd5f0f3cebd527f16dc80df4e09a81ccb2f96f686dbea6d28b82e81312",
+    "results/part2/bootstrap_diagnostics/execution_source.py.gz": "c23bb5e65bc90f7c9e3f8b714cd8c4bc38250821329eaaaaefbccdcf5fa711e8",
+    "results/part2/bootstrap_diagnostics/daily/GJR-t/replications.jsonl.gz": "ece5f9a58fe516e3e35a43512347d65e2cebe53b83fed1f0252bf354f17d902f",
+    "figures/part2/final_comparison/daily/residual_acf_comparison.pdf": "03d6b480310bc5008fc6732b67fd0b24496d87c750a988000492508554b2cd39",
+    "results/part2/bootstrap_diagnostics/weekly/AR1-GJR-t/replications.jsonl.gz": "11a4070a557beca91b38d27a4beb7a4d2da6bca68cb6bd34e1ad5421bf1fbedb",
+    "figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf": "b75a1f2e1ddd6f90d4cf5dbb8576d4241b8b9d684c5019663cd8e19211bb08c9"
+  },
+  "local_inputs_sha256": {
+    "scripts/part2_student_models.py": "18647b7a4a4889ffb31469e14e02917e31b516416a906d128d784ba0f64fb1fc",
+    "scripts/part2_volatility_models.py": "7eeb5dbdd8a96fe737cc75537fef136e76f714183af4c68eac41f604afa9fcdc",
+    "scripts/part2_weekly_ar_gjr.py": "f7907cb881ff4896ba654cf643bffbf48c3e3679dad92129e5e74b37cf6ec341",
+    "scripts/compare_part2_models.py": "4337db9e1d668fcf3ee7b6a2e4decd3e8c91310f095fbb63e72f1b67e963b369",
+    "scripts/fit_part2_garch.py": "4d953e73b5a728a2a80dd21690b9399b951d7f65832be43a10b80f1ca41a6019",
+    "figures/part2/final_comparison/daily/distribution_qq_comparison.pdf": "eebf68bdcb6d092aa07a7dc925f7be237ea2f23d78c24b2fcae2f1227a9bcb31",
+    "figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf": "f59d5a651cde1b911f0150b2761faa019830543354e3d9b7a30b3a2f805e5e92",
+    "results/part2/final_comparison/daily/acf.csv": "fc0800bd5fc7df7712d1f0a8c1ee093d9de274ee27964bea0e0c093f5dd97161",
+    "results/part2/weekly_ar_comparison/acf.csv": "f4a524362455f31915fb5de7c5152b9bb993369df5f0c42e36e0acf6a0081c04"
+  },
+  "cases": {
+    "daily": {
+      "model": "GJR-t",
+      "n_train": 3685,
+      "n_assigned": 999,
+      "n_valid": 998,
+      "failed_ids": [
+        510
+      ],
+      "all_return_hashes_verified": true,
+      "diagnostic_statistics_verified": 6986,
+      "diagnostic_max_abs_error": 0.0,
+      "displayed_lags": 40,
+      "series": [
+        "z_t",
+        "z_t_squared"
+      ]
+    },
+    "weekly": {
+      "model": "AR1-GJR-t",
+      "n_train": 751,
+      "n_assigned": 999,
+      "n_valid": 999,
+      "failed_ids": [],
+      "all_return_hashes_verified": true,
+      "diagnostic_statistics_verified": 6993,
+      "diagnostic_max_abs_error": 0.0,
+      "displayed_lags": 26,
+      "series": [
+        "z_t",
+        "z_t_squared"
+      ]
+    }
+  },
+  "figures": {
+    "daily": {
+      "PDF_media_box_unchanged": true,
+      "axes": [
+        {
+          "model": "GARCH",
+          "series": "z_t",
+          "bounds": [
+            0.04136831275720165,
+            0.6590222222222222,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "IGARCH",
+          "series": "z_t",
+          "bounds": [
+            0.20655349794238687,
+            0.6590222222222222,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "GJR",
+          "series": "z_t",
+          "bounds": [
+            0.3717386831275721,
+            0.6590222222222222,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "EGARCH",
+          "series": "z_t",
+          "bounds": [
+            0.5369238683127573,
+            0.6590222222222222,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "GJR-t",
+          "series": "z_t",
+          "bounds": [
+            0.7021090534979425,
+            0.6590222222222222,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "EGARCH-t",
+          "series": "z_t",
+          "bounds": [
+            0.8672942386831277,
+            0.6590222222222222,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.052302797913625854,
+            0.052302797913625854
+          ]
+        },
+        {
+          "model": "GARCH",
+          "series": "z_t_squared",
+          "bounds": [
+            0.04136831275720165,
+            0.3610296296296296,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "IGARCH",
+          "series": "z_t_squared",
+          "bounds": [
+            0.20655349794238687,
+            0.3610296296296296,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "GJR",
+          "series": "z_t_squared",
+          "bounds": [
+            0.3717386831275721,
+            0.3610296296296296,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "EGARCH",
+          "series": "z_t_squared",
+          "bounds": [
+            0.5369238683127573,
+            0.3610296296296296,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "GJR-t",
+          "series": "z_t_squared",
+          "bounds": [
+            0.7021090534979425,
+            0.3610296296296296,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "EGARCH-t",
+          "series": "z_t_squared",
+          "bounds": [
+            0.8672942386831277,
+            0.3610296296296296,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.05166034568357572,
+            0.05166034568357572
+          ]
+        },
+        {
+          "model": "GARCH",
+          "series": "abs_z_t",
+          "bounds": [
+            0.04136831275720165,
+            0.063037037037037,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        },
+        {
+          "model": "IGARCH",
+          "series": "abs_z_t",
+          "bounds": [
+            0.20655349794238687,
+            0.063037037037037,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        },
+        {
+          "model": "GJR",
+          "series": "abs_z_t",
+          "bounds": [
+            0.3717386831275721,
+            0.063037037037037,
+            0.12361785847896961,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        },
+        {
+          "model": "EGARCH",
+          "series": "abs_z_t",
+          "bounds": [
+            0.5369238683127573,
+            0.063037037037037,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        },
+        {
+          "model": "GJR-t",
+          "series": "abs_z_t",
+          "bounds": [
+            0.7021090534979425,
+            0.063037037037037,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        },
+        {
+          "model": "EGARCH-t",
+          "series": "abs_z_t",
+          "bounds": [
+            0.8672942386831277,
+            0.063037037037037,
+            0.12361785847896956,
+            0.2458666666666668
+          ],
+          "xlim": [
+            -0.9500000000000002,
+            41.95
+          ],
+          "ylim": [
+            -0.060348277185497665,
+            0.060348277185497665
+          ]
+        }
+      ],
+      "PDF_sha256": "ada45d1b548178339965b14a4d81161c9a26855bff60a17a25499d1490a00565",
+      "PNG_sha256": "f8c56e26d609cf40c9e6a84178c2c7fc9c1acd17631696c8e404167779d88517"
+    },
+    "weekly": {
+      "PDF_media_box_unchanged": true,
+      "axes": [
+        {
+          "model": "GJR-t",
+          "series": "z_t",
+          "bounds": [
+            0.06858024691358025,
+            0.6575416666666666,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.11468555234411643,
+            0.11468555234411643
+          ]
+        },
+        {
+          "model": "AR1-GJR-t",
+          "series": "z_t",
+          "bounds": [
+            0.5610802469135803,
+            0.6575416666666666,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.11468555234411643,
+            0.11468555234411643
+          ]
+        },
+        {
+          "model": "GJR-t",
+          "series": "z_t_squared",
+          "bounds": [
+            0.06858024691358025,
+            0.3630069444444445,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.15128812428749358,
+            0.15128812428749358
+          ]
+        },
+        {
+          "model": "AR1-GJR-t",
+          "series": "z_t_squared",
+          "bounds": [
+            0.5610802469135803,
+            0.3630069444444445,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.15128812428749358,
+            0.15128812428749358
+          ]
+        },
+        {
+          "model": "GJR-t",
+          "series": "abs_z_t",
+          "bounds": [
+            0.06858024691358025,
+            0.06847222222222238,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.12212337859939527,
+            0.12212337859939527
+          ]
+        },
+        {
+          "model": "AR1-GJR-t",
+          "series": "abs_z_t",
+          "bounds": [
+            0.5610802469135803,
+            0.06847222222222238,
+            0.4239197530864198,
+            0.24029166666666668
+          ],
+          "xlim": [
+            -0.25,
+            27.25
+          ],
+          "ylim": [
+            -0.12212337859939527,
+            0.12212337859939527
+          ]
+        }
+      ],
+      "PDF_sha256": "c02ac22305b10bf3753c854b4874aebe16de4982342f389003a72370ba5f4840",
+      "PNG_sha256": "ad6bf4909ec660dcaab6d813ee0d6151722673fdca98158ef27ba3fa3986fbe2"
+    }
+  },
+  "code_sha256": "239f6ee31f3aad47bcebf7cdb9596df8fcf4bb473b75d57618fcba7e75ac6fcb",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6",
+    "arch": "9.0.0",
+    "matplotlib": "3.10.9"
+  },
+  "conditional_model_optimization_calls": 0,
+  "scipy_minimize_calls": 0,
+  "QQ_plots_unchanged": true,
+  "holdout_used": false,
+  "quantiles": [
+    0.025,
+    0.975
+  ],
+  "quantile_method": "linear",
+  "lag_zero_excluded": true,
+  "bands_recentered": false,
+  "simultaneous_coverage_claimed": false,
+  "failed_refit_policy": "Retain its verified original return hash; exclude absent residual ACF without replacement. Daily quantiles condition on 998 valid refits; failed ID 510 remains explicit.",
+  "untouched_panels": "Other candidate columns and the absolute-residual row retain their original iid shading; only the four paper-displayed selected z/z2 panels change."
+}

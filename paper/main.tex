@@ -211,7 +211,7 @@ $\nu$ & 5.530 (.495) & 8.153 (2.250)\\
 \begin{minipage}[t]{.32\linewidth}\centering
 \includegraphics[width=\linewidth,trim=355bp 3.0295bp .37bp 27bp,clip]{part2/weekly_ar_comparison/distribution_qq_comparison.pdf}
 \end{minipage}
-\captionof{figure}{Selected-model diagnostics: daily GJR-$t$ above, weekly AR(1)-GJR-$t$ below. Left and middle: ACFs of $z_t$ and $z_t^2$; shading marks pointwise i.i.d. references $\pm1.96/\sqrt T$, ignoring filter estimation. Right: Q-Q plots against each fitted standardized Student-$t$ law.}\label{fig:part2-diagnostics}
+\captionof{figure}{Selected-model diagnostics: daily GJR-$t$ above, weekly AR(1)-GJR-$t$ below. ACF shading: 95\% pointwise parametric bootstrap reference bands with model re-estimation (998 daily and 999 weekly valid replications; one failed daily refit). Left/middle: $z_t$/$z_t^2$. Right: fitted Student-$t$ Q-Q plots.}\label{fig:part2-diagnostics}
 \par\endgroup\vspace{6pt}
 The fitted-$t$ Q-Q plots in Figure~\ref{fig:part2-diagnostics} fit the centre reasonably well, with remaining tail departures, particularly weekly. To assess residual dependence and remaining asymmetry, we use Ljung--Box tests on $z_t$ and $z_t^2$ and the joint Engle--Ng sign and size bias test.
 
