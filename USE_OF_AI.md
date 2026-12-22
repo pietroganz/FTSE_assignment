@@ -1185,3 +1185,27 @@ The reconsideration of NIC MSE and the proposed PNP diagnostic should also be do
 ### 12. Publication of this supplementary record (2026-12-22)
 
 The student reviewed and edited the draft record, removing one prompt, and explicitly authorized its addition to GitHub: "va bene scrivile sul git". ChatGPT inspected AGENTS.md and the current cumulative logs, and prepared this supplementary record and the corresponding decision-log entry for the same documentation-only commit. The approved text above describes the earlier discussion; by the time of publication, Codex's PNP implementation and its reported checks were already present in the repository (parent commit 8b5f7bb0b5c3ba82f274254e7093ac3b5ca956c5). This does not constitute a new independent rerun or verification by ChatGPT or the student. The existing Codex entries remain intact. No new empirical result or change of model selection is introduced by this documentation commit.
+
+
+## 2026-12-22 — Concise Part II synthesis and PNP NIC interpretation
+
+Associated commit: Record Part II synthesis requested in ChatGPT.
+
+### Student prompt (lightly edited for spelling and grammar; incomplete opening clauses clarified from context)
+
+> Ora considera tutte le analisi fatte fino ad ora, comprese le ultime analisi weekly AR(1)-GJR-GARCH-t pubblicate su GitHub, e fai il seguente report. Mantieni tutto il report il più breve possibile:
+> 1. Quali criteri utilizziamo per valutare la bontà del modello, cosa misurano e come si interpretano?
+> 2. Quali stylized facts emergono dalle analisi?
+> 3. Alla luce di questi stylized facts, quali sono i modelli candidati (subset delle generalizzazioni GARCH)?
+> 4. Quali due modelli, uno per frequenza, performano meglio dati i criteri del punto 1, e di quanto?
+> 5. Plotta le due NIC teoriche e le due NIC empiriche prodotte con il metodo di Engle e Ng e commenta le differenze.
+
+The student's original message ended with four asterisks, the agreed explicit authorization to record the interaction in the GitHub AI-use log. The first two requested items were partly garbled in the original message; the reconstruction above is marked as a contextual clarification rather than verbatim transcription.
+
+### AI contribution and outputs
+
+- Retrieved the current PART-2 head (9311748193d9b7bfa585a3e321c46180a260d5bf), and the PART-1 report at a8f1a1a55d6a5bf4a4b882815cb226661fbf7a77. Read the actual Part I numerical report, final Student-t summary, weekly AR comparison, PNP summary and both PNP points CSVs; no new external search, model fitting or holdout-based model selection was performed.
+- Produced a concise five-section report explaining AIC/BIC, residual Ljung-Box and ARCH-LM tests, Engle-Ng tests, distributional QQ/PIT diagnostics, PNP NIC comparison and theoretical/simulation-based stylized-fact replication. Distinguished the full-sample Part I descriptive evidence from training-only Part II results. Full-sample Hill estimates were treated as suggestive, not proof of moment existence.
+- Summarized the empirically motivated candidate set (six daily, nine weekly specifications, excluding the diagnostic PNP reference fits). Retained the previously recommended daily constant-mean GJR-t and weekly AR(1)-GJR-t. Daily GJR-t AIC/BIC=-19419.08/-19381.80; EGARCH-t is better on both by 24.82 but has infinite unconditional variance under its fitted law. Daily GJR-t improves AIC by 189.09 relative to Gaussian EGARCH, retains finite variance and implies an infinite fourth return moment at the fitted parameters. Weekly AR-GJR-t AIC/BIC=-2736.65/-2704.30, improving the constant-mean GJR-t by 7.35/2.73; residual ACF(1) changes -0.0822 to 0.0211. Weekly residual ARCH remains (lag-12 LM p=0.0199 and squared-residual LB p=0.0219). Its fitted-law second/fourth moments are finite, so the fourth-moment implication does not match the suggestive full-sample Hill evidence; neither empirical nor estimated-model moment conclusions are certain.
+- Reconstructed two graphical NIC overlays in the chat from the existing PNP point estimates, conditional HAC SEs, local counts and selected theoretical fixed-state GJR functions. Used the same previous-variance reference within each frequency, as actually implemented by Codex (baseline fitted training variance median); the horizontal axis is shock in sample innovation SD units. The plots contain nine unconnected PNP points, bars only where displayed by the saved outputs, and one continuous theoretical curve each. The daily central region broadly agrees, but the model is above the PNP estimate at -3 SD. Weekly central magnitudes are broadly similar but central curvature differs; both have positive negative-minus-positive contrasts for moderate shocks. Sparse outer points and conditional SE limitations prevent stronger conclusions. The original NIC MSE remains preserved and is not a primary criterion, as previously agreed.
+- This is AI interpretation and a graphical reconstruction of the existing results, not an independent rerun or verification of the econometric estimates. No new code, data, candidate models or numerical repository artifacts were produced. The recommendation to retain both selected models is AI advice, not a new student approval or proof of adequate specification.
