@@ -1,0 +1,50 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "previous_commit": "8dfa055957036af2f7658d844c49bdb2f2f0db90",
+  "paper_pages": 10,
+  "Part_II_pages": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "five_page_Part_II_limit_preserved": true,
+  "only_source_changes": "Inserted extreme-loss subsection/table/interpretation; removed completed TODO",
+  "all_other_section_source_and_existing_table_bodies_unchanged": true,
+  "pages_1_to_8_pixel_identical": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "page_9_existing_VaR_content_pixel_identical": true,
+  "page_9_changed_pixel_box": [
+    101,
+    1098,
+    960,
+    1394
+  ],
+  "page_10_only_automatic_table_caption_numbering_changed": true,
+  "page_10_changed_pixel_box": [
+    313,
+    896,
+    747,
+    914
+  ],
+  "new_table_and_interpretation_on_page_9_visually_inspected": true,
+  "page_10_inspected_for_numbering_only_change": true,
+  "table_style": "Existing booktabs, small table font and English date/decimal-return convention; two five-row panels",
+  "new_table_numbers_verified": 40,
+  "tex_log_clean": true,
+  "pdf_sha256": "bd698b96c099747a1205a0e7ebfe554056257b5399e04149f0352c74b3e13232",
+  "tex_sha256": "1c20dc1942ba7df5af0e2ffd2647b92c6ddf72d6dbb6dc1c3f3375e7de4e9892",
+  "new_table_tex_sha256": "70c845215e7c4f7537973ee242a298061beda9f243ed2465c79e6ab16147bd4e",
+  "historical_verification_records_unchanged": true,
+  "staged_committed_or_pushed": false
+}

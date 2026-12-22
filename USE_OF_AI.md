@@ -1712,3 +1712,36 @@ Relevant user prompt (verbatim):
 - This authorizes staging, committing and pushing all completed pending Part II work on main, superseding the review restriction. It does not imply independent student numerical replication.
 - Reread AGENTS and pending changes; fetched origin and confirmed synchronized heads. Reverified implementation/input/output hashes, final paper hashes and five-page Part II budget, unchanged data, zero estimation/simulation records and clean compilation log. No analytical output changed, so prior tests and numerical/visual checks were retained without unnecessary reruns. No research query or new analysis was performed.
 - Update and stage both cumulative logs with all implementation/output/document changes, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records preparation rather than prematurely asserting publication success.
+
+## 2026-12-22 — Complete Part II extreme-loss analysis
+
+Relevant user prompt (verbatim):
+
+> Complete the missing extreme-loss analysis in Part II.
+>
+> For both daily and weekly returns, identify the five largest losses over the full sample and report their dates, returns, estimated conditional standard deviations and standardized residuals (z_t=(r_t-m_t)/\sigma_t).
+>
+> Reuse the existing in-sample and out-of-sample conditional variance estimates, keeping parameters fixed and ensuring that each conditional variance is computed before observing the corresponding return.
+>
+> Produce a compact table and a brief interpretation comparing conditional and unconditional standardization. Insert them into the paper, matching Part I's writing style and formatting.
+>
+> Do not re-estimate models or modify other sections. Follow AGENTS.md. Do not commit or push until reviewed.
+
+- Read AGENTS, current documentation, Part I's standardization code/results and saved selected training/forecast paths. No web query or new source was needed. Implemented full-sample loss ranking, reuse of saved pre-return h, conditional SD/z and the Part I ddof=1 comparator. Parameters and initial states remain fixed; training values are explicitly described as fitted filters rather than genuine historical forecasts.
+- Added a reproducible script, six targeted tests, numerical CSV, generated paired-frequency table and audit documentation. Inserted the new subsection into existing page-9 whitespace and removed the completed TODO; no other section text or source figure changed. Following-table numbering updates automatically. Shortened only the new interpretation to preserve existing VaR layout and the five-page Part II budget.
+- Six tests passed for full-sample ranking, current-shock exclusion, rejection of post-return variances, weekly AR means, holiday dates/seam handling and output guards. Independently verified all ten rankings against read-only processed CSVs, conditional scales/residuals with arch's C engine, and prefix-only variance forecasts without the loss observation. Checked all 40 displayed numbers and reproduced Part I's daily ranking/unconditional scores. No model fit or simulation occurred; prior outputs remain unchanged.
+- Used the existing PDF workflow to compile/render/inspect the insertion and verify preservation of other content; actual final checks are in `paper/part2_extreme_losses_verification.json`. These are AI-performed checks. No independent student replication, new model selection or publication is claimed. Nothing staged, committed or pushed.
+
+## 2026-12-22 — Publish Part II extreme-loss analysis
+
+Associated commit: Complete Part II extreme-loss analysis.
+
+Relevant user prompts (verbatim):
+
+> push all
+
+> do it
+
+- These instructions authorize staging, committing and pushing all completed extreme-loss work on main, superseding the earlier review restriction. No independent student verification is inferred.
+- Reread AGENTS and pending changes; verified the private GitHub repository/push permission, refreshed origin and confirmed synchronized heads. Rechecked fingerprints, the unchanged six-test record, clean compilation and five-page Part II budget. No analysis, fitting, simulation or research query was repeated.
+- Include both updated logs in the publication commit, then push and verify remote equality and a clean working tree. Completion is checked afterward rather than asserted prematurely.

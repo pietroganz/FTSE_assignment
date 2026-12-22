@@ -282,6 +282,10 @@ Evaluation covers 1,843 daily and 376 weekly returns.
 \captionof{figure}{Daily VaR: 1\% above, 5\% below. Gray: decimal returns; orange: Student-$t$ threshold; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-daily-var}
 \par\endgroup
 
+\subsection*{Extreme losses}
+\input{../results/part2/extreme_losses/table.tex}
+Conditioning reduces the extremes; large residuals remain. Training values are fitted filters.
+
 \newpage
 \subsection*{Coverage and exceedance dependence}
 \par\begingroup\centering
@@ -307,11 +311,5 @@ Weekly FHS & 5\% & 18.80 & 16 & 4.26 & .497 & .168 & .309\\
 Combined rows have identical hit sequences; bold: $p<.05$. UC is Kupiec; IND/CC are Christoffersen tests conditional on the first hit. $\dagger$ Only 3.76 expected breaches, with no consecutive breaches. All transition tests have small expected cells; asymptotic calibration is weak. All tests are computable.
 
 Daily conditional coverage rejects at both levels: excess 1\% breaches and 5\% clustering. Weekly nonrejections are less reassuring at 1\%, where UC is borderline ($p=.0561$). FHS reduces weekly 5\% breaches from 19 to 16.
-
-% TODO (PART II -- EXTREME LOSSES):
-% \subsection*{Extreme losses}
-% Report the five largest losses identified in Part I in units of estimated
-% conditional standard deviation. This analysis remains pending: do not compute
-% or insert extreme-loss results, re-estimate models or access the holdout here.
 
 \end{document}

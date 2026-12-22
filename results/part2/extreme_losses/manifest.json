@@ -1,0 +1,77 @@
+{
+  "assignment_part": "II",
+  "input_sha256": {
+    "results/part2/weekly_ar_comparison/selection.json": "b802364728a74733f3974473987f21cddf52aef5d4e2ba268d9227c515725179",
+    "results/part2/final_comparison/daily/student_fitted_paths.csv": "e69f4f7fa86d8cc63dbdcfead1b5537cc079b511c6989d973edae73d4bee668b",
+    "results/part2/weekly_ar_comparison/ar_fitted_paths.csv": "6d0273754e14eec2730c2f168d26f76c7c218223983f233d1b84de3d1291b82f",
+    "results/part2/forecasts/manifest.json": "86aa0c30458d5e75c03920f119cd23f5f04cc3a2b1e36469406484950dde53c5",
+    "results/part2/forecasts/daily_forecasts.csv": "3f3539b23c7d31969cc85e98db111662269fa443d93e9ae3ab865d4acae4fc59",
+    "results/part2/forecasts/daily_updated_filter.csv": "d68906678fdd3282b2087ea68bfe80776b8e3fc0724d0342a4b56a897f63a5e2",
+    "results/part2/forecasts/weekly_forecasts.csv": "d4e975733228807dee6ea07eeea4ecb134f97f6c55b9fc154b01d654173d3668",
+    "results/part2/forecasts/weekly_updated_filter.csv": "3012f961b101dcc29f3cf20c6e8370c58901b09113029668850d30274b9b718f",
+    "results/part2/weekly/training_fitted.csv": "fd24000401c26f315f22e673472346fc4e93901e8ec893e48fa50087ed0c6a91",
+    "results/part2/sample_split.csv": "84fdfb4a2db398c41d493b1fec3c0bb79762f0193cfdc638ea53653efa099e1a",
+    "results/part2/daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "results/part2/weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "results/part1/distribution_statistics.csv": "1495a9427b883b7eef8f2c3f779b6d28a78e91a1317abc5a39938d5dcadf3348",
+    "results/part1/five_largest_daily_losses.csv": "579c80d6fbab0660c7c30e93c8fd11a53986e8208b5a3404235c4ca9d06dab80",
+    "scripts/part2_var.py": "d0f313c17eb8e86fbc7b1de202805292fb945a189fb5d6a5a1fc6ae3b6ac1381",
+    "scripts/part2_forecasts.py": "1bca88a933fb6ae7b63609b9bb11f1b184af7803dec4eb859da0944b67839fc3",
+    "scripts/compare_part2_models.py": "4337db9e1d668fcf3ee7b6a2e4decd3e8c91310f095fbb63e72f1b67e963b369"
+  },
+  "code_sha256": "33e16fe47f91a66d0867c218dbca15c755c6e171ac33169ea936e238c3ea6661",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "arch": "9.0.0"
+  },
+  "parameters_decimal_fixed": {
+    "daily": {
+      "mu": 0.000743857632119184,
+      "omega": 2.9648849751834017e-06,
+      "alpha[1]": 0.01813311449971494,
+      "gamma[1]": 0.07919316091629777,
+      "beta[1]": 0.9382286984633984,
+      "nu": 5.530359939944603
+    },
+    "weekly": {
+      "c": 0.004933173603989186,
+      "phi": -0.11272589049079719,
+      "omega": 3.623619682721094e-05,
+      "alpha[1]": 0.015306824354679477,
+      "gamma[1]": 0.10878756319550305,
+      "beta[1]": 0.9062987552592133,
+      "nu": 8.15343259032012
+    }
+  },
+  "checks": {
+    "daily": {
+      "n_full": 5528,
+      "n_training": 3685,
+      "n_holdout": 1843,
+      "maximum_saved_variance_recursion_error": 0.0,
+      "unconditional_mean": 0.0006082582234955741,
+      "unconditional_sample_sd": 0.0214188254517377,
+      "all_selected_information_dates_precede_return": true
+    },
+    "weekly": {
+      "n_full": 1127,
+      "n_training": 751,
+      "n_holdout": 376,
+      "maximum_saved_variance_recursion_error": 1.734723475976807e-18,
+      "unconditional_mean": 0.002980102291499747,
+      "unconditional_sample_sd": 0.04711823488818254,
+      "all_selected_information_dates_precede_return": true
+    }
+  },
+  "ranking": "Five most negative raw log returns per frequency over all saved training and holdout observations; chronological tie break",
+  "dates": "Daily trading dates; weekly Friday labels with actual closing/information dates also retained",
+  "conditional_standardization": "z_t=(r_t-m_t)/sqrt(saved_h_t)",
+  "unconditional_standardization": "Part I full-sample mean and sample SD (ddof=1), used for description only",
+  "timing": "h_t verified from epsilon_(t-1) and h_(t-1) at fixed parameters; never updated using r_t before standardization",
+  "limitation": "Training paths condition on parameters/backcast fitted to the training sample; they are fitted filters, not genuine historical out-of-sample forecasts. Descriptive full-sample loss ranking is not model selection.",
+  "optimization_calls": 0,
+  "simulation_calls": 0,
+  "original_data_opened": false,
+  "previous_outputs_unchanged": true
+}

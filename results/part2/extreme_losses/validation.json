@@ -1,0 +1,33 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "targeted_tests_passed": 6,
+  "processed_datasets_read_only_in_independent_verification": true,
+  "analysis_itself_reused_saved_paths_without_original_data_access": true,
+  "frequency_checks": {
+    "daily": {
+      "all_five_raw_processed_ranks_dates_returns_verified": true,
+      "maximum_prefix_only_variance_forecast_error": 1.734723475976807e-18,
+      "maximum_conditional_sigma_error": 6.938893903907228e-18,
+      "maximum_conditional_z_error": 1.7763568394002505e-15
+    },
+    "weekly": {
+      "all_five_raw_processed_ranks_dates_returns_verified": true,
+      "maximum_prefix_only_variance_forecast_error": 3.469446951953614e-18,
+      "maximum_conditional_sigma_error": 2.7755575615628914e-17,
+      "maximum_conditional_z_error": 4.440892098500626e-16
+    }
+  },
+  "all_10_extremes_and_40_rounded_table_numbers_verified": true,
+  "daily_Part_I_ranking_and_standardization_reproduced": true,
+  "unconditional_comparison_uses_full_sample_ddof_one": true,
+  "no_current_return_passed_to_prefix_variance_forecast_check": true,
+  "optimization_calls": 0,
+  "simulation_calls": 0,
+  "previous_data_results_code_and_figures_unchanged": true,
+  "script_sha256": "33e16fe47f91a66d0867c218dbca15c755c6e171ac33169ea936e238c3ea6661",
+  "test_source_sha256": "d79568fc3bc68718c9b592c8873543f567a195f9fce41a81eba1e5ab71073835",
+  "paper_verification_pending": false,
+  "subsequent_script_change_only_adds_full_sample_caption": true,
+  "paper_verification_record": "paper/part2_extreme_losses_verification.json"
+}

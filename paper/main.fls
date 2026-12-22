@@ -168,6 +168,9 @@ INPUT ../figures/part2/var/daily_var.pdf
 INPUT ../figures/part2/var/daily_var.pdf
 INPUT ../figures/part2/var/daily_var.pdf
 INPUT ../figures/part2/var/daily_var.pdf
+INPUT ../results/part2/extreme_losses/table.tex
+INPUT ../results/part2/extreme_losses/table.tex
+INPUT ../results/part2/extreme_losses/table.tex
 INPUT ../figures/part2/var/weekly_var.pdf
 INPUT ../figures/part2/var/weekly_var.pdf
 INPUT ../figures/part2/var/weekly_var.pdf
