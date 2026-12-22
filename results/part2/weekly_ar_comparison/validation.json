@@ -1,0 +1,46 @@
+{
+  "training_n": 751,
+  "dates": [
+    "2005-05-20",
+    "2019-10-04"
+  ],
+  "independent_AR_lag_mean_GJR_recursion_Student_density_IC_and_covariance_checks_passed": true,
+  "exact_phi_zero_saved_likelihood_nesting_passed": true,
+  "AR_return_variance_and_fitted_Student_moment_conditions_passed": true,
+  "all_original_bin_values_counts_SEs_and_time_varying_mean_targets_passed": true,
+  "n_candidate_bin_rows_checked": 190,
+  "all_four_NIC_losses_verified": true,
+  "benchmark_NIC_losses_unchanged": true,
+  "weekly_HAC_rows_independently_verified": 10,
+  "new_simulation_replicates_finite_and_retained": 500,
+  "joint_simulation_replicates_independently_reconstructed": 3,
+  "source_and_code_hashes_current": true,
+  "PDF_checks": [
+    {
+      "pdf": "figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf",
+      "one_page": true,
+      "expected_labels": true,
+      "rendered_and_visually_inspected": true
+    },
+    {
+      "pdf": "figures/part2/weekly_ar_comparison/mean_volatility_comparison.pdf",
+      "one_page": true,
+      "expected_labels": true,
+      "rendered_and_visually_inspected": true
+    },
+    {
+      "pdf": "figures/part2/weekly_ar_comparison/news_impact_comparison.pdf",
+      "one_page": true,
+      "expected_labels": true,
+      "rendered_and_visually_inspected": true
+    },
+    {
+      "pdf": "figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf",
+      "one_page": true,
+      "expected_labels": true,
+      "rendered_and_visually_inspected": true
+    }
+  ],
+  "final_test_suite_passed": 33,
+  "daily_selection_exactly_unchanged": true
+}

@@ -1,0 +1,19 @@
+model,metric,empirical_training_statistic,simulation_q025,simulation_median,simulation_q975,empirical_inside_reference_range,population_target_defined_fitted_law,simulation_interpretation
+GJR-t,sample_variance,0.0019495461249864673,0.00091493741588257219,0.001422115009001944,0.0031255861743513637,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,return_acf_1,-0.096115058906995385,-0.085385916903152712,-0.001301922879542792,0.090093636919401879,False,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,max_abs_return_acf,0.097149480274054428,0.046946029259579296,0.081834169060642142,0.14896574480350419,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,abs_return_acf_1,0.17923205482381008,0.019458757986420671,0.13457647216484983,0.3148653984416786,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,abs_return_acf_horizon,0.21398787338360159,-0.022310946150596776,0.087598215891707742,0.25540428877364491,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,squared_return_acf_1,0.11149180658169745,0.0039539915113400185,0.11437960362743539,0.31422448159640376,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,squared_return_acf_horizon,0.21122996983263492,-0.026239929054064651,0.066637899392708505,0.24281012542471381,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,sample_pearson_kurtosis,6.0060536577722239,3.6610781636685639,5.285609831268113,14.085107720457874,True,True,fitted_Student_stationary_approximation_after_warmup
+GJR-t,leverage_correlation_1,-0.12709920575586608,-0.15269516005220873,-0.04642503333257357,0.054376732408103076,True,True,fitted_Student_stationary_approximation_after_warmup
+AR1-GJR-t,sample_variance,0.0019495461249864673,0.00089946166434538876,0.0013879172374847122,0.0029701298636603804,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,return_acf_1,-0.096115058906995385,-0.19521313322393727,-0.11310642051375808,-0.023220840819135873,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,max_abs_return_acf,0.097149480274054428,0.069743001393014911,0.11942627187051291,0.19847882141978873,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,abs_return_acf_1,0.17923205482381008,0.030714626960368412,0.13551208391805047,0.31124725588538438,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,abs_return_acf_horizon,0.21398787338360159,-0.018746690844636673,0.084601682613217197,0.24408943883486195,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,squared_return_acf_1,0.11149180658169745,0.0061324665989408436,0.11666456742419623,0.30749659331734519,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,squared_return_acf_horizon,0.21122996983263492,-0.026076644488685609,0.066069853235883047,0.23010882882917943,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,sample_pearson_kurtosis,6.0060536577722239,3.650017357612775,5.241398419633633,13.927339374114066,True,True,joint_AR_and_GJR_after_warmup; fixed parameters
+AR1-GJR-t,leverage_correlation_1,-0.12709920575586608,-0.15421543052517145,-0.053182624465117387,0.046206748706835603,True,True,joint_AR_and_GJR_after_warmup; fixed parameters

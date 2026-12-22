@@ -1,0 +1,5 @@
+{
+  "all_pre_existing_tracked_files_unchanged_during_execution": true,
+  "n_tracked_files_checked": 180,
+  "note": "Full tracked-file bytes hashed solely for preservation verification outside the analysis. The runtime analysis guard blocks data/ opens and prior Part II artifact writes."
+}

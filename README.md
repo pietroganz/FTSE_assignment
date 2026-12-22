@@ -159,3 +159,22 @@ The unit-variance t density estimates nu within the library's numerical bounds [
 Moment conditions use the fitted innovation law. Daily GJR-t has finite variance but infinite fourth moment; weekly GJR-t has both at its point estimate. Both fitted EGARCH-t models are log-variance stationary yet have infinite unconditional return variance (and absolute first moment) because Student polynomial tails lack the required positive exponential moments. Finite simulations cannot establish finite population moments. Simulations retain 500 paths, 3000 warmup observations, common uniforms and the previous seeds, without clipping innovations or deleting paths; the original Gaussian simulation configuration is required.
 
 The final recommendations within the prescribed set are GJR-t at both frequencies. Daily EGARCH-t wins AIC/BIC but has the above moment implications; Gaussian EGARCH remains the NIC winner at both frequencies. Weekly GJR-t narrowly wins AIC/BIC, but retains ARCH effects and negative standardized-residual autocorrelation. The weekly Bartlett-HAC lag-one covariance test is borderline for raw returns (p about 0.048), with stronger preliminary residual evidence; an AR(1) check is justified, while no AR extension is estimated in this round. The constant-mean weekly recommendation therefore carries an unresolved mean-adequacy caveat. No broader search, holdout selection, largest-standardized-loss calculation or Part III analysis is performed.
+
+## Part II: requested weekly AR(1) extension
+
+The subsequent, specifically authorized mean check adds only weekly **AR(1)-GJR-GARCH(1,1)-t**. Run:
+
+```bash
+.venv/bin/python scripts/part2_weekly_ar_gjr.py
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The script reuses the saved constant-mean weekly GJR-t, helpers and training artifacts; the **daily constant-mean GJR-t remains selected and unchanged**. To retain all 751 weekly observations and comparable likelihoods, it conditions on the fixed presample return `r_0=0`, supplying actual lagged training returns as a target-aligned mean regressor in `arch.ARX` with no automatic holdback. This is the AR(1) equation, with no external predictor. No dataset is imputed or modified. The same saved variance backcast, scaling, Student density, robust covariance and diagnostic horizons apply. The phi=0 restriction reproduces the saved benchmark likelihood; ICs count seven versus six parameters. The runtime guard blocks original-data/holdout opens and previous result/figure writes.
+
+- `results/part2/weekly_ar_comparison/comparison.md` and `model_comparison.csv`: generated two-model tables with all five criteria; detailed parameters/covariance, fitted paths, residual/HAC/Engle-Ng tests, distribution comparisons, original-bin NIC values and simulations accompany them.
+- `results/part2/weekly_ar_comparison/summary.md` and `selection.json`: interpretation and current recommendation metadata, retaining daily GJR-t and recommending weekly AR(1)-GJR-t pending review. These narrative/selection files are preserved by ordinary reruns, as are separately performed audit/validation records.
+- `figures/part2/weekly_ar_comparison/`: comparative mean/volatility, residual ACF, fitted-t Q-Q and three-object NIC figures, each in PDF and PNG.
+
+The weekly recommendation changes to AR(1)-GJR-t: phi=-0.112726 (robust SE 0.036502, conventional p=0.00201), improved AIC/BIC and greatly reduced residual lag-one dependence. Remaining ARCH effects persist; NIC and descriptive distribution distances are slightly worse, so full adequacy is not asserted. Strict stationarity checks include both the GJR condition and `|phi|<1`. Return variance is innovation variance divided by `1-phi^2`; finite fourth moments also require the Student/GJR condition and a stable AR filter. Innovation kurtosis is not mislabeled as AR return kurtosis.
+
+The original empirical NIC points/bins/reference variance and variance-only distances remain unchanged in definition. A supplemental second-moment comparison averages `h_t+(m_t-mu_reference)^2` within each bin, accounting for the AR model's time-varying conditional mean. Joint simulations update both the AR return and GJR innovation states through 3000 warmup observations, using 500 paths and the previous weekly seed/common uniforms without clipping/deletion. No further candidate, holdout analysis, standardized-loss ranking or Part III calculation is performed.

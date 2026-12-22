@@ -768,3 +768,91 @@ AI opened official arch standardized-Student documentation/source, official stat
 - AI reread AGENTS and the relevant cumulative logs, inspected branch/remote/pending files, and verified all final-comparison input/code digests against the manifest. No implementation or numerical result changed, so the existing successful 26-test suite, numerical verification and rendered-figure checks were not repeated without cause.
 - Updated both cumulative logs for `Add Student-t models and final Part II comparison` and corrected the narrative publication status. Preserved historical review-stage entries, analytical conclusions, recommendation metadata and the unresolved weekly mean issue. No new substantive analytical decision or AI-generated econometric result accompanies publication.
 - Stage the complete change set and verify both updated logs are included before committing. Use Git CLI to commit and push to the existing branch, then verify the remote hash and clean working tree. This entry records authorization and preparation rather than claiming those subsequent operations have already succeeded.
+
+## 2026-12-22 — Part II: requested weekly AR(1)-GJR-t extension (uncommitted)
+
+### Relevant user prompts (verbatim)
+
+````text
+Continue Part II on the `PART-2` branch.
+
+Estimate one additional model for **weekly returns only: AR(1)-GJR-GARCH(1,1) with standardized Student-t innovations**.
+
+The motivation is the significant lag-one autocorrelation in weekly returns (HAC p-value = 0.0479) and in the standardized residuals of the constant-mean GJR-t (preliminary HAC p-value = 0.0157).
+
+Use the same training sample, estimation conventions and five evaluation criteria as before.
+
+Specifically:
+
+- Report the AR(1) coefficient, robust standard error and statistical significance.
+- Check whether residual autocorrelation and remaining ARCH effects are reduced.
+- Compare AIC, BIC, NIC distance, distributional fit and stylized facts replication against the constant-mean GJR-t.
+- Verify stationarity and moment-existence conditions, accounting for the AR dynamics.
+- Recommend the final weekly specification, explicitly justifying the choice.
+
+Retain GJR-t with constant mean as the selected daily model.
+
+Reuse existing code and outputs. Do not introduce further candidate models or access the holdout sample.
+
+Update `README.md`, `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`. Run the relevant tests.
+
+Do not stage, commit or push until reviewed.
+````
+
+> keep on
+
+The second prompt steered continuation of the same active task. It did not authorize another candidate, publication or Part III. Dates in this entry follow the client-provided Europe/Rome date of 22 December 2026.
+
+### Research/search queries actually used
+
+- `site.arch.readthedocs.io ARX hold_back constant exogenous regressors lags fit starting_values`
+- `ARMA GARCH finite fourth moment AR filter unconditional variance martingale difference innovations`
+
+AI opened official arch ARX/mean-alignment documentation and the author/institution-hosted Corsi (2010), Introduction to ARMA and GARCH processes, to check causal AR representation, covariance-stationarity interpretation and the AR-ARCH unconditional variance formula. Installed arch 9.0.0 ARX parameter ordering/residual calculation was inspected directly; online stable documentation identifies 7.2. Primary/library links are in the new manifest. No market data or additional candidate specification was researched or downloaded.
+
+### AI implementation and reasoning actually performed
+
+- Read AGENTS, current documentation, saved Student-t/Gaussian comparison results and existing helpers; confirmed a clean `PART-2` starting tree at b48705d. Implemented exactly one new weekly AR(1)-GJR-GARCH(1,1)-t, retaining the selected daily constant-mean GJR-t. Reused the saved weekly benchmark without re-estimation. No holdout, further candidate, standardized-loss ranking or Part III work was introduced.
+- Wrote `scripts/part2_weekly_ar_gjr.py` and seven meaningful tests in `tests/test_part2_weekly_ar.py`, reusing the existing GJR recursion, standardized-t law/moment checks, residual diagnostics, HAC screens, NIC calculation and path-statistic helpers. Added separate weekly AR outputs/figures, preserving all prior code, data, tests and numerical/figure/selection artifacts.
+- Chose a fixed zero presample return for the conditional AR filter so all 751 training targets are retained. Supplied target-aligned actual return lags to arch.ARX as its sole mean regressor, with no automatic lag holdback. This is the intended AR equation rather than an extra external predictor; neither future returns nor the last return are wrapped into the first lag. The zero is an explicit initial-state assumption, not data imputation. Dropping the first observation while comparing the old 751-target ICs, or using the first target as its own lag, was rejected. The initialized likelihood is not represented as a full stationary initial-density likelihood, and alternative presample assumptions were not fitted.
+- Retained the saved training volatility backcast and verified phi=0,c=mu exactly reproduces the saved constant-mean filter/likelihood. An exploratory call to arch's generic `fix()` used its default initialization and gave a slightly different likelihood (1370.6304 versus 1370.6494); it was not used for comparison. The implemented nesting check explicitly reconstructs the saved-backcast likelihood instead. This prevented a misleading initialization comparison.
+- Jointly estimated the seven free parameters with the previous standardized-t density, nu bounds [2.05,500], SLSQP options and Student-score robust sandwich covariance. Used four numerical starts within this one specification: saved nested constant mean, phi=-0.1, phi=+0.1 and default. Transformed the intercept and variance intercept to decimal units, left phi unchanged, and transformed the full covariance. Computed c/(1-phi) and its full delta-method SE rather than treating c as the unconditional mean. Nu=0 p-values remain omitted. Robust ML/pseudo-ML, regularity, filter uncertainty and boundary caveats remain explicit.
+- Checked GJR strict/covariance stationarity and Student fourth-moment conditions under the fitted law, then added |phi|<1 for the causal AR filter. Calculated return variance as innovation variance/(1-phi^2). Verified finite fourth-moment transfer via the stable linear-filter Minkowski argument, with the converse from the innovation/return difference. Did not report innovation kurtosis or an iid-innovation AR kurtosis formula as the AR return kurtosis; exact AR return kurtosis is not calculated, with finite-sample kurtosis simulation references reported separately.
+- Kept the five criteria, common sample, diagnostics/horizons, original NIC observations/bins/reference variance and weighted/unweighted loss definitions. For the common empirical squared-return target, added the essential time-varying mean correction: average h_t+(m_t-mu_reference)^2 in each existing bin. A constant correction based on the AR unconditional mean would be incorrect. The fixed-state NIC remains a hypothetical innovation response with a separate axis label and conditioning interpretation.
+- Simulated 500 new joint AR/GJR trajectories, updating both return and innovation states through 3000 warmup observations, with the existing weekly seed/common uniforms and fitted unit-variance t draws. Reused the saved constant-mean simulation summaries. Preserved all paths and did not truncate innovations; non-finiteness raises rather than silently deleting a path. Compared raw return ACFs, volatility clustering, kurtosis, leverage correlation and persistence with the same definitions. Parameter uncertainty and finite-warmup/Monte Carlo limitations remain explicit.
+- Wrote a generated two-model comparative Markdown/CSV table with all five criteria, detailed parameter/covariance/fitted-path/diagnostic/NIC/simulation CSV/JSON outputs and four comparative PDF/PNG figures. Authored the separate interpretive `summary.md` and selection metadata (daily retained, weekly recommendation pending review). Updated README and both cumulative logs. Narrative/selection and separately performed validation/audit records are documented as preserved by ordinary reruns.
+
+### Actual execution, corrections and verification attributable to AI
+
+- Performed an initial exploratory AR fit, implemented the reproducible comparison, corrected an assumed baseline-column name (`mu_hat`) to the actual `conditional_mean_mu` after an execution stopped at that lookup, then reran the full analysis successfully. Added explicit nu-test notes, distinct fixed-NIC axis labels and the generated five-criterion table; reran after those revisions with final code/input fingerprints. The failed lookup did not supply a result or modify prior artifacts.
+- All four final optimization starts converged with status 0 and no captured warnings. Selected log likelihood 1375.3256614654 exceeds the saved exact restriction 1370.6493935142. The free scaled covariance is positive definite with condition number approximately 378620; the maximum selected variance-recursion discrepancy is below 4e-18 and independent decimal-likelihood error below 5e-13. Numerical convergence is not a proof of global optimality.
+- The full suite passes **33 tests**, including seven new checks for no lag wrap/first-row deletion, hand-calculated AR/GJR signed-shock timing, exact zero-phi inputs/library mean mapping, full unit/long-run-mean covariance cross terms, AR return variance and moment existence, joint return recursion, and within-bin time-varying mean-square corrections. Existing 26 tests remain passing. No test result is inferred from inspection alone.
+- A guarded complete execution blocked original `data/` opens and previous Part II result/figure writes. Before/after preservation checks showed all **180 pre-existing tracked files unchanged during execution**; bytes were hashed outside analysis only to verify preservation. Documentation edits occurred afterward. No holdout return entered estimation, diagnostics or model selection, and all prior daily outputs remain unchanged.
+- Independently reopened exported AR paths and reconstructed return lags, conditional means, signed-innovation variance paths, standardized-t density via gamma functions, ICs/free counts, covariance SEs/phi p-value, GJR moment conditions and the AR return-variance adjustment. Independently checked **190 candidate-bin rows**, including exact original boundaries/counts/empirical means/SEs, fitted-variance averages, time-varying mean adjustments and all four weighted/unweighted losses at every width. Saved benchmark NIC losses agree with their prior outputs.
+- Recomputed all **10 residual HAC rows** using independent statsmodels intercept-only moment covariance calculations. Reconstructed three full joint simulations independently, including 3000 warmup updates, and checked exported variance/kurtosis/return-ACF statistics. All 500 new replicate-statistic rows are finite and retained. Every source/code digest matched at validation. These checks are recorded in `validation.json` and `execution_audit.json`.
+- Used the PDF skill and bundled runtime to open all four final PDFs, confirm one page/expected labels, render with Poppler and visually inspect every mean/volatility, residual ACF, fitted-t Q-Q and three-object NIC figure. Companion PNGs exist. No final clipping, overlap or unreadable labels were observed. Scratch renders remain outside the repository. No unchanged prior figure is represented as a new deliverable.
+
+### AI-generated findings, recommendation and limitations
+
+- Recommend weekly **AR(1)-GJR-t**, with phi=-0.112726, robust SE 0.036502 and conventional p=0.002013. This supports predictive weekly reversal, not a causal explanation. AIC/BIC improve by 7.3525/2.7311. Standardized-residual ACF(1) changes -0.082208 to +0.021081, with preliminary HAC p rising from 0.015657 to 0.537212; linear-residual LB screens improve across horizons.
+- Remaining ARCH is only slightly reduced at lag 12 (LM p=0.013570 to 0.019856) and not uniformly improved across horizons. PIT KS/CvM and primary NIC distances slightly worsen. The time-varying mean-adjusted second-moment NIC is worse at every width. These are explicit costs, not omitted evidence or a claim that the variance equation is fully adequate. No mechanical p-value ranking/composite score is used.
+- Under the fitted law, |phi|<1, GJR persistence=0.975999, E log A=-0.033956 and fourth-moment coefficient=0.982459 with nu=8.15343>4. Return variance is 0.00152923, compared with innovation variance 0.00150980; finite second/fourth moments hold at the point estimates but remain parameter-sensitive. Innovation kurtosis 12.0169 is kept distinct from unknown exact AR return kurtosis. The AR simulation distribution captures the observed negative raw ACF more naturally while broadly retaining clustering/heavy-tail/leverage patterns. Simulation ranges are descriptive, not formal specification tests or estimates proving true data moment existence.
+- Daily **constant-mean GJR-t remains selected as explicitly requested**. The weekly AR recommendation is a transparent one-parameter response to the identified mean deficiency, subject to student review, with remaining variance/tail/NIC deficiencies recorded. No further model search or Part III step is inferred.
+- All implementation, outputs, verification and judgments above are AI-performed/generated, not represented as independent student decisions or reproduction. No staging, commit or push has been performed; review and independent verification remain pending.
+
+- Final handoff checks: all 33 tests passed on the final source; code/input fingerprints and exact retained daily parameters match; four PDF/PNG pairs and both Markdown reports exist; tracked and new-file whitespace checks pass; the index is empty on PART-2. No staging, commit or push was performed.
+
+## 2026-12-22 — Publish weekly AR(1)-GJR-t comparison
+
+### Relevant user prompts (verbatim)
+
+> hai pushato tutto?
+
+> do it
+
+### AI contribution and publication preparation
+
+- AI clarified that the previous Student-t comparison was pushed but the latest weekly AR work remained uncommitted/unpushed under the student's review restriction. The student then authorized committing and pushing it to `PART-2`. This is publication authorization, not a claim of independent student verification or authorization to begin Part III.
+- AI reread AGENTS/relevant logs, checked branch/remote/pending files and verified every weekly AR input/code digest against the manifest. No source or numerical output changed, so the prior successful 33-test suite and numerical/isolation/render checks were not repeated without cause.
+- Updated both cumulative logs for `Add weekly AR(1)-GJR-GARCH Student-t model` and corrected the narrative publication status. Preserved all analytical conclusions, limitations, daily selection and historical review-stage entries. No new substantive analytical decision or AI-generated econometric result accompanies publication.
+- Stage the complete weekly AR change set, verify both updated logs are included, commit and push with Git CLI, then verify the remote hash and clean working tree. This entry records authorization/preparation rather than claiming the subsequent operations have already succeeded.

@@ -1,0 +1,14 @@
+model,parameter,estimate,robust_std_error,wald_z,p_value_two_sided_normal,log_p_value_two_sided_normal,derived_parameter,unit,test_note
+GJR-t,mu,0.0041630971384740666,0.001297417490039366,3.2087567575089113,0.0013331022117902725,-6.6202465627129659,False,decimal_return,Conventional zero-null Wald approximation; boundary caveats apply
+GJR-t,omega,3.6331655964931538e-05,1.747612240059991e-05,2.0789311914915616,0.037623675319133312,-3.2801217639977898,False,decimal_return_squared,Conventional zero-null Wald approximation; boundary caveats apply
+GJR-t,alpha[1],0.011640064348472968,0.0157878345185592,0.73728061532375633,0.46095171799446488,-0.77446197467112021,False,dimensionless,Conventional zero-null Wald approximation; boundary caveats apply
+GJR-t,gamma[1],0.11528338268010403,0.040897564992433313,2.8188324341909659,0.0048198672342721315,-5.335008896055812,False,dimensionless,Conventional zero-null Wald approximation; boundary caveats apply
+GJR-t,beta[1],0.90766251968479894,0.023104609750146318,39.284910219228038,0,-775.54936421441948,False,dimensionless,Conventional zero-null Wald approximation; boundary caveats apply
+GJR-t,nu,8.4242869365005664,2.3895401244590952,,,,False,dimensionless,No zero-null Wald test: nu=0 is inadmissible; Gaussian limit is nu=infinity
+AR1-GJR-t,c,0.0049331736039891858,0.0013318004365320917,3.7041387498226079,0.00021211014326236492,-8.4584048745179565,False,decimal_return,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,phi,-0.11272589049079719,0.036501644175852874,-3.0882414487336804,0.0020134481091444137,-6.2079065494752239,False,dimensionless,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,omega,3.6236196827210939e-05,1.7390200841629353e-05,2.0837135325353628,0.037186232543414494,-3.2918166791232872,False,decimal_return_squared,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,alpha[1],0.015306824354679477,0.014826935080238905,1.0323660467819922,0.3019006714091983,-1.1976572183261451,False,dimensionless,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,gamma[1],0.10878756319550305,0.039005849360910269,2.7890063920649952,0.0052870021526579096,-5.2425038945683413,False,dimensionless,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,beta[1],0.90629875525921333,0.023368534981478832,38.782865762766782,0,-755.93977202733333,False,dimensionless,Conventional zero-null Wald approximation; density/regularity/boundary caveats apply
+AR1-GJR-t,nu,8.1534325903201204,2.249737179517493,,,,False,dimensionless,No zero-null Wald test: nu=0 inadmissible; Gaussian limit is nu=infinity

@@ -1,0 +1,338 @@
+{
+  "GJR-t": {
+    "model": "GJR-t",
+    "nobs": 751,
+    "n_free_parameters": 6,
+    "parameters_decimal": {
+      "mu": 0.004163097138474067,
+      "omega": 3.633165596493154e-05,
+      "alpha[1]": 0.011640064348472968,
+      "gamma[1]": 0.11528338268010403,
+      "beta[1]": 0.9076625196847989,
+      "nu": 8.424286936500566
+    },
+    "estimation": "Student-t conditional ML under the maintained law; otherwise pseudo-ML",
+    "log_likelihood_decimal": 1370.6493935141966,
+    "aic": -2729.2987870283932,
+    "bic": -2701.5703531178083,
+    "optimizer": {
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 28,
+      "options": {
+        "maxiter": 3000,
+        "ftol": 1e-10
+      }
+    },
+    "covariance": {
+      "free_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]",
+        "nu"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.6832921434600486e-06,
+          -5.4890759237910385e-09,
+          7.753448370945535e-07,
+          -1.076458445746908e-05,
+          4.172351792067806e-06,
+          -0.000628162883064666
+        ],
+        [
+          -5.489075923791098e-09,
+          3.054148541607499e-10,
+          -6.259879567751339e-08,
+          4.2331419577680165e-07,
+          -3.216807911286168e-07,
+          1.5500716243912937e-07
+        ],
+        [
+          7.75344837094535e-07,
+          -6.259879567751291e-08,
+          0.00024925571878540943,
+          -0.00034013438923719176,
+          -1.6278118269381538e-05,
+          0.003709083892366763
+        ],
+        [
+          -1.0764584457469166e-05,
+          4.233141957768011e-07,
+          -0.0003401343892371932,
+          0.001672610822310307,
+          -0.0006800724690737444,
+          -0.0025344505744650542
+        ],
+        [
+          4.172351792067941e-06,
+          -3.216807911286173e-07,
+          -1.6278118269380372e-05,
+          -0.0006800724690737474,
+          0.0005338229917065564,
+          -0.007692419601546912
+        ],
+        [
+          -0.0006281628830646692,
+          1.5500716243912632e-07,
+          0.003709083892366758,
+          -0.0025344505744650495,
+          -0.00769241960154692,
+          5.709902006399989
+        ]
+      ],
+      "reported_parameter_names": [
+        "mu",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]",
+        "nu"
+      ],
+      "reported_covariance_decimal": [
+        [
+          1.6832921434600486e-06,
+          -5.4890759237910385e-09,
+          7.753448370945535e-07,
+          -1.076458445746908e-05,
+          4.172351792067806e-06,
+          -0.000628162883064666
+        ],
+        [
+          -5.489075923791098e-09,
+          3.054148541607499e-10,
+          -6.259879567751339e-08,
+          4.2331419577680165e-07,
+          -3.216807911286168e-07,
+          1.5500716243912937e-07
+        ],
+        [
+          7.75344837094535e-07,
+          -6.259879567751291e-08,
+          0.00024925571878540943,
+          -0.00034013438923719176,
+          -1.6278118269381538e-05,
+          0.003709083892366763
+        ],
+        [
+          -1.0764584457469166e-05,
+          4.233141957768011e-07,
+          -0.0003401343892371932,
+          0.001672610822310307,
+          -0.0006800724690737444,
+          -0.0025344505744650542
+        ],
+        [
+          4.172351792067941e-06,
+          -3.216807911286173e-07,
+          -1.6278118269380372e-05,
+          -0.0006800724690737474,
+          0.0005338229917065564,
+          -0.007692419601546912
+        ],
+        [
+          -0.0006281628830646692,
+          1.5500716243912632e-07,
+          0.003709083892366758,
+          -0.0025344505744650495,
+          -0.00769241960154692,
+          5.709902006399989
+        ]
+      ],
+      "covariance_condition_scaled": 438013.7966528062,
+      "covariance_min_eigenvalue_scaled": 1.3037510285738368e-05,
+      "covariance_warnings": []
+    },
+    "properties": {
+      "innovation_law": "iid unit-variance Student-t at the fitted nu; a maintained distributional model",
+      "nu": 8.424286936500566,
+      "innovation_fourth_moment_exists": true,
+      "innovation_pearson_kurtosis": 4.356150739342815,
+      "student_abs_innovation_expectation": 0.7675487381932052,
+      "unconditional_variance": 0.0015758193053231956,
+      "unconditional_pearson_kurtosis": 13.239595949954,
+      "positivity_satisfied": true,
+      "persistence_measure": 0.976944275373324,
+      "persistence_definition": "alpha+beta+gamma/2 under the fitted symmetric Student law",
+      "strict_stationarity": true,
+      "covariance_stationarity": true,
+      "fourth_moment_exists": true,
+      "strict_stationarity_condition": "positivity and E log[beta+(alpha+gamma*I(Z<0))*Z^2]<0 under fitted standardized Student-t",
+      "moment_condition": "Finite variance: p=alpha+beta+gamma/2<1. Finite fourth: nu>4 and beta^2+2*beta*(alpha+gamma/2)+kappa_Z*(alpha^2+alpha*gamma+gamma^2/2)<1.",
+      "variance_recursion_log_expectation": -0.03325072965317799,
+      "quadrature_error": 4.744473869460065e-11,
+      "fourth_moment_coefficient": 0.9850031042506491,
+      "variance_status": "finite",
+      "kurtosis_status": "finite",
+      "asymmetric_leverage_response": true,
+      "response_half_life_observations": 29.716073673680878
+    },
+    "distribution": {
+      "mean": -0.024147864103910538,
+      "second_moment": 1.0104437100246355,
+      "skewness": -0.3242557733916391,
+      "pearson_kurtosis": 4.761854688596143,
+      "jarque_bera_statistic": 108.08255648412518,
+      "jarque_bera_p_value_approx": 3.3897764992512474e-24
+    },
+    "backcast_variance_decimal": 0.0014391621169942985,
+    "recursive_variance_max_abs_error": 2.6020852139652106e-18,
+    "independent_log_likelihood_abs_error": 4.547473508864641e-13,
+    "numerical_cautions": [],
+    "fitted_distribution_diagnostics": {
+      "target_distribution": "unit-variance Student-t",
+      "nu": 8.424286936500566,
+      "pit_ks_distance_descriptive": 0.025237388895756663,
+      "pit_cramer_von_mises_descriptive": 0.09799325371618717,
+      "left_1pct_count": 8,
+      "right_1pct_count": 6,
+      "expected_each_1pct_count_if_correct": 7.51
+    }
+  },
+  "AR1-GJR-t": {
+    "model": "AR1-GJR-t",
+    "parameters_decimal": {
+      "c": 0.004933173603989186,
+      "phi": -0.11272589049079719,
+      "omega": 3.623619682721094e-05,
+      "alpha[1]": 0.015306824354679477,
+      "gamma[1]": 0.10878756319550305,
+      "beta[1]": 0.9062987552592133,
+      "nu": 8.15343259032012
+    },
+    "nobs": 751,
+    "n_free_parameters": 7,
+    "log_likelihood_decimal": 1375.3256614653728,
+    "aic": -2736.6513229307457,
+    "bic": -2704.301483368397,
+    "covariance": {
+      "free_parameter_names": [
+        "c",
+        "phi",
+        "omega",
+        "alpha[1]",
+        "gamma[1]",
+        "beta[1]",
+        "nu"
+      ],
+      "free_covariance_decimal": [
+        [
+          1.7736924027470702e-06,
+          -1.1158097710366086e-05,
+          -5.585426723775016e-09,
+          1.724560459428093e-06,
+          -1.123457624942253e-05,
+          3.710756461150186e-06,
+          -0.0006342899644901594
+        ],
+        [
+          -1.1158097710366095e-05,
+          0.001332370027540574,
+          1.3444167382806715e-09,
+          -0.0001309656017235992,
+          0.00014808188084295516,
+          6.975725021705357e-05,
+          -0.001255182969324287
+        ],
+        [
+          -5.585426723775031e-09,
+          1.344416738280743e-09,
+          3.024190853122062e-10,
+          -4.4611012979041694e-08,
+          3.9090953971229507e-07,
+          -3.2496113038282976e-07,
+          9.093793397567084e-07
+        ],
+        [
+          1.724560459428088e-06,
+          -0.00013096560172359877,
+          -4.4611012979041065e-08,
+          0.00021983800387361907,
+          -0.00027170687003042913,
+          -2.9189988791760917e-05,
+          -0.001094511029209382
+        ],
+        [
+          -1.1234576249422509e-05,
+          0.00014808188084295432,
+          3.9090953971229507e-07,
+          -0.0002717068700304297,
+          0.001521456284366024,
+          -0.0006637048420175643,
+          0.0034466351218617247
+        ],
+        [
+          3.710756461150198e-06,
+          6.975725021705377e-05,
+          -3.249611303828299e-07,
+          -2.918998879176128e-05,
+          -0.0006637048420175634,
+          0.0005460884271805999,
+          -0.006817760293315409
+        ],
+        [
+          -0.00063428996449016,
+          -0.0012551829693242783,
+          9.093793397566884e-07,
+          -0.0010945110292094014,
+          0.003446635121861692,
+          -0.006817760293315361,
+          5.061317376903325
+        ]
+      ],
+      "covariance_condition_scaled": 378620.2952297728,
+      "covariance_min_eigenvalue_scaled": 1.3369974684303796e-05,
+      "warnings": [],
+      "long_run_mean": 0.004433413157856225,
+      "long_run_mean_robust_se": 0.001172078612185246
+    },
+    "properties": {
+      "innovation_process": {
+        "innovation_law": "iid unit-variance Student-t at the fitted nu; a maintained distributional model",
+        "nu": 8.15343259032012,
+        "innovation_fourth_moment_exists": true,
+        "innovation_pearson_kurtosis": 4.444588269948919,
+        "student_abs_innovation_expectation": 0.7662509719106988,
+        "unconditional_variance": 0.0015098013493204004,
+        "unconditional_pearson_kurtosis": 12.016944652398756,
+        "positivity_satisfied": true,
+        "persistence_measure": 0.9759993612116443,
+        "persistence_definition": "alpha+beta+gamma/2 under the fitted symmetric Student law",
+        "strict_stationarity": true,
+        "covariance_stationarity": true,
+        "fourth_moment_exists": true,
+        "strict_stationarity_condition": "positivity and E log[beta+(alpha+gamma*I(Z<0))*Z^2]<0 under fitted standardized Student-t",
+        "moment_condition": "Finite variance: p=alpha+beta+gamma/2<1. Finite fourth: nu>4 and beta^2+2*beta*(alpha+gamma/2)+kappa_Z*(alpha^2+alpha*gamma+gamma^2/2)<1.",
+        "variance_recursion_log_expectation": -0.03395634885144366,
+        "quadrature_error": 3.6340058712072506e-11,
+        "fourth_moment_coefficient": 0.9824592937528946,
+        "variance_status": "finite",
+        "kurtosis_status": "finite",
+        "asymmetric_leverage_response": true,
+        "response_half_life_observations": 28.53238702309591
+      },
+      "ar_stable": true,
+      "ar_stationarity_condition": "|phi|<1 for the causal AR filter",
+      "strict_stationarity": true,
+      "strict_stationarity_note": "Stable causal AR filter plus strictly stationary GJR innovations and a suitable log moment; fitted finite innovation variance supplies this moment",
+      "covariance_stationarity": true,
+      "fourth_return_moment_exists": true,
+      "return_unconditional_mean": 0.004433413157856225,
+      "return_unconditional_variance": 0.0015292335128432486,
+      "return_unconditional_kurtosis_exact": null,
+      "return_kurtosis_note": "Fourth moment existence is checked, but dependent GJR innovations prevent use of the iid AR kurtosis formula; finite-sample simulation kurtosis is reported separately",
+      "fourth_moment_argument": "For |phi|<1, Minkowski gives ||sum phi^j epsilon_(t-j)||_4 <= ||epsilon||_4/(1-|phi|); conversely epsilon_t=X_t-phi X_(t-1). Thus finite fourth moments of returns and innovations are equivalent for the stable stationary AR model",
+      "return_population_acf_1": -0.11272589049079719
+    },
+    "optimizer": {
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully"
+    },
+    "variance_recursion_max_abs_error": 3.469446951953614e-18,
+    "independent_log_likelihood_abs_error": 4.547473508864641e-13
+  }
+}
