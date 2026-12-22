@@ -1,0 +1,19 @@
+{
+  "n_train": 751,
+  "train_start": "2005-05-20",
+  "train_end": "2019-10-04",
+  "n_nic_pairs": 750,
+  "common_h_star": 0.0013588315749524685,
+  "student_nesting": {
+    "IGARCH_t_minus_GARCH_t": -1.0008552474855605,
+    "tolerance": 2.0939405493513313e-05,
+    "GARCH_t_minus_GJR_t": -6.107133188470925
+  },
+  "new_student_models": [
+    "GARCH-t",
+    "IGARCH-t",
+    "GJR-t",
+    "EGARCH-t"
+  ],
+  "Gaussian_results_reused_without_refitting": true
+}

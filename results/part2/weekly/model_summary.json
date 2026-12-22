@@ -1,0 +1,63 @@
+{
+  "frequency": "weekly",
+  "date_column": "week_ending",
+  "return_column": "r_t_t_plus_k",
+  "n_total_returns": 1127,
+  "n_train": 751,
+  "n_holdout": 376,
+  "excluded_daily_baseline_date": null,
+  "train_start": "2005-05-20",
+  "train_end": "2019-10-04",
+  "train_first_interval_start": "2005-05-13",
+  "train_last_actual_return_date": "2019-10-04",
+  "holdout_start": "2019-10-11",
+  "holdout_end": "2026-12-18",
+  "model": "ConstantMean-GARCH(1,1)",
+  "quasi_likelihood": "Gaussian",
+  "covariance_type": "robust",
+  "return_units": "decimal",
+  "internal_scale": 100.0,
+  "n_parameters": 4,
+  "log_likelihood": 1355.1789130046336,
+  "aic": -2702.3578260092672,
+  "bic": -2683.8722034022107,
+  "internal_scaled_log_likelihood": -2103.3038966724234,
+  "persistence_alpha_plus_beta": 0.9903680269094639,
+  "positivity_satisfied": true,
+  "covariance_stationarity_satisfied": true,
+  "unconditional_variance": 0.00199726572094354,
+  "unconditional_std_deviation": 0.04469077892522729,
+  "backcast_variance_decimal": 0.0014391621169942985,
+  "initial_fitted_variance_decimal": 0.0014445377558892688,
+  "variance_bound_violations": 0,
+  "recursive_variance_max_abs_error": 3.469446951953614e-18,
+  "independent_log_likelihood_abs_error": 6.821210263296962e-13,
+  "robust_covariance_condition_number_scaled": 1754.9064629549207,
+  "robust_covariance_min_eigenvalue_scaled": 1.0860143854392267e-05,
+  "optimizer": {
+    "method": "SLSQP",
+    "options": {
+      "maxiter": 2000,
+      "ftol": 1e-10
+    },
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 17,
+    "function_evaluations": 96
+  },
+  "numerical_issues": [
+    "Persistence exceeds 0.99; the unconditional variance is sensitive to small parameter changes."
+  ],
+  "diagnostic_lags": [
+    4,
+    8,
+    12
+  ],
+  "acf_lags": 26,
+  "standardized_residual_mean": -0.026722448899548154,
+  "standardized_residual_second_moment": 1.000388204871279,
+  "parameter_inference_limitations": "Bollerslev-Wooldridge sandwich standard errors use numerical derivatives and regularity/moment conditions. Normal Wald statistics test each parameter=0; zero is a boundary for variance parameters, so those two-sided p-values are descriptive approximations, not boundary-corrected tests. Robust covariance does not repair an incorrect conditional mean/variance or guarantee valid inference under arbitrary heavy tails or dependence.",
+  "diagnostic_limitations": "Ljung-Box tests zero autocorrelations through the stated lag in z_t, z_t^2 or |z_t|; ARCH-LM regresses z_t^2 on an intercept and its own lags. Reported chi-square p-values use lag degrees of freedom (model_df=0 and ddof=0); they are conventional screening approximations, without a correction for estimating the GARCH filter. Subtracting the GARCH parameter count is not a general calibration. Standard references rely on suitable weak dependence and finite moments; tests on squares can require fourth and higher moments. Heavy tails, remaining conditional heteroskedasticity and parameter estimation can distort size. These tests are not made robust by the parameter sandwich covariance. No bootstrap or multiplicity correction is applied; lag horizons are fixed before estimation. Nonrejection does not establish independence, the martingale-difference property, normality or model adequacy. ACF bands are pointwise iid reference bands only."
+}

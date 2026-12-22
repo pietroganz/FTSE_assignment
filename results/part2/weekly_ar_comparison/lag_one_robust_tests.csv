@@ -1,0 +1,11 @@
+series,nobs,n_pairs,sample_acf_1,hac_bandwidth,primary_automatic_bandwidth,long_run_variance_adjacent_products,robust_se_under_null,normal_z,p_value_approx,reference,fitted_filter_uncertainty_ignored
+GJR-t,751,750,-0.082207577054660294,0,False,0.93821585647993544,0.034976846781062651,-2.3503427158325079,0.018756132662345111,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+GJR-t,751,750,-0.082207577054660294,4,False,0.90166157244754996,0.034288702443791334,-2.3975120431991046,0.016506838334106821,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+GJR-t,751,750,-0.082207577054660294,6,True,0.887321369449664,0.034014942464035247,-2.4168077644576407,0.015657283680138471,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+GJR-t,751,750,-0.082207577054660294,8,False,0.90809139325180122,0.034410743000126871,-2.3890090677308886,0.016893885392167761,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+GJR-t,751,750,-0.082207577054660294,12,False,0.94053347776521889,0.035020020792878137,-2.3474451240582495,0.01890265738248802,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+AR1-GJR-t,751,750,0.021080782819753327,0,False,0.90925308010109496,0.034421273110323253,0.61243472175440861,0.54025017506301665,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+AR1-GJR-t,751,750,0.021080782819753327,4,False,0.89540737671962312,0.034158191792483444,0.61715160298362692,0.53713473448706328,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+AR1-GJR-t,751,750,0.021080782819753327,6,True,0.89574751975950784,0.034164679101106113,0.61703441608122167,0.53721202543706781,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+AR1-GJR-t,751,750,0.021080782819753327,8,False,0.91790263605308764,0.034584607182316214,0.60954235242932997,0.54216500906260423,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True
+AR1-GJR-t,751,750,0.021080782819753327,12,False,0.95047864847654939,0.035192953961957485,0.59900577946770295,0.54916903054477184,"two-sided asymptotic normal; Bartlett HAC, no finite-sample multiplier",True

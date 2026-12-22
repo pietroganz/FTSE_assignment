@@ -1,0 +1,57 @@
+{
+  "daily": {
+    "n_training_returns": 3685,
+    "n_pairs": 3684,
+    "first_pair_lag_date": "2005-05-12",
+    "first_pair_target_date": "2005-05-13",
+    "last_pair_target_date": "2019-10-09",
+    "independent_loop_variance_max_abs_error": 2.168404344971009e-19,
+    "independent_gaussian_density_log_likelihood_abs_error": 0.0,
+    "finite_difference_scores_statsmodels_HAC_covariance_relative_error": 7.977796875948531e-10,
+    "independent_point_SE_max_abs_error": 5.044033767054312e-14,
+    "all_nine_PNP_and_theoretical_values_match": true,
+    "all_nine_support_counts_and_bar_masks_match": true,
+    "primary_and_coarse_all_starts_converged": true
+  },
+  "weekly": {
+    "n_training_returns": 751,
+    "n_pairs": 750,
+    "first_pair_lag_date": "2005-05-20",
+    "first_pair_target_date": "2005-05-27",
+    "last_pair_target_date": "2019-10-04",
+    "independent_loop_variance_max_abs_error": 8.673617379884035e-19,
+    "independent_gaussian_density_log_likelihood_abs_error": 0.0,
+    "finite_difference_scores_statsmodels_HAC_covariance_relative_error": 3.6870441209184333e-10,
+    "independent_point_SE_max_abs_error": 1.3881656241165885e-12,
+    "all_nine_PNP_and_theoretical_values_match": true,
+    "all_nine_support_counts_and_bar_masks_match": true,
+    "primary_and_coarse_all_starts_converged": true
+  },
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent; not independent student verification",
+  "full_unittest_suite": {
+    "passed": 42,
+    "existing": 33,
+    "new": 9
+  },
+  "runtime_guard_active_for_analysis": true,
+  "no_original_data_or_holdout_open_during_analysis": true,
+  "all_input_code_hashes_match_manifest": true,
+  "preexisting_tracked_files_hashed": 213,
+  "preexisting_tracked_files_unchanged_except_documentation": 210,
+  "only_preexisting_files_modified": [
+    "DECISIONS.md",
+    "README.md",
+    "USE_OF_AI.md"
+  ],
+  "data_bytes_hashed_only_for_preservation_outside_analysis": true,
+  "new_main_PDF_count": 2,
+  "new_PNG_count": 2,
+  "PDF_final_visual_inspection": "Both final one-page PDFs rendered and visually inspected: labels, decimal axes, nine isolated points, theoretical curve, bars and sparse-count annotations legible; no clipping or overlap.",
+  "PDF_page_counts": {
+    "daily": 1,
+    "weekly": 1
+  },
+  "PDF_expected_labels_verified": true,
+  "PNG_companions_verified": true
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "start": "nested_constant_mean",
+    "starting_parameters_scaled": [
+      0.41630971384740667,
+      0.0,
+      0.36331655964931536,
+      0.011640064348472968,
+      0.11528338268010403,
+      0.9076625196847989,
+      8.424286936500566
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 15,
+    "log_likelihood_scaled": -2083.157148212609,
+    "parameters_scaled": {
+      "Const": 0.4933169058111026,
+      "r_lag": -0.11272598850931313,
+      "omega": 0.36236021452045264,
+      "alpha[1]": 0.015306882559173453,
+      "gamma[1]": 0.10878715131079632,
+      "beta[1]": 0.9062989224091101,
+      "nu": 8.153523368185576
+    },
+    "warnings": []
+  },
+  {
+    "start": "negative_phi",
+    "starting_parameters_scaled": [
+      0.45794068523214737,
+      -0.1,
+      0.36331655964931536,
+      0.011640064348472968,
+      0.11528338268010403,
+      0.9076625196847989,
+      8.424286936500566
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 14,
+    "log_likelihood_scaled": -2083.157148211828,
+    "parameters_scaled": {
+      "Const": 0.4933165306819647,
+      "r_lag": -0.11272591780339157,
+      "omega": 0.36236119175610154,
+      "alpha[1]": 0.015306885217995175,
+      "gamma[1]": 0.10878729897665863,
+      "beta[1]": 0.9062988408557727,
+      "nu": 8.15346980067062
+    },
+    "warnings": []
+  },
+  {
+    "start": "positive_phi",
+    "starting_parameters_scaled": [
+      0.374678742462666,
+      0.1,
+      0.36331655964931536,
+      0.011640064348472968,
+      0.11528338268010403,
+      0.9076625196847989,
+      8.424286936500566
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 18,
+    "log_likelihood_scaled": -2083.157148211684,
+    "parameters_scaled": {
+      "Const": 0.49331736039891855,
+      "r_lag": -0.11272589049079719,
+      "omega": 0.36236196827210937,
+      "alpha[1]": 0.015306824354679477,
+      "gamma[1]": 0.10878756319550305,
+      "beta[1]": 0.9062987552592133,
+      "nu": 8.15343259032012
+    },
+    "warnings": []
+  },
+  {
+    "start": "default",
+    "starting_parameters_scaled": null,
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 13,
+    "log_likelihood_scaled": -2083.157148211715,
+    "parameters_scaled": {
+      "Const": 0.4933171348516484,
+      "r_lag": -0.11272569034520391,
+      "omega": 0.36236199674247965,
+      "alpha[1]": 0.01530678043500793,
+      "gamma[1]": 0.10878746775301455,
+      "beta[1]": 0.9062988110088264,
+      "nu": 8.153437937561037
+    },
+    "warnings": []
+  }
+]

@@ -325,3 +325,1061 @@ The above prompt was drafted in chat for the student to use in Codex; whether it
 > Esegui merge del branch
 
 - AI inspected the local branch history and identified overlapping additions to the two cumulative logs. The initial local attempt to switch branches failed because the Git index was not writable; the direct remote check also failed, and the GitHub connector could not access the repository. The student then switched to `main`, fast-forwarded it from `origin/main`, and initiated a non-committing merge of `PART-1` in VS Code. AI resolved the two documentation conflicts by preserving both branches' entries and checked the combined text. The attempted staging of the resolved files failed with the same Git index-lock permission error; final staging, commit and push require the student's terminal. No new econometric analysis was performed.
+
+## 2026-12-21 — Part II: Implement and run baseline GARCH (uncommitted; awaiting review)
+
+### Relevant user prompt (verbatim)
+
+```text
+We are starting Part II of the Financial and Time Series Econometrics assignment.
+
+Work exclusively on the existing `PART-2` branch. Read `AGENTS.md`, `README.md`, `DECISIONS.md` and `USE_OF_AI.md` before implementing anything.
+
+### Objective
+
+Implement a baseline GARCH(1,1) model separately for daily and weekly Safran log-returns, using only the first two-thirds of each sample.
+
+### Data
+
+- Reuse the existing processed datasets in `data/processed/`.
+- Preserve the original data and course notation.
+- Exclude the initial missing daily return before splitting the sample.
+- Use a chronological split, rounding the training sample size down: 3,685 daily returns and 751 weekly returns, subject to verification against the actual files.
+- Keep the remaining observations untouched for future out-of-sample analysis.
+- Report the exact starting and ending dates of each training sample.
+
+### Model specification
+
+Estimate a constant conditional mean and a GARCH(1,1) conditional variance using Gaussian quasi-maximum likelihood, with robust standard errors.
+
+Report:
+
+- Parameter estimates, robust standard errors, test statistics and p-values.
+- Log-likelihood, AIC and BIC.
+- Volatility persistence (alpha + beta).
+- Whether positivity and covariance-stationarity conditions are satisfied.
+- Estimated unconditional variance, when it exists.
+- Optimizer convergence and potential numerical issues.
+
+Use a reliable Python econometrics library, such as `arch`. If returns are rescaled internally for numerical stability, document the transformation and report quantities consistently with the original decimal-return convention.
+
+### Preliminary specification diagnostics
+
+Recursively compute the fitted conditional variance, conditional standard deviation and standardized residuals.
+
+Produce:
+
+- Conditional volatility time series.
+- Standardized residual time series.
+- ACFs of standardized residuals, squared standardized residuals and absolute standardized residuals.
+- Normal Q-Q plots of standardized residuals.
+- Preliminary serial-dependence and remaining ARCH-effect tests, explicitly documenting their assumptions and limitations.
+
+### Implementation
+
+Create a dedicated, reproducible Part II Python script. Save numerical results in structured tables and figures in PDF and PNG format, following the existing repository organization and avoiding interference with Part I.
+
+Keep daily and weekly results clearly separated.
+
+Do not estimate alternative GARCH specifications yet, select a final model, or use the holdout sample for model selection.
+
+Update both `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, including this prompt, assumptions, implementation decisions, actual verification performed and limitations.
+
+Run the script and report the results. Do not commit or push until I have reviewed the implementation.
+```
+
+### Research/search queries and sources actually used
+
+- `site.arch.readthedocs.io constant mean GARCH robust covariance rescale backcast fit`
+- `site.statsmodels.org acorr_ljungbox het_arch fitted model degrees of freedom`
+- Opened the official [`arch` fit documentation](https://arch.readthedocs.io/en/stable/univariate/generated/generated/arch.univariate.base.ARCHModel.fit.html), [`arch` volatility source documentation](https://arch.readthedocs.io/en/stable/_modules/arch/univariate/volatility.html), [statsmodels Ljung-Box documentation](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html) and [statsmodels ARCH-LM documentation](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_arch.html). Searched these pages for `robust`, `def backcast(`, `model_df` and `ddof`.
+- Web documentation identified itself as `arch` 7.2.0 and statsmodels 0.15.0, whereas the execution environment installed `arch` 9.0.0 and used statsmodels 0.14.6. AI therefore also inspected the installed `arch` source/signature for `fit`, GARCH backcasting, variance computation, constraints, robust covariance computation and normal-tail parameter p-values. The implemented calls were verified by execution against the actual installed versions; no claim is made that the web documentation version was the installed version.
+
+### Tasks performed by AI and implementation choices
+
+- Read all four required repository instruction/documentation files, checked the clean initial Git status and existing `PART-2` branch, inspected the processed schemas, metadata and Part I preparation script. Verified counts and exact training/holdout date boundaries from the actual files without rerunning Part I or downloading market data.
+- Created an ignored local `.venv` using the existing numerical packages. The first sandboxed `pip install arch` failed because DNS/network access was restricted; the subsequent approved installation downloaded `arch` 9.0.0 from PyPI into `.venv`. Created `requirements-part2.txt` with the exact direct versions used and documented a clean-environment replication command. No unrelated package upgrade was performed.
+- Implemented `scripts/fit_part2_garch.py`, using the requested constant-mean Gaussian-QML GARCH(1,1) at each frequency and robust Bollerslev-Wooldridge covariance. AI selected the numerical scale of 100, explicit training-only backcast, optimizer tolerances, fixed diagnostic horizons and ACF display lengths, output structure, verification assertions and documentation wording. The baseline specification, chronological first-two-thirds rule, decimal reporting convention and exclusion of the daily baseline were specified by the student.
+- Implemented the decimal-unit parameter, covariance, variance, volatility, likelihood and information-criterion transformations. Independently reconstructed the conditional variance recursion and Gaussian likelihood and compared them with `arch`; exported full-precision parameter/inference tables, covariance matrices, training fitted paths, diagnostic/ACF tables, model summaries, sample splits, model-statistics table and provenance manifest. Generated separate PDF/PNG diagnostic figures for daily and weekly training data and a readable `results/part2/baseline_summary.md`.
+- Implemented `tests/test_part2_garch.py` for exact current-snapshot boundaries, complete exclusion of nonnumeric holdout sentinels, rejection of an interior missing return and hand-calculated presample/innovation timing. Temporary sentinel datasets were used only by tests; the original CSVs were not edited.
+- Reviewed the initial numerical results and all eight PNG figures. Revised Q-Q reference-line extent for clarity, changed the weekly residual-axis notation to the course's multiperiod return, added the combined model-statistics table, and preserved finite log p-values when the daily beta p-value underflowed. These revisions affect presentation/reporting, not the baseline model or its training sample.
+- Extended README and appended both cumulative logs with implemented decisions, actual queries, assumptions, numerical results and limitations. No subagent, alternative specification, forecast, empirical NIC, simulation, bootstrap, out-of-sample assessment or final-model selection was used.
+
+### Verification and limitations
+
+- The first complete execution converged at both frequencies (daily 16 iterations, weekly 17; SLSQP success/status 0). Verified 3,685 daily and 751 weekly training observations, and reserved 1,843 / 376 holdout observations.
+- In-script checks verified parameter ordering/sample size, transformed covariance/SEs, Wald statistics and normal p-values against `arch`, independent unbounded recursive variance/standardized residuals, and decimal likelihood/AIC/BIC transformations. Maximum variance discrepancy was about `1.30e-18` daily / `3.47e-18` weekly; the largest likelihood discrepancy was `6.83e-13`. No fitted variance-bound violations occurred. Scaled covariance matrices were positive definite, with condition numbers approximately 866.5 and 1,754.9.
+- `.venv/bin/python -m unittest discover -s tests -v` passed all four tests. The holdout sentinel test checks the actual model-input boundary, not a claim that the holdout was independently evaluated. All plots were generated by the script from training paths and visually inspected for content/layout; PDF export and final-file checks are documented below after the final run.
+- AI-produced results show high persistence (daily 0.995799118; weekly 0.990368027), with finite but sensitive unconditional variances at the point estimates. Daily absolute-standardized-residual Ljung-Box at lag 5 has approximate p=0.02137; weekly ARCH-LM at lag 12 has p=0.05884. The Q-Q plots indicate tail departures. These are preliminary observations, not proof of adequacy or a final specification choice.
+- Robust covariance relies on regularity and moment assumptions and is not a universal remedy for misspecification/heavy tails. Normal Wald variance-parameter p-values face boundary issues. The residual tests use conventional chi-square screening references with no GARCH estimation correction, bootstrap or multiplicity correction; ACF bands are pointwise iid references. Failure to reject does not establish independence or MDS. Optimizer success is local numerical evidence, not a global-optimum guarantee; the fitted paths are not real-time forecasts. Refer to `DECISIONS.md` and the generated report for the implemented protocol and limitations.
+- The student specified the task and restrictions; implementation, estimates, figures and the checks above were performed by AI. The student has not yet reviewed or independently verified them. Work remains uncommitted on `PART-2`; no staging, commit or push is authorized before review.
+
+### Final execution and artifact checks
+
+- Reran the same two baseline fits after output/reporting revisions; both again converged with the same reported estimates, iteration counts and numerical discrepancies. No alternative specification or holdout-based choice was involved. The final script digest matches `run_manifest.json`.
+- Independently reopened exported CSVs: verified 3,685 / 751 training-path rows, the innovations and standardization identities, Gaussian log-likelihood via `scipy.stats.norm.logpdf(z)-log(sigma)`, robust SEs from covariance diagonals, all 12 diagnostic rows per frequency and their chi-square p-values, and all three saved ACF series against `statsmodels`. Checked presence and nonzero sizes of all eight PDF/eight PNG exports.
+- Applied the PDF skill for artifact validation. Located bundled dependencies via `load_workspace_dependencies`, opened every PDF with bundled `pypdf`, confirmed one page and the expected Safran/frequency text, rendered all eight using bundled Poppler `pdftoppm`, and visually inspected every rendered figure. An initial text-check assertion expected the word `training` in every title and failed on the ACF figure; the check was corrected to the actual Safran/frequency titles before all eight passed. The exported ACFs were already computed exclusively from training data. No rendering defect was observed. Temporary render previews are outside the repository in `/private/tmp/ftse-part2-pdf-check/`.
+- Verified current processed CSV digests against the manifest; `git diff --exit-code HEAD -- data/processed scripts/prepare_safran_returns.py` confirms the original processed data and Part I code are unchanged. `git diff --check` passed, the branch remained `PART-2`, and the index remained empty. No commit or push was performed. These checks are AI-executed; student review remains pending.
+
+## 2026-12-21 — Publish Part II baseline through GitHub Desktop
+
+### Relevant user prompt (verbatim)
+
+> push alla on the branch by github deskktop
+
+### AI tasks and status at commit preparation
+
+- Interpreted the request as authorization to commit and push all completed Part II changes to `PART-2` using GitHub Desktop. This supersedes the earlier no-commit/no-push restriction; it is not evidence that the student independently checked the estimates.
+- Re-read `AGENTS.md`, inspected the full changed-file list, checked the branch, diff whitespace and index, and identified one newer remote documentation commit (`aa85fb5`). Used GitHub Desktop to fast-forward `PART-2`, preserving both remote documentation and the uncommitted local additions via temporary backup files outside the repository. No code, data, model or numerical result was changed by synchronization, and no new econometric test or estimation was needed.
+- Prepared both cumulative logs and the full Part II change set for the commit `Implement Part II baseline GARCH models and diagnostics`. The commit and push are to be performed in GitHub Desktop, with both logs verified in the staged set before the commit, and completion checked in the app and against the local tracking reference. This entry records authorization and preparation; it does not claim that a future push has already succeeded.
+- No additional substantive analytical decision or new AI-generated econometric result accompanies this publication step. The implementation and verification contributions remain those documented in the preceding entry.
+
+- During publication preparation, `git diff --cached --check` detected trailing whitespace in the previously untracked script (the earlier unstaged check did not inspect untracked files). AI removed that single space, reran the unchanged baseline analysis to refresh the script digest/artifacts, and verified the parameter tables and combined model statistics were byte-identical to the pre-cleanup staged outputs. This was the same pair of baseline fits; no alternative model or holdout analysis was introduced.
+
+## 2026-12-21 — Part II: Empirical news impact curves (uncommitted; awaiting review)
+
+### Relevant user prompt (verbatim)
+
+```text
+We are continuing Part II of the Financial and Time Series Econometrics assignment on the `PART-2` branch.
+
+Read `AGENTS.md` and the existing documentation before implementing anything.
+
+## Objective
+
+Construct an empirical News Impact Curve (NIC) for daily and weekly Safran returns, replicating the graphical approach used in Cavaliere's lecture slides.
+
+Use only the first two-thirds of each sample, consistently with the existing GARCH(1,1) estimation.
+
+## 1. Empirical News Impact Curve
+
+Recover the innovations as:
+
+ε_t = r_t − μ̂
+
+using the estimated constant conditional mean from the baseline model.
+
+Construct pairs of consecutive observations:
+
+(ε\_{t−1}, ε_t²).
+
+Partition the lagged innovations into symmetric, equally spaced bins around zero.
+
+For each bin, compute:
+
+- The bin midpoint.
+- The number of observations.
+- The average of the subsequent squared innovations.
+- The standard error of this conditional average.
+- Error bars equal to ±2 standard errors, as in the lecture slides.
+
+Plot the resulting empirical NIC using black points and vertical error bars. Do not interpolate or smooth the points.
+
+Choose a reasonable bin width separately for daily and weekly data, considering their different scales and sample sizes. Document this choice and assess sensitivity to alternative bin widths. Flag bins containing too few observations.
+
+The conventional standard errors should be treated as descriptive approximations. Discuss their limitations under serial dependence and heavy tails.
+
+## 2. Model-implied News Impact Curve
+
+Using the previously estimated GARCH(1,1) parameters, construct:
+
+NIC(x) = ω̂ + α̂x² + β̂h\*
+
+where h\* is a fixed reference level of the lagged conditional variance.
+
+Use the median fitted conditional variance as the initial reference, given the high estimated persistence and sensitivity of the unconditional variance.
+
+Overlay the theoretical NIC on the empirical points.
+
+Importantly, acknowledge that the empirical points estimate E[ε_t² | ε\_{t−1}], whereas the theoretical GARCH NIC holds the previous conditional variance fixed. These are not necessarily equivalent objects.
+
+For a like-for-like comparison, also calculate the average model-implied conditional variance within each empirical bin, allowing the fitted lagged variance to vary across observations.
+
+## 3. Outputs
+
+Produce separate daily and weekly figures showing:
+
+- Empirical NIC points with ±2 standard error bars.
+- Fixed-variance GARCH-implied NIC.
+- Bin-averaged GARCH-implied conditional variance.
+- Clear axis labels and legends, using the course notation and decimal-return convention.
+
+Save the underlying numerical results in CSV files, including bin boundaries, observation counts, empirical conditional averages, standard errors and model-implied values.
+
+Discuss whether the empirical evidence suggests asymmetry or leverage effects and whether the symmetric GARCH benchmark adequately reproduces the observed relationship.
+
+## 4. Implementation requirements
+
+- Reuse the existing training data and fitted baseline results.
+- Do not use the holdout sample.
+- Do not estimate alternative GARCH specifications yet.
+- Keep the implementation reproducible and consistent with the existing repository structure.
+- Update `DECISIONS.md` and `USE_OF_AI.md`, documenting this prompt, methodological choices and limitations.
+- Execute the analysis and report the results.
+
+Do not commit or push until I have reviewed the outputs.
+```
+
+### Source discovery and research/search queries actually used
+
+- Web searches: `Cavaliere financial time series econometrics "news impact" slides`; `Cavaliere "empirical" "news impact curve"`; `site.unibo.it Cavaliere "news impact"`; `"Cavaliere" "FTSE" "slides"`. These did not locate the exact lecture reference and were not used as evidence about the Safran results or to substitute another author's graphical protocol.
+- Connected Google Drive searches: `Cavaliere` and `GARCH`. Selected `FTSE-p1-beamer.pdf` from the returned metadata (PDF, 3,001,861 bytes), rather than unrelated search results. Used Drive fetch to read its text and obtain the authenticated PDF, then inspected slides 30 and 41 of 66. Source: [Cavaliere lecture PDF](https://drive.google.com/file/d/1ZZ1spmeoI7KWznHfz5flwD4Q1lMjnuBM/view). The PDF is retained only as a temporary local reference; it is not added to the repository.
+- Applied the Google Drive skill for source discovery/read access and the PDF skill for source/output rendering. Located bundled Poppler and PDF libraries with `load_workspace_dependencies`. The first Python download failed because its default CA setup could not validate the certificate; the retry used the existing macOS trusted CA bundle (`SSL_CERT_FILE=/etc/ssl/cert.pem`) and succeeded without disabling verification. Temporary download code containing the short-lived authenticated URL was deleted after the download; no credentials or bearer URL are recorded in this repository.
+
+### Student requirements and AI implementation choices
+
+- The student specified the empirical pairs, symmetric equal-width binning, black unsmoothed points with two-SE bars, reuse of the baseline mean/parameters, a median fitted-variance reference, the varying-state bin comparison, sample restrictions, sensitivity analysis and the no-commit/no-push condition. Those are implemented requirements, not independent methodological choices made by AI.
+- AI read the repository instructions, documentation, baseline code/metadata and existing fitted paths and verified the clean `PART-2` branch before writing code. Implemented the separate `scripts/part2_news_impact.py`, reusing the saved baseline without calling any econometric estimator or opening the processed return files. Recovered innovations from saved training returns and the estimated mean, checked the saved residual/mean consistency, training boundaries and GARCH recursion, and formed the within-training consecutive pairs.
+- AI chose primary bin widths 0.01 daily / 0.02 weekly, sensitivity widths 0.005/0.015 daily / 0.01/0.03 weekly, zero-centered bin alignment, explicit endpoint rules, a count-below-20 display flag and explicit missing SE treatment for singleton/empty bins. Initial scale/count inspection preceded inspection of the conditional averages. No width or volatility model was selected using holdout evidence.
+- Implemented conventional sample-SE calculations, the fixed-state curve, varying-state fitted bin averages, a decomposition separating within-bin curvature from lagged-state effects, mirrored-bin difference tables and descriptive sensitivity summaries. No empirical smoothing/interpolation, asymmetric model fit, formal asymmetry test, bootstrap or HAC calibration was performed.
+- Generated full-support and central views, with central limits determined by counts in the primary bins (not outcome size), and common sensitivity scales. Added black open points for sparse bins; every tail pair remains in full-support figures and the CSVs. Revised panel spacing, point-edge padding, legend wording and pair-count titles after visual review. These were presentation changes; the model parameters and sample remain unchanged.
+- Added six NIC-specific tests to the four existing tests. Extended README and appended both logs. No subagent, new market-data source, forecast, holdout diagnostic or final-model selection was used.
+
+### Actual execution, results and limitations
+
+- Ran the script successfully: 3,684 daily pairs from 3,685 training returns and 750 weekly pairs from 751 training returns. Last target dates are 2019-10-09 / 2019-10-04; first target dates are 2005-05-13 / 2005-05-27. Reconstructed fitted one-step variance agrees exactly with the saved `h_t` at both frequencies. Median references are 0.00030693540373559085 daily and 0.0013588315749524685 weekly.
+- `.venv/bin/python -m unittest discover -s tests -v` passed all 10 tests. New checks cover hand-calculated bin-edge inclusion and symmetry, sample SEs/two-SE bars and missing singleton/empty-bin values, averaging actual squared news and variance states rather than evaluating only at a midpoint, mirrored-bin alignment, exact training-pair dates/counts, and rejection of extra saved observations or a stale baseline mean.
+- Ran the NIC script under a Python audit hook that raises if it opens any original-data file under the repository's `data/` directory or attempts to overwrite any tracked baseline data/result/figure artifact. That execution passed. It also checked that baseline result/figure hashes were unchanged. This is a runtime input-isolation check, not an out-of-sample analysis.
+- Daily mirrored-bin negative-news means are higher in 5/8, 4/5 and 3/4 well-populated comparisons across widths 0.005/0.01/0.015; weekly counts are 5/6, 3/3 and 2/2 across widths 0.01/0.02/0.03. Daily ordering reverses at the primary-grid absolute midpoint 0.05; the weekly direction is more consistent across the populated bins. These are suggestive predictive asymmetries, not calibrated significance results or proof of a causal leverage channel.
+- At primary widths, the varying-state model averages are within the descriptive two-SE bars in 10/11 daily and 6/7 weekly bins with at least 20 observations, but predict smaller negative-minus-positive differences in all 4 daily / 3 weekly positive-gap mirrored comparisons. The benchmark approximates many variance levels while leaving directional gaps; neither formal rejection nor full adequacy is established. The report distinguishes the single-news conditional second moment from the fixed-state NIC and notes that even symmetric models can generate asymmetric varying-state bin averages.
+- Conventional SEs ignore serial dependence, overlapping pairs, parameter estimation, binning bias and multiplicity. Finite conditional fourth moments and suitable dependence conditions are needed; heavy tails and sparse tail cells can invalidate ordinary approximations. The minimum-count flag does not ensure valid inference. No alternative specification or final model is selected. Findings, figures, implementation and checks are AI-generated; the student has not yet independently reviewed or verified them. Final export/provenance checks are appended below after completion. No staging, commit or push is performed for this NIC work.
+
+### Final artifact checks
+
+- Independently reopened `pairs.csv` and `bins.csv` and compared them with the saved baseline paths/parameters. At every bin of all three widths and both frequencies, checked symmetric equal-width boundaries, endpoint allocation, exact counts, empirical conditional averages, conventional sample SEs, two-SE endpoints, sparse flags and undefined singleton/empty-bin values. Verified count-weighted bin means recover the full paired-sample squared-innovation mean, model bin means equal the corresponding saved fitted-variance averages, and the dense fixed-state curve is symmetric and satisfies the stated formula.
+- Confirmed every baseline-input digest in `nic_manifest.json` matches its source. After a final wording correction, regenerated only the readable report and refreshed the NIC script digest; the numerical tables/figures were unchanged by that prose-only revision. The source digest matches the final script.
+- Opened all four final PDFs with bundled `pypdf`, confirmed each has one page and the expected Safran/frequency/training text, rendered each with bundled Poppler, and visually inspected both primary and both sensitivity figures. Confirmed all four companion PNGs exist and are nonempty. No clipping, overlap or unreadable labels were observed in the final renders. Source-slide and output previews remain outside the repository in temporary paths.
+- `git diff --check` passed, and the new Python files were separately checked for trailing whitespace because they are untracked. An initial chained `git diff --no-index --check /dev/null <new_file>` returned the expected differences exit code 1 without a whitespace diagnostic, so the subsequent Git checks were rerun separately. Git confirms no changes to original data, baseline code/results/figures/dependencies and an empty index on `PART-2`. No staging, commit or push was performed. Final review and independent student verification remain pending.
+
+## 2026-12-21 — Publish empirical NIC analysis
+
+### Relevant user prompts (verbatim)
+
+> hai pushato tutto?
+
+> push it
+
+### AI contribution and status at commit preparation
+
+- AI clarified that the earlier GARCH baseline had been pushed but the NIC analysis remained uncommitted under the student's previous restriction. The student then explicitly authorized publishing the completed NIC work to `PART-2`.
+- Re-read the repository commit instructions and the relevant cumulative documentation, inspected all pending files and the branch/index status, and checked the NIC script and every baseline-input digest against `nic_manifest.json`. No code, numerical result, sample boundary or econometric assumption was changed during this publication preparation; no new model fit or test was needed.
+- Updated both cumulative logs for `Add empirical news impact curves for daily and weekly returns`. Prepare the complete NIC change set, verify both logs are staged, and use GitHub Desktop to commit and push to the existing branch, preserving the user's earlier preference for that application. Commit/push completion is to be verified after the actions; this entry records authorization and preparation rather than claiming a future push has already succeeded.
+- No substantive new methodological decision or AI-generated analytical output accompanies publication. The implemented NIC analysis, tests, figures and limitations are documented in the preceding entry. Publication authorization does not imply independent student verification of those results.
+
+- GitHub Desktop initially showed stale file counts and then contradictory accessibility/screenshot state while entering the commit summary. No NIC commit or push was created through those UI attempts, as confirmed by Git. AI therefore switched to Git CLI to complete the student-authorized publication; the preceding Desktop method was the intended workflow, not a claim of successful execution. All 27 intended files, including both updated logs, had been staged and verified, and the final log edits are to be restaged and checked before committing.
+
+## 2026-12-21 — Part II: compare GARCH, exact IGARCH, GJR and EGARCH (uncommitted)
+
+### Relevant user prompt (verbatim pasted attachment)
+
+````text
+We are continuing Part II of the Financial and Time Series Econometrics assignment on the `PART-2` branch.
+
+Read `AGENTS.md`, the existing documentation, the baseline GARCH estimation code and the empirical NIC analysis before proceeding.
+
+## 1. Candidate models and motivation
+
+Estimate and compare the following four specifications separately for daily and weekly Safran log-returns:
+
+- **GARCH(1,1):** existing benchmark, motivated by volatility clustering.
+- **IGARCH(1,1):** motivated by the near-unit persistence of the estimated benchmark (0.9958 daily and 0.9904 weekly).
+- **GJR-GARCH(1,1):** motivated by the asymmetric empirical NIC and the leverage evidence from Part I.
+- **EGARCH(1,1):** alternative asymmetric specification with a different functional form for the news impact.
+
+Maintain a constant conditional mean and Gaussian QMLE with robust standard errors across all specifications.
+
+Use exactly the same training samples as the existing baseline. Do not use the holdout observations for model selection.
+
+## 2. Estimation
+
+Reuse the existing estimation framework wherever possible.
+
+For IGARCH, explicitly impose alpha + beta = 1. Do not approximate IGARCH by imposing persistence slightly below one.
+
+Ensure that the GARCH and IGARCH likelihoods and initialization procedures are comparable. Verify that the restricted IGARCH does not achieve a higher maximized likelihood than the unrestricted GARCH, up to numerical tolerance.
+
+For every model, report:
+
+- Parameter estimates and robust standard errors.
+- Statistical significance, with appropriate caveats for boundary parameters.
+- Maximized log-likelihood, AIC and BIC.
+- Optimizer convergence.
+- Model-specific persistence, stationarity and moment-existence conditions.
+- Unconditional variance where it exists.
+
+Do not mechanically apply the standard GARCH stationarity condition to asymmetric or logarithmic specifications. Distinguish strict stationarity from covariance stationarity.
+
+## 3. Comparative model evaluation
+
+Evaluate all candidates according to our five previously identified criteria.
+
+### Criterion 1: AIC
+
+### Criterion 2: BIC
+
+### Criterion 3: Standardized residual diagnostics
+
+Use consistent diagnostic horizons across models within each frequency.
+
+Report:
+
+- Ljung-Box tests on standardized, squared standardized and absolute standardized residuals.
+- Remaining ARCH effects.
+- Engle-Ng sign and size bias tests.
+- Residual distribution diagnostics, including Q-Q plots.
+
+Clearly distinguish preliminary diagnostic p-values from properly calibrated specification tests. Do not rank models mechanically according to their p-values.
+
+### Criterion 4: News Impact Curve
+
+Reuse the existing empirical NIC points, bin boundaries and common reference innovations.
+
+For each model:
+
+- Compute its fixed-state theoretical NIC using a common reference variance within each frequency.
+- Compute its average fitted conditional variance within each existing empirical bin.
+- Calculate the observation-weighted mean squared distance between empirical bin averages and model-implied bin averages.
+- Also report the unweighted distance as a sensitivity check.
+
+Use identical observations and bins across candidates.
+
+Keep the fixed-state theoretical NIC comparison distinct from the varying-state bin-average comparison. The latter is the appropriate object for calculating the proposed distance.
+
+Produce one comparative NIC figure per frequency, overlaying all candidate models and the empirical points.
+
+### Criterion 5: Stylized facts replication
+
+Assess whether each estimated model reproduces:
+
+- Approximately uncorrelated returns.
+- Volatility clustering.
+- Heavy-tailed unconditional returns.
+- Asymmetric responses to positive and negative shocks.
+- Persistence of volatility.
+
+Use model-implied properties and, where theoretically meaningful, simulation-based comparisons with the empirical training sample.
+
+Do not interpret IGARCH simulations as draws from a finite-variance stationary distribution. Explicitly document initialization and moment-existence limitations.
+
+## 4. Comparative outputs
+
+Produce two compact comparative model selection tables, one for daily and one for weekly returns.
+
+Include all five evaluation criteria, parameter estimates, persistence measures and relevant diagnostic results.
+
+Prioritize comparative figures rather than generating a separate set of figures for every model:
+
+- Comparative News Impact Curves.
+- Comparative standardized residual ACFs.
+- Comparative standardized residual Q-Q plots.
+- Comparative fitted conditional volatility.
+
+Save detailed numerical outputs in structured CSV or JSON files.
+
+Write a concise Markdown summary discussing the trade-offs between candidates and recommending a provisional preferred specification for each frequency. Do not construct an arbitrary composite score.
+
+## 5. Scope and documentation
+
+Do not estimate Student-t, FIGARCH, APARCH or AR(1) extensions yet. These will be considered only if the current candidates reveal specific remaining deficiencies.
+
+Do not modify the original datasets or Part I files.
+
+Update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, including the empirical motivation for each candidate and this prompt.
+
+Run the analysis, verify the numerical outputs and report the main conclusions.
+
+Do not commit or push until I have reviewed the results.
+````
+
+### Research/search queries actually used
+
+- `site.arch.readthedocs.io EGARCH variance forecasts normal moment stationarity robust covariance`
+- `Engle Ng 1993 sign size bias test standardized residuals regression`
+- `Nelson 1990 stationarity persistence GARCH IGARCH strict stationary infinite variance`
+
+AI opened the official `arch` EGARCH documentation, the original Engle-Ng (1993) article at Wiley, and the author-hosted Bollerslev-Engle-Nelson (1994) survey. It also opened NYU V-Lab's GJR documentation page, whose parsed dynamic content supplied little substantive mathematical evidence; the analysis does not rely on that page. Source links are saved in the generated report/manifest. Installed `arch` 9.0.0 source was inspected for parameter constraints, likelihood/covariance calculation, backcast transformations and variance recursions; the online stable documentation identifies 7.2, so actual execution behavior was checked locally. No financial recommendation or additional market-data search was performed.
+
+### AI implementation and reasoning actually performed
+
+- Read repository instructions, README, cumulative logs and the existing baseline/NIC implementation and results. Confirmed the starting tree was clean on `PART-2`; the pasted attachment requests analysis, not a new commit/push. Reused only saved training observations and preserved the original data, Part I and baseline/NIC artifacts. The prompt's reference to Part I leverage evidence is student-provided motivation; this task did not independently verify a new Part I result.
+- Implemented `scripts/part2_volatility_models.py` and `scripts/compare_part2_models.py`. Retained constant means, Gaussian QML and robust parameter covariance for the four prescribed specifications. Implemented exact IGARCH with free omega/alpha and derived beta=1-alpha, delegating each expanded likelihood recursion to the same GARCH engine. Used the restricted free-parameter sandwich covariance, derived beta's perfectly negatively correlated covariance, and counted three parameters for its ICs. This avoids both a near-unit approximation and treating beta as independently estimated.
+- Developed deterministic multistart estimation (13 attempts per frequency), using the exact restricted optimum as an unrestricted GARCH start and the unrestricted GARCH optimum as a GJR start. Preserved the saved fixed backcast and verified likelihood nesting. Independently reconstructed model-specific fitted paths and decimal Gaussian likelihoods. Documented that local optimizer success does not prove a global optimum.
+- Implemented full dimensional transformations: means divided by 100, linear variance intercepts by 10000, and EGARCH's log-variance intercept shifted by -2*(1-beta)*log(100), including its cross-beta covariance derivative. Implemented strict-stationarity versus finite-variance/fourth-moment checks under the working Gaussian law, and EGARCH exponential-moment products. Did not interpret exp(E log h) as E h, alpha+beta as EGARCH persistence, or IGARCH as having a finite unconditional variance.
+- Added comparable residual Ljung-Box/ARCH screens, conventional Engle-Ng sign/size regressions, residual distribution/Jarque-Bera statistics, ACFs and normal Q-Q comparisons. Explicitly identified omitted fitted-parameter/score corrections, moment requirements, possible heavy-tail distortions and lack of bootstrap calibration. Robust parameter SEs are not claimed to fix residual-test calibration. No ranking by diagnostic p-values was constructed.
+- Reused every original NIC point/boundary/pair and common baseline-median reference variance. Separated fixed-state curves from actual varying-state fitted bin averages; calculated count-weighted and unweighted squared distances from the latter at all three existing widths. Added an explicitly documented common-mean second-moment sensitivity using the squared candidate/baseline mean difference. Empty bins have zero loss weight; sparse occupied bins are retained. The empirical errors/bars and bins were not refitted to favor a candidate.
+- Simulated 500 Gaussian paths per model/frequency with 3000 warmup observations, common finite initial variance, common Gaussian draws within frequency, fixed parameters and seeds 20261221/20261222. Saved all replicate statistics and 2.5/50/97.5% summaries. Compared return ACFs, volatility clustering, kurtosis, signed-return/next-square correlation and persistence. Following the first complete run, revised the stylized-fact calculation to compare raw observed returns with simulated innovations plus each fitted mean; sample variance/kurtosis and linear ACF still center internally. Added simulation quantiles to the combined comparative CSVs so these include all five criteria. Reran the complete analysis after these revisions. IGARCH paths remain explicitly finite-start descriptions, not draws validating finite stationary variance/kurtosis. No path was clipped or omitted.
+- Wrote the generated numerical report with separate frequency tables, detailed structured CSV/JSON outputs, and eight comparative figures in PDF/PNG. Wrote the separate interpretive `summary.md` and README instructions. The narrative summary and execution/export verification records are not automatically regenerated by the ordinary script, as documented; numerical tables, figures and the run manifest are. Updated both cumulative documentation logs. No new dependency, alternative innovation law, other volatility model, AR mean extension, holdout selection or final model was introduced.
+
+### Actual execution, checks and revisions attributable to AI
+
+- Ran exploratory fits of the four prescribed candidates, completed an initial full script execution, revised raw-return simulation statistics/combined tables, and completed a final guarded full execution. Every final fit and all 26 optimizer attempts converged (status 0) without captured warnings. All free scaled robust covariance matrices have positive eigenvalues; the expanded IGARCH covariance is intentionally singular. Persistence remains high and the usual inference assumptions are not thereby verified.
+- The final guarded run used a Python audit hook that raised on any open under original `data/` or any write to a pre-existing tracked file. The script completed successfully and all 68 pre-existing tracked-file hashes were identical before/after that execution. Full original tracked-file bytes were hashed outside the analysis solely to verify preservation; no original-data return values entered the analysis. Saved records are in `execution_audit.json`. Documentation edits were made afterward within the authorized scope.
+- The full suite passed **18 tests**, including eight new hand-calculated checks: exact IGARCH recursion/equality, restricted covariance and parameter count, EGARCH scale/covariance cross term, strict stationarity without IGARCH finite variance, GJR second/fourth-moment formulas, EGARCH constant-variance/MGF special cases and numerical quadrature, common-bin weighted versus unweighted losses/mean correction, and simulated lag timing/explicit initialization. Previous data-boundary, holdout-sentinel and empirical-NIC tests remain passing. No test claim is inferred from code inspection alone.
+- Independently reopened exported CSV/JSON files, verified all sample counts/dates and free parameter counts, recalculated Gaussian likelihood/AIC/BIC, and checked exact IGARCH persistence/nesting. Maximum selected variance-recursion errors against `arch` are below 1e-16; decimal likelihoods agree within the enforced tolerance. IGARCH log likelihood is lower than unrestricted GARCH by 3.023532336 daily and 0.771060523 weekly. GARCH reproduces the saved baseline likelihood within 1e-5.
+- Independently checked **904 candidate-bin rows** (524 daily, 380 weekly) across all models/widths, verifying equality of original boundaries/counts/empirical means, actual fitted variance averages and both NIC distances. Verified 2000 finite simulation replicate-statistic rows per frequency, 500 per candidate, none dropped, and all IGARCH finite-variance population-target flags false. Every input/code digest in the comparison manifest matched the final source at verification. These export checks are saved in `validation.json`.
+- Applied the PDF skill, located the bundled runtime, opened all eight PDFs with `pypdf`, confirmed one page and expected model labels, rendered with Poppler and visually inspected every rendered figure. A dense marker plot triggered `pypdf`'s extraction form-invocation limit; expected labels passed and rendered layout was checked visually rather than assuming full text extraction. Verified the companion PNGs exist. No final clipping, overlap or unreadable labels were observed. Scratch renders remain outside the repository. No PDF text-extraction success is claimed to validate econometric results.
+
+### AI-generated findings, suggestions and limits
+
+- **Daily provisional EGARCH:** best AIC/BIC (-19229.9834/-19198.9233), smallest primary weighted/unweighted NIC loss (8.0615e-9/2.7428e-7), and robustly negative signed-shock coefficient (-0.0528757, SE 0.0104719). No preliminary p-value at the predefined daily horizons falls below 0.05 for the asymmetric fits, but residual Q-Q heavy tails persist and Gaussian simulations under-reproduce empirical sample kurtosis 7.7395. EGARCH also has a slight lower-reference-bound mismatch for daily sample variance. These are reasons to keep the preference provisional.
+- **Weekly provisional GJR with conflicting criteria:** best AIC (-2708.8422), while IGARCH wins BIC (-2688.9515 versus GJR -2685.7352) and EGARCH wins NIC loss (4.3247e-7 versus GJR 5.8966e-7). EGARCH leaves pronounced ARCH evidence (lag-12 p=0.0005845); GJR also retains a preliminary ARCH concern (p=0.03157), with borderline robust gamma p=0.05178. GJR's finite-variance asymmetric interpretation is a judgment supporting the provisional compromise, not a composite score or decisive statistical result. IGARCH remains a serious parsimonious reference. Gaussian-law moment existence does not establish true data moments; integrated/boundary QML and EGARCH invertibility/regularity are not verified.
+- The simulation comparisons are descriptive with fixed parameters and finite warmup/Monte Carlo uncertainty, not fit tests. Weekly pointwise lag-one return ACF falls below all model simulation ranges, while the maximum ACF over 12 lags does not; a possible later mean-model extension is only noted. All actual estimation remains constant-mean and Gaussian. Conventional NIC bars ignore serial dependence and heavy tails; different candidate means and conditioning objects are disclosed and sensitivity-checked. No properly calibrated specification-test or causal leverage claim is made.
+- Implementation, outputs, verification and provisional judgments above are **AI-performed/AI-generated**. They are not represented as independent student decisions or verification. Student review and independent reproduction remain pending. Nothing has been staged, committed or pushed for this comparison.
+
+## 2026-12-21 — Publish the four-model comparison
+
+### Relevant user prompt (verbatim)
+
+> push everything
+
+### AI contribution and publication preparation
+
+- The student authorized committing and pushing the completed comparison to `PART-2`, superseding the earlier instruction to leave it unpublished. Publication authorization does not imply independent student verification of the econometric results.
+- AI reread `AGENTS.md` and the relevant logs, inspected the pending change list, branch and remote, and verified every comparison input/code digest against the manifest. No source code, numerical output or analytical conclusion changed, so the prior successful tests and numerical/render checks were not repeated without cause.
+- Updated both cumulative logs for `Compare GARCH, IGARCH, GJR and EGARCH models` and corrected the narrative summary's publication status. These are publication/documentation changes, with no substantive new analytical decision or AI-generated econometric contribution. Preserve historical uncommitted-status entries as records of the earlier review stage.
+- Stage the complete comparison change set and verify both updated logs are included before committing. Use Git CLI to commit and push to the existing branch, then verify the remote branch and working-tree state. This entry documents authorization and preparation rather than claiming the subsequent operations have already succeeded.
+
+## 2026-12-21 — Part II: final bounded Student-t comparison and recommendations (uncommitted)
+
+### Relevant user prompt (verbatim pasted attachment)
+
+````text
+Continue Part II of the Financial and Time Series Econometrics assignment on the `PART-2` branch.
+
+Read `AGENTS.md`, `DECISIONS.md`, `USE_OF_AI.md` and the existing four-model comparison results before proceeding.
+
+This is intended to be the **final round of model estimation and selection**, not the beginning of a broader specification search.
+
+## 1. Motivation
+
+The Gaussian model comparison provided the following evidence:
+
+- Daily: EGARCH is strongly preferred by AIC and BIC and achieves the lowest NIC distance.
+- Weekly: model selection remains inconclusive. GJR minimizes AIC, IGARCH minimizes BIC and EGARCH minimizes NIC distance. Both asymmetric models retain some ARCH effects.
+- Standardized residuals remain heavy-tailed at both frequencies.
+
+We therefore investigate whether Student-t innovations improve the conditional distribution and potentially the estimated volatility dynamics.
+
+## 2. Additional models
+
+Estimate exactly the following six specifications:
+
+| Model | Daily | Weekly |
+|---|---|---|
+| GARCH-t | No | Yes |
+| IGARCH-t | No | Yes |
+| GJR-GARCH-t | Yes | Yes |
+| EGARCH-t | Yes | Yes |
+
+Maintain a constant conditional mean and exactly the same training samples used previously.
+
+Do not use holdout observations for estimation, diagnostics or model selection.
+
+Use standardized Student-t innovations with unit variance and estimate the degrees of freedom parameter nu jointly with the remaining parameters, imposing nu > 2.
+
+Use comparable initialization procedures and likelihood conventions.
+
+For EGARCH, account explicitly for the Student-t expectation of the absolute standardized innovation in the centering term, or document the alternative parameterization and its implications.
+
+Report robust standard errors where appropriate, distinguishing Student-t maximum likelihood from Gaussian QMLE. Do not assume that the distributional robustness of Gaussian QMLE automatically extends to Student-t estimation.
+
+## 3. Theoretical properties
+
+For each new specification, report:
+
+- Parameter estimates and robust standard errors.
+- Estimated degrees of freedom.
+- Persistence.
+- Strict stationarity conditions.
+- Existence of unconditional second and fourth moments.
+- Unconditional variance and kurtosis, where finite.
+- Optimizer convergence and numerical reliability.
+
+Apply model-specific moment conditions under the fitted Student-t innovation law rather than reusing Gaussian formulas.
+
+Pay particular attention to:
+
+- Exact IGARCH restrictions.
+- The implications of nu <= 4.
+- The existence of exponential moments required by EGARCH.
+- Whether EGARCH-t implies infinite unconditional return variance despite its standardized innovations having unit variance.
+
+Do not confuse strict stationarity with covariance stationarity.
+
+## 4. Final comparative evaluation
+
+Extend the existing comparative analysis to include the new models alongside all previously estimated Gaussian specifications.
+
+Maintain our five model selection criteria:
+
+1. AIC.
+2. BIC.
+3. Standardized residual diagnostics.
+4. NIC distance.
+5. Stylized facts replication.
+
+Use the same diagnostic horizons, empirical NIC bins, reference variance and distance definitions as before.
+
+For Student-t models, compare standardized residuals against their fitted Student-t distribution rather than against the Gaussian distribution alone.
+
+Include distribution-specific Q-Q plots and assess whether the fitted innovation distribution adequately captures the remaining tail behavior.
+
+Repeat the stylized facts simulations using the appropriate fitted innovation distribution.
+
+Where population moments do not exist, clearly distinguish finite-sample simulation statistics from population properties. Do not discard explosive simulation paths or silently truncate innovations.
+
+## 5. Weekly conditional mean specification
+
+Investigate the previously observed lag-one weekly return autocorrelation of approximately -0.0961.
+
+Perform an appropriate heteroskedasticity-robust test of the lag-one autocorrelation using the weekly training sample only.
+
+Also examine the lag-one autocorrelation of standardized residuals from the leading candidate models.
+
+Do not estimate AR(1) extensions at this stage. Report whether there is sufficiently convincing evidence to justify one before finalizing model selection.
+
+## 6. Final model selection
+
+Produce one comprehensive comparative table for daily returns and one for weekly returns, including both Gaussian and Student-t specifications.
+
+Recommend one final specification for each frequency, explicitly discussing:
+
+- Improvements relative to the Gaussian benchmark.
+- Trade-offs across the five selection criteria.
+- Remaining specification deficiencies.
+- Compatibility with the empirical stylized facts from Part I.
+- Theoretical implications concerning stationarity and moment existence.
+
+Do not select models mechanically based on information criteria or diagnostic p-values alone.
+
+Do not construct an arbitrary composite score.
+
+If the evidence remains mixed, identify the most defensible specification and explain why it is preferred.
+
+## 7. Outputs and scope
+
+Reuse the existing code and output structure wherever possible.
+
+Prioritize compact comparative tables and figures. Avoid unnecessary duplication of existing outputs.
+
+Do not estimate FIGARCH, APARCH, AGARCH, GED or skewed Student-t extensions.
+
+Do not calculate the five largest standardized losses or begin Part III yet. These tasks will follow once the final specifications have been approved.
+
+Update `README.md`, `DECISIONS.md` and `USE_OF_AI.md` according to the repository instructions.
+
+Run the complete analysis and relevant tests. Verify numerical results, likelihood comparability, moment conditions and training sample isolation.
+
+Provide a concise final report with the recommended daily and weekly specifications and their economic and econometric justification.
+
+Do not stage, commit or push until I have reviewed the results.
+````
+
+### Research/search queries actually used
+
+- `site.arch.readthedocs.io StudentsT standardized Student t distribution bounds 2.05 loglikelihood robust`
+- `EGARCH Student t innovations infinite unconditional variance exponential moments Nelson 1991`
+- `heteroskedasticity robust test autocorrelation sample autocorrelation martingale difference covariance HAC test lag one`
+
+AI opened official arch standardized-Student documentation/source, official statsmodels Bartlett HAC documentation, and the institution-hosted Malmsten (2004) dissertation chapter on EGARCH moments, including the moment-product theorem and Student-tail discussion. Search results from secondary/irrelevant pages were not used as technical authority. Web PDF screenshots for the primary chapter failed; the relevant parsed chapter text was read, without claiming visual verification of that source. Local installed arch 9.0.0 distribution bounds, t density/moments and EGARCH recursion were inspected; online stable arch documentation identifies 7.2. The cited formulas and fitted-model tail implications are documented in the generated report/manifest. No new market-data download or other specification search was performed.
+
+### AI implementation and reasoning actually performed
+
+- Read repository instructions/documentation and the existing four-model comparison. Confirmed a clean `PART-2` starting tree at 5c6ad9f. Interpreted the new prompt's explicit no-stage/commit/push restriction as superseding the earlier publication authorization. Reused the exact saved training data and existing empirical NIC/Gaussian artifacts; did not open original data for analysis or use any holdout return.
+- Implemented `scripts/part2_student_models.py` and `scripts/finalize_part2_models.py`. Estimated only daily GJR-t/EGARCH-t and weekly GARCH-t/exact IGARCH-t/GJR-t/EGARCH-t, with constant means. Preserved all eight Gaussian fits and reused their simulations without re-estimation/duplicate path outputs. Added combined comparative tables and new-only Student fitted paths, attempts, replicate statistics, distributions, model properties/covariances and verification metadata in dedicated final-comparison directories.
+- Used joint standardized-Student conditional likelihood, library bounds 2.05<=nu<=500 and Student-score robust sandwich covariance. Distinguished correctly specified Student ML from pseudo-ML and from Gaussian conditional-moment QML; did not assume sandwich covariance repairs Student variance-scale inconsistency under density misspecification. Kept exact IGARCH-t beta=1-alpha, its four-free-parameter covariance/IC count and derived beta covariance. Used four deterministic starts per new fit, plus exact restricted/nested starts for weekly GARCH-t/GJR-t, recording all 26 numerical attempts.
+- Reused fixed backcasts, comparable GARCH likelihood engines/variance bounds, percentage scaling and decimal likelihood adjustment. Implemented the full EGARCH unit/covariance transform. Explicitly retained the library's Gaussian absolute-shock centering as an alternative parameterization; computed actual Student E|Z| and the equivalent Student-centered intercept/robust SE including alpha/nu cross-covariance. Verified the necessary presample correction as well as subsequent centered-recursion equality. Did not simply substitute a new centering constant into an old filter.
+- Derived/evaluated Student-specific strict/covariance stationarity and fourth-moment conditions. Used the fitted t kurtosis when nu>4 and analytic divergent-moment flags otherwise. Distinguished daily GJR-t's finite innovation fourth moment from its infinite unconditional return fourth moment. Classified EGARCH-t positive exponential-tail slopes analytically: both fitted models are log-variance stationary yet have infinite unconditional variance and even infinite absolute first return moment. Did not apply Gaussian moment products to Student tails or infer population moment existence from finite simulation output. Exceptional bounded-exponential/constant-log-variance cases are handled separately.
+- Reused diagnostic horizons, preliminary LB/ARCH/Engle-Ng definitions and limitations. Added fitted-law standardized-t Q-Q plots, PIT KS/CvM distances, empirical/fitted quantiles and tail counts. Omitted invalid ordinary fitted-parameter KS/CvM p-values. After implementation review, suppressed zero-null nu Wald p-values because nu=0 is outside the parameter space and normality is the nu=infinity limit; retained nu estimates and SEs. Other normal Wald p-values keep their boundary/regularity caveats.
+- Preserved every empirical NIC point/boundary/count and baseline-centered innovation, common median reference variance, three existing widths and all pairs. Separated fixed-state curves from actual varying-state bin averages and calculated the unchanged weighted/unweighted distances and mean-centering sensitivity. Original Gaussian EGARCH remains the NIC winner at both frequencies. Explicitly disclosed that the recommended GJR-t is worst on daily primary NIC losses and weekly unweighted loss, rather than describing Student innovations as universally improving variance fit.
+- Repeated stylized-fact simulations only for the new t fits, using 500 paths, 3000 warmup observations, sample-matched lengths, the common finite initial variance and frequency seeds 20261221/20261222. Converted the previous seeded normal draws to common uniforms and fitted standardized-t inverse CDF draws. Added fitted means before comparing raw-return statistics. Every path is retained; no truncation, clipping or explosive-path deletion is used. Numerical non-finiteness raises an explicit failure. Flagged nonexistent population targets and described fixed-parameter finite-start Monte Carlo ranges without treating them as fit tests or parameter-uncertainty intervals.
+- Implemented a heteroskedasticity/autocorrelation-robust lag-one covariance moment test on weekly raw returns, using Bartlett HAC of centered adjacent products, primary bandwidth six and sensitivities 0/4/8/12. Applied the same preliminary screens to all weekly standardized residuals, disclosing omitted fitted-filter/post-selection corrections. This is an intercept-only covariance moment test, not an AR(1) conditional-mean model. No AR extension was estimated.
+- Wrote the generated comprehensive daily/weekly numerical tables/methods, distribution-specific comparative figures and a separate concise final interpretive report. Added `selection.json` with recommendations pending review, unresolved weekly mean adequacy and `approved_for_Part_III=false`; it is not an assertion of student approval. Updated README and both cumulative logs. The narrative, recommendation metadata and separately performed validation/audit records are preserved by ordinary reruns, as documented.
+
+### Actual execution and verification attributable to AI
+
+- Ran exploratory fits of the six authorized Student specifications, an initial full comparison execution, then a final complete execution after adding the nu-Wald caveat and explicit moment metadata. All six final fits and all 26 deterministic attempts in the final execution converged with status 0 and no captured warnings. Nu values are away from the bounds; free robust covariance eigenvalues are positive, with scaled condition numbers about 2.9e4 to 1.8e6. Local/multistart convergence is not a global-optimum proof.
+- The final analysis's runtime audit hook blocked original `data/` opens and previous Part II result/figure writes. Before/after preservation checks showed all **122 pre-existing tracked files unchanged during execution**; source bytes were hashed outside the analysis solely to verify preservation. Documentation edits occurred afterward. The execution record is saved in `execution_audit.json`; manifests retain source/code digests, versions and settings.
+- The full suite passes **26 tests**, including eight new meaningful density/unit/variance, Student absolute-moment/quadrature/derivative, centering/presample-equivalence, full intercept covariance, exact restricted shape/covariance, Student GJR fourth-moment, EGARCH infinite-moment/special-case and independent statsmodels HAC/scale-invariance checks. Existing 18 baseline/NIC/Gaussian comparison tests remain passing. The suite was rerun after final source changes; no pass is inferred solely from inspection.
+- Independently reopened exported Student paths and reconstructed recursions without importing the new recursion helper. Independently evaluated the standardized-t log density via gamma functions/log1p, decimal likelihoods, AIC/BIC/free parameter counts, Student moment inequalities and robust covariance SEs. Maximum selected variance discrepancies are below 4e-17 and log-likelihood discrepancies below 2e-12. Verified exact weekly IGARCH-t persistence and restricted-parent likelihood difference -1.000855247. Gaussian core fit/IC/NIC values are exactly reused.
+- Independently checked **1546 comparative bin rows** (786 daily/760 weekly), original boundaries/counts/empirical means, actual fitted conditional variance averages, and weighted/unweighted losses at all three widths and all candidates. Verified every new replicate-statistic row finite, 500 per new candidate (1000 daily/2000 weekly), with nonexistent population-moment targets marked false. Recomputed all **45 weekly HAC rows** against independent statsmodels intercept-only moment covariance calculations. Every input/code digest matched at validation. Checks are saved in `validation.json`.
+- Opened all eight final PDFs, confirmed one page and expected model labels, rendered with bundled Poppler, and visually inspected every rendered volatility/ACF/distribution-Q-Q/NIC figure. Checked companion PNG exports. Dense marker plots triggered pypdf form-invocation extraction limits; final visual rendering was inspected rather than assuming full text extraction. No final clipping/overlap/unreadable labels were observed. Scratch renders remain outside the repository. No unchanged source/previous figure is represented as a new deliverable.
+
+### Findings and final recommendations generated by AI
+
+- Recommend **constant-mean GJR-t at both frequencies within the prescribed candidate set**, pending student review. Daily GJR-t has nu=5.53036 (robust SE 0.49461), persistence 0.995958, finite variance about 0.000733591 and infinite unconditional fourth moment. EGARCH-t wins daily AIC/BIC by 24.8193, but its infinite variance/absolute first moment weakens compatibility with a finite-variance stylized-fact interpretation. GJR-t still improves AIC by 189.09 over Gaussian EGARCH and greatly improves fitted tail counts/QQ/PIT distances. Its weak NIC fit and infinite fourth moment are explicit costs, not suppressed findings. Preferring finite variance here is an AI econometric judgment, not a hard restriction supplied by the student or an arbitrary composite score.
+- Weekly GJR-t has nu=8.42429 (SE 2.38954), persistence 0.976944, point-estimate finite variance about 0.00157582 and Pearson kurtosis 13.2396. It narrowly wins AIC/BIC (-2729.2988/-2701.5704) over EGARCH-t by 0.0961; IGARCH-t BIC is only 0.9732 worse. GJR-t combines stronger leverage-type gamma evidence and better tail distribution fit with finite second/fourth moments at the point estimate. It nevertheless retains ARCH (lag-12 p=0.01357), worse NIC distances and negative residual autocorrelation. Parameter uncertainty can change the moment conclusions. EGARCH-t's remaining ARCH and infinite variance are material drawbacks. No fully adequate model is asserted.
+- The weekly mean result is not dismissed to force convenient finality: raw lag-one ACF=-0.096115, primary HAC p=0.047917, and GJR-t standardized-residual ACF=-0.082208 with preliminary HAC p=0.015657. Bandwidth sensitivity is reported. AI concludes an AR(1) check is justified, while respecting the explicit prohibition on estimating one now. The weekly recommendation is conditional on the requested constant-mean scope; unqualified final mean adequacy remains unresolved. No additional authorization is inferred and no follow-on model is fit.
+- Part I compatibility is discussed through training-only clustering/persistence/heavy tails/leverage/linear-dependence counterparts. This branch contains no Part I tail-index/leverage diagnostic report to verify numerically; no unobserved Part I result or full-sample/holdout finding is invented or used for selection. Positive gamma is predictive asymmetry, not causal leverage identification. Symmetric fitted laws also leave marginal-skewness limitations.
+- All implementation, outputs, verification and recommendations above are AI-performed/generated. They are not represented as independent student decisions or reproduction. No broader model search, largest-standardized-loss computation or Part III analysis was performed. Nothing has been staged, committed or pushed for this round; student review and independent verification remain pending.
+
+- Final AI cleanup used the operating system temporary directory for Matplotlib cache portability, then reran the complete analysis and all 26 tests. Independently verified all six final fits against the exploratory likelihoods/parameters and the final manifest/selection metadata. Re-rendered every current PDF and verified byte-identical PNGs against all eight inspected renders. Git whitespace checks pass, the verbatim prompt is present, and the index is empty. This cleanup introduces no new model, data use, analytical choice or student verification.
+
+## 2026-12-21 — Publish Student-t models and final Part II comparison
+
+### Relevant user prompt (verbatim)
+
+> pusha tutto
+
+### AI contribution and publication preparation
+
+- The student authorized committing and pushing all completed final-comparison outputs to `PART-2`, superseding the earlier instruction to leave them unpublished. This authorization is not represented as independent student verification or approval of the selected specifications for Part III.
+- AI reread AGENTS and the relevant cumulative logs, inspected branch/remote/pending files, and verified all final-comparison input/code digests against the manifest. No implementation or numerical result changed, so the existing successful 26-test suite, numerical verification and rendered-figure checks were not repeated without cause.
+- Updated both cumulative logs for `Add Student-t models and final Part II comparison` and corrected the narrative publication status. Preserved historical review-stage entries, analytical conclusions, recommendation metadata and the unresolved weekly mean issue. No new substantive analytical decision or AI-generated econometric result accompanies publication.
+- Stage the complete change set and verify both updated logs are included before committing. Use Git CLI to commit and push to the existing branch, then verify the remote hash and clean working tree. This entry records authorization and preparation rather than claiming those subsequent operations have already succeeded.
+
+## 2026-12-22 — Part II: requested weekly AR(1)-GJR-t extension (uncommitted)
+
+### Relevant user prompts (verbatim)
+
+````text
+Continue Part II on the `PART-2` branch.
+
+Estimate one additional model for **weekly returns only: AR(1)-GJR-GARCH(1,1) with standardized Student-t innovations**.
+
+The motivation is the significant lag-one autocorrelation in weekly returns (HAC p-value = 0.0479) and in the standardized residuals of the constant-mean GJR-t (preliminary HAC p-value = 0.0157).
+
+Use the same training sample, estimation conventions and five evaluation criteria as before.
+
+Specifically:
+
+- Report the AR(1) coefficient, robust standard error and statistical significance.
+- Check whether residual autocorrelation and remaining ARCH effects are reduced.
+- Compare AIC, BIC, NIC distance, distributional fit and stylized facts replication against the constant-mean GJR-t.
+- Verify stationarity and moment-existence conditions, accounting for the AR dynamics.
+- Recommend the final weekly specification, explicitly justifying the choice.
+
+Retain GJR-t with constant mean as the selected daily model.
+
+Reuse existing code and outputs. Do not introduce further candidate models or access the holdout sample.
+
+Update `README.md`, `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`. Run the relevant tests.
+
+Do not stage, commit or push until reviewed.
+````
+
+> keep on
+
+The second prompt steered continuation of the same active task. It did not authorize another candidate, publication or Part III. Dates in this entry follow the client-provided Europe/Rome date of 22 December 2026.
+
+### Research/search queries actually used
+
+- `site.arch.readthedocs.io ARX hold_back constant exogenous regressors lags fit starting_values`
+- `ARMA GARCH finite fourth moment AR filter unconditional variance martingale difference innovations`
+
+AI opened official arch ARX/mean-alignment documentation and the author/institution-hosted Corsi (2010), Introduction to ARMA and GARCH processes, to check causal AR representation, covariance-stationarity interpretation and the AR-ARCH unconditional variance formula. Installed arch 9.0.0 ARX parameter ordering/residual calculation was inspected directly; online stable documentation identifies 7.2. Primary/library links are in the new manifest. No market data or additional candidate specification was researched or downloaded.
+
+### AI implementation and reasoning actually performed
+
+- Read AGENTS, current documentation, saved Student-t/Gaussian comparison results and existing helpers; confirmed a clean `PART-2` starting tree at b48705d. Implemented exactly one new weekly AR(1)-GJR-GARCH(1,1)-t, retaining the selected daily constant-mean GJR-t. Reused the saved weekly benchmark without re-estimation. No holdout, further candidate, standardized-loss ranking or Part III work was introduced.
+- Wrote `scripts/part2_weekly_ar_gjr.py` and seven meaningful tests in `tests/test_part2_weekly_ar.py`, reusing the existing GJR recursion, standardized-t law/moment checks, residual diagnostics, HAC screens, NIC calculation and path-statistic helpers. Added separate weekly AR outputs/figures, preserving all prior code, data, tests and numerical/figure/selection artifacts.
+- Chose a fixed zero presample return for the conditional AR filter so all 751 training targets are retained. Supplied target-aligned actual return lags to arch.ARX as its sole mean regressor, with no automatic lag holdback. This is the intended AR equation rather than an extra external predictor; neither future returns nor the last return are wrapped into the first lag. The zero is an explicit initial-state assumption, not data imputation. Dropping the first observation while comparing the old 751-target ICs, or using the first target as its own lag, was rejected. The initialized likelihood is not represented as a full stationary initial-density likelihood, and alternative presample assumptions were not fitted.
+- Retained the saved training volatility backcast and verified phi=0,c=mu exactly reproduces the saved constant-mean filter/likelihood. An exploratory call to arch's generic `fix()` used its default initialization and gave a slightly different likelihood (1370.6304 versus 1370.6494); it was not used for comparison. The implemented nesting check explicitly reconstructs the saved-backcast likelihood instead. This prevented a misleading initialization comparison.
+- Jointly estimated the seven free parameters with the previous standardized-t density, nu bounds [2.05,500], SLSQP options and Student-score robust sandwich covariance. Used four numerical starts within this one specification: saved nested constant mean, phi=-0.1, phi=+0.1 and default. Transformed the intercept and variance intercept to decimal units, left phi unchanged, and transformed the full covariance. Computed c/(1-phi) and its full delta-method SE rather than treating c as the unconditional mean. Nu=0 p-values remain omitted. Robust ML/pseudo-ML, regularity, filter uncertainty and boundary caveats remain explicit.
+- Checked GJR strict/covariance stationarity and Student fourth-moment conditions under the fitted law, then added |phi|<1 for the causal AR filter. Calculated return variance as innovation variance/(1-phi^2). Verified finite fourth-moment transfer via the stable linear-filter Minkowski argument, with the converse from the innovation/return difference. Did not report innovation kurtosis or an iid-innovation AR kurtosis formula as the AR return kurtosis; exact AR return kurtosis is not calculated, with finite-sample kurtosis simulation references reported separately.
+- Kept the five criteria, common sample, diagnostics/horizons, original NIC observations/bins/reference variance and weighted/unweighted loss definitions. For the common empirical squared-return target, added the essential time-varying mean correction: average h_t+(m_t-mu_reference)^2 in each existing bin. A constant correction based on the AR unconditional mean would be incorrect. The fixed-state NIC remains a hypothetical innovation response with a separate axis label and conditioning interpretation.
+- Simulated 500 new joint AR/GJR trajectories, updating both return and innovation states through 3000 warmup observations, with the existing weekly seed/common uniforms and fitted unit-variance t draws. Reused the saved constant-mean simulation summaries. Preserved all paths and did not truncate innovations; non-finiteness raises rather than silently deleting a path. Compared raw return ACFs, volatility clustering, kurtosis, leverage correlation and persistence with the same definitions. Parameter uncertainty and finite-warmup/Monte Carlo limitations remain explicit.
+- Wrote a generated two-model comparative Markdown/CSV table with all five criteria, detailed parameter/covariance/fitted-path/diagnostic/NIC/simulation CSV/JSON outputs and four comparative PDF/PNG figures. Authored the separate interpretive `summary.md` and selection metadata (daily retained, weekly recommendation pending review). Updated README and both cumulative logs. Narrative/selection and separately performed validation/audit records are documented as preserved by ordinary reruns.
+
+### Actual execution, corrections and verification attributable to AI
+
+- Performed an initial exploratory AR fit, implemented the reproducible comparison, corrected an assumed baseline-column name (`mu_hat`) to the actual `conditional_mean_mu` after an execution stopped at that lookup, then reran the full analysis successfully. Added explicit nu-test notes, distinct fixed-NIC axis labels and the generated five-criterion table; reran after those revisions with final code/input fingerprints. The failed lookup did not supply a result or modify prior artifacts.
+- All four final optimization starts converged with status 0 and no captured warnings. Selected log likelihood 1375.3256614654 exceeds the saved exact restriction 1370.6493935142. The free scaled covariance is positive definite with condition number approximately 378620; the maximum selected variance-recursion discrepancy is below 4e-18 and independent decimal-likelihood error below 5e-13. Numerical convergence is not a proof of global optimality.
+- The full suite passes **33 tests**, including seven new checks for no lag wrap/first-row deletion, hand-calculated AR/GJR signed-shock timing, exact zero-phi inputs/library mean mapping, full unit/long-run-mean covariance cross terms, AR return variance and moment existence, joint return recursion, and within-bin time-varying mean-square corrections. Existing 26 tests remain passing. No test result is inferred from inspection alone.
+- A guarded complete execution blocked original `data/` opens and previous Part II result/figure writes. Before/after preservation checks showed all **180 pre-existing tracked files unchanged during execution**; bytes were hashed outside analysis only to verify preservation. Documentation edits occurred afterward. No holdout return entered estimation, diagnostics or model selection, and all prior daily outputs remain unchanged.
+- Independently reopened exported AR paths and reconstructed return lags, conditional means, signed-innovation variance paths, standardized-t density via gamma functions, ICs/free counts, covariance SEs/phi p-value, GJR moment conditions and the AR return-variance adjustment. Independently checked **190 candidate-bin rows**, including exact original boundaries/counts/empirical means/SEs, fitted-variance averages, time-varying mean adjustments and all four weighted/unweighted losses at every width. Saved benchmark NIC losses agree with their prior outputs.
+- Recomputed all **10 residual HAC rows** using independent statsmodels intercept-only moment covariance calculations. Reconstructed three full joint simulations independently, including 3000 warmup updates, and checked exported variance/kurtosis/return-ACF statistics. All 500 new replicate-statistic rows are finite and retained. Every source/code digest matched at validation. These checks are recorded in `validation.json` and `execution_audit.json`.
+- Used the PDF skill and bundled runtime to open all four final PDFs, confirm one page/expected labels, render with Poppler and visually inspect every mean/volatility, residual ACF, fitted-t Q-Q and three-object NIC figure. Companion PNGs exist. No final clipping, overlap or unreadable labels were observed. Scratch renders remain outside the repository. No unchanged prior figure is represented as a new deliverable.
+
+### AI-generated findings, recommendation and limitations
+
+- Recommend weekly **AR(1)-GJR-t**, with phi=-0.112726, robust SE 0.036502 and conventional p=0.002013. This supports predictive weekly reversal, not a causal explanation. AIC/BIC improve by 7.3525/2.7311. Standardized-residual ACF(1) changes -0.082208 to +0.021081, with preliminary HAC p rising from 0.015657 to 0.537212; linear-residual LB screens improve across horizons.
+- Remaining ARCH is only slightly reduced at lag 12 (LM p=0.013570 to 0.019856) and not uniformly improved across horizons. PIT KS/CvM and primary NIC distances slightly worsen. The time-varying mean-adjusted second-moment NIC is worse at every width. These are explicit costs, not omitted evidence or a claim that the variance equation is fully adequate. No mechanical p-value ranking/composite score is used.
+- Under the fitted law, |phi|<1, GJR persistence=0.975999, E log A=-0.033956 and fourth-moment coefficient=0.982459 with nu=8.15343>4. Return variance is 0.00152923, compared with innovation variance 0.00150980; finite second/fourth moments hold at the point estimates but remain parameter-sensitive. Innovation kurtosis 12.0169 is kept distinct from unknown exact AR return kurtosis. The AR simulation distribution captures the observed negative raw ACF more naturally while broadly retaining clustering/heavy-tail/leverage patterns. Simulation ranges are descriptive, not formal specification tests or estimates proving true data moment existence.
+- Daily **constant-mean GJR-t remains selected as explicitly requested**. The weekly AR recommendation is a transparent one-parameter response to the identified mean deficiency, subject to student review, with remaining variance/tail/NIC deficiencies recorded. No further model search or Part III step is inferred.
+- All implementation, outputs, verification and judgments above are AI-performed/generated, not represented as independent student decisions or reproduction. No staging, commit or push has been performed; review and independent verification remain pending.
+
+- Final handoff checks: all 33 tests passed on the final source; code/input fingerprints and exact retained daily parameters match; four PDF/PNG pairs and both Markdown reports exist; tracked and new-file whitespace checks pass; the index is empty on PART-2. No staging, commit or push was performed.
+
+## 2026-12-22 — Publish weekly AR(1)-GJR-t comparison
+
+### Relevant user prompts (verbatim)
+
+> hai pushato tutto?
+
+> do it
+
+### AI contribution and publication preparation
+
+- AI clarified that the previous Student-t comparison was pushed but the latest weekly AR work remained uncommitted/unpushed under the student's review restriction. The student then authorized committing and pushing it to `PART-2`. This is publication authorization, not a claim of independent student verification or authorization to begin Part III.
+- AI reread AGENTS/relevant logs, checked branch/remote/pending files and verified every weekly AR input/code digest against the manifest. No source or numerical output changed, so the prior successful 33-test suite and numerical/isolation/render checks were not repeated without cause.
+- Updated both cumulative logs for `Add weekly AR(1)-GJR-GARCH Student-t model` and corrected the narrative publication status. Preserved all analytical conclusions, limitations, daily selection and historical review-stage entries. No new substantive analytical decision or AI-generated econometric result accompanies publication.
+- Stage the complete weekly AR change set, verify both updated logs are included, commit and push with Git CLI, then verify the remote hash and clean working tree. This entry records authorization/preparation rather than claiming the subsequent operations have already succeeded.
+
+## 2026-12-22 — Fixed-state PNP NIC figures and authorized publication
+
+### Relevant user prompts (verbatim)
+
+> Produce exactly two main News Impact Curve figures, one per frequency, following the visual presentation used in the lecture slides.
+>
+> - Represent the estimated partially nonparametric NIC using black points at 0 and ±1, ±2, ±3 and ±4 innovation standard deviations.
+> - Include pointwise ±2 robust standard error bars, where reliable.
+> - Do not connect the PNP points or display the estimated spline as a continuous curve.
+> - Overlay the continuous theoretical NIC of the selected model: GJR-GARCH-t for daily returns and AR(1)-GJR-GARCH-t for weekly returns.
+> - Evaluate both NICs at the same fixed previous conditional variance.
+> - Clearly identify points supported by relatively few observations.
+> - Discuss agreement in magnitude, curvature and asymmetry.
+>
+> The spline is an estimation device, not the main object of graphical interest. Our objective is to obtain a flexible, data-driven reference against which the theoretical NIC can be meaningfully compared.
+>
+> Retain all other requirements of the previous prompt.
+
+> pusha tutto dopo
+
+> done?
+
+The second prompt authorizes commit/push after completing the implementation and checks. The status question changes neither scope nor the data restriction. No independent student numerical verification is claimed.
+
+### Actual source discovery and research queries
+
+- Read repository AGENTS, README and cumulative logs before implementation; inspected selected-model scripts/outputs/tests and the pasted earlier assignment requests for context. Used the Google Drive and PDF skills. Drive search queries actually issued: `FTSE`, `beamer`. Found lecture metadata and inspected the already cached FTSE-p1-beamer.pdf rather than downloading a new copy. Extracted relevant content and rendered/visually inspected slides 30/41; the slides establish graphical style and fixed previous variance, not a PNP estimator.
+- Web searches actually issued: `Engle Ng 1993 partially nonparametric news impact curve spline PNP model knots standard deviation`; `Cavaliere econometrics news impact curve PNP partially nonparametric spline`; `site.statsmodels.org cov_hac sandwich covariance finite fourth moment GARCH QMLE spline robust standard errors`; `Engle Ng partially nonparametric ARCH positivity constraints linear spline QML estimation`.
+- Read Engle-Ng (1993) primary Wiley HTML, section III and related discussion/tables, for the recursive linear-spline PNP, SD knot scale and inference limits; checked official statsmodels Bartlett-HAC documentation. Attempted NBER working-paper PDF access failed and is not claimed as a read source. Source links appear in the report/manifest. No new market data was sought.
+
+### AI work actually performed
+
+- Determined existing NIC work had raw empirical bins but no PNP estimator; implemented a dedicated training-only recursive Gaussian-QML spline reference, retaining selected Student models/means and the original common reference variance. Initially explored global nonnegative news-level/tail constraints in temporary prototypes; observed binding constraints and rejected ordinary interior Wald inference for those fits. Implemented unrestricted news-component values with observed-path/display-node positivity and explicitly disclosed lack of global admissibility/forecast use. No extra GARCH candidate or model-selection exercise was performed.
+- Added analytic likelihood/filter derivatives, deterministic multistart optimization, observed-Hessian/HAC score-sandwich covariance and fixed-state delta-method gradients in decimal units. Removed an unidentified weekly upper-tail slope with no data above +4 SD. Estimated nine PNP points but drew no PNP curve or connecting segments. Added the unchanged continuous selected-model NIC, local-count annotations/open points and bars only at supported points, with comprehensive conditional-inference caveats.
+- Exported point estimates/SEs/model values, local-window boundaries/counts and separate raw squared-innovation means/conventional SEs/model bin averages, training pairs, full fit/covariance/Hessian/optimizer records, theoretical curve data and numerical knot/support/HAC sensitivities. Generated exactly two one-panel main figures in PDF/PNG. Preserved previous outputs and selections.
+- Wrote the numerical interpretation: central magnitudes broadly agree, daily curvature is flatter with a -3 SD discrepancy, weekly central shape differs and tail reversals are poorly supported. Explained fixed-state versus state-averaged targets, sparse-tail and heavy-tail limitations, estimated-first-stage uncertainty and the distinction between predictive asymmetry and causal leverage. Updated README and both cumulative logs; these are AI-authored analyses for student review, not student-authored conclusions or verified causal findings.
+
+### Actual verification and publication
+
+- Executed the new script using the pinned existing environment and an active guard against original-data/holdout opens and writes to older result/figure trees. Used only 3,684/750 training pairs, checked means/AR timing, selected-model variance recursion, chronological dates/counts and input fingerprints. All three primary and coarser-knot starts converge, primary constraints are interior, and observed Hessians are positive definite. Verified finite-difference step sensitivity and reported numerical condition values rather than treating convergence alone as adequacy.
+- Ran the entire suite: 42 tests passed, including nine new independent timing/derivative/HAC/unit/support/guard/plot-contract checks. Generated both PDFs and rendered them; visual inspection found scientific y-axis notation colliding with the top SD tick label. Changed to plain decimal y-axis notation and regenerated both figures. Final export/render/preservation and independent numerical verification is recorded separately in `results/part2/pnp_nic/validation.json` when complete; the initial figure inspection is not substituted for final inspection.
+- The student authorized pushing the completed work. Before publication, verify both updated cumulative logs are staged with all new code/tests/tables/figures. Commit/push completion and remote equality are checked afterward; this entry documents authorization and the work/checks above, not an unperformed publication or independent student approval of econometric conclusions.
+- Final verification completed: reran the final script and full 42-test suite; independently reconstructed interpolation/variance loops, decimal Gaussian likelihoods, finite-differenced observation scores and statsmodels HAC sandwiches. Covariance differences were below 8e-10 in relative norm, and point SE differences below 1.4e-12. All nine values/counts/bar masks and optimizer records match. Input/code digests match; 210 earlier non-documentation tracked files remain byte-identical, with only README/DECISIONS/USE_OF_AI intentionally changed among the 213 pre-existing tracked files. Hashing original data solely for preservation was outside the analysis. Opened both final PDFs, checked one page and expected labels, rendered and visually inspected both final versions after the axis fix; corresponding PNGs and exactly two main figure pairs are present. Saved these AI-performed checks in `validation.json`; no independent student check or calibrated inferential guarantee is asserted.
+
+
+## 2026-12-21/22 — Supplementary methodological discussions with ChatGPT
+
+### Context
+
+In addition to the implementation work performed through Codex, the student used a separate ChatGPT conversation to discuss econometric theory, interpret estimation results, critically assess diagnostic methods and formulate instructions for subsequent analyses.
+
+The following record includes the most relevant student questions and instructions, lightly edited for spelling, grammar and punctuation without changing their substantive meaning. AI responses are summarized rather than transcribed in full.
+
+### 1. Candidate model selection and volatility persistence
+
+**Student prompts:**
+
+> Quindi ora stimiamo anche questi quattro modelli?
+
+> Una volta stimati tutti, cosa fare?
+
+**AI contribution:**
+
+ChatGPT discussed the empirical motivation for comparing GARCH, IGARCH, GJR-GARCH and EGARCH specifications, distinguishing between the integration of log prices and the persistence of conditional return variance.
+
+The discussion addressed IGARCH as a restricted GARCH specification, the distinction between strict and covariance stationarity, and the limitations of introducing additional specifications without sufficient empirical motivation.
+
+ChatGPT suggested restricting the candidate set to empirically motivated models rather than conducting an extensive specification search.
+
+**Outcome:**
+
+The student proceeded with the comparison of four Gaussian volatility specifications, separately for daily and weekly returns.
+
+### 2. Interpretation of information criteria
+
+**Student prompt:**
+
+> Come fai a dire che l'EGARCH è nettamente favorito?
+
+**AI contribution:**
+
+ChatGPT justified its characterization of daily Gaussian EGARCH using differences in AIC and BIC rather than their absolute values.
+
+The differences relative to GJR-GARCH were approximately 29.84 points for both criteria.
+
+ChatGPT clarified that information-criterion superiority is relative to the candidate set and does not establish correct model specification or superiority across all residual diagnostics.
+
+The interpretation of conventional information criteria under distributional misspecification was also qualified.
+
+### 3. Student-t innovations and alternative distributions
+
+**Student prompts:**
+
+> Se stimiamo con innovazioni Student-t, cambia la seconda parte della QMLE?
+
+> Quindi abbiamo già scelto un modello, almeno per i daily o per i weekly? Se no, cosa fare?
+
+> EGARCH con innovazioni GED: cioè?
+
+> È presente nelle slide?
+
+> Cosa stimiamo ora per concludere la scelta dei modelli?
+
+**AI contribution:**
+
+ChatGPT explained the differences between Gaussian and standardized Student-t likelihoods, including the treatment of extreme innovations and the additional degrees-of-freedom parameter.
+
+It clarified that the distributional robustness of Gaussian QMLE does not automatically extend to Student-t pseudo-maximum likelihood estimation.
+
+ChatGPT also proposed considering the Generalized Error Distribution (GED) for EGARCH because Student-t innovations may generate infinite unconditional return moments through the exponential variance dynamics.
+
+**Outcome:**
+
+Given the assignment's scope and the student's preference for an empirically motivated and limited specification search, six Student-t extensions were proposed and subsequently estimated through Codex. GED was not included.
+
+### 4. Interpretation of the Student-t model comparison
+
+**Student prompt:**
+
+> Ho completato tutte le stime e le ho pubblicate su GitHub.
+
+**AI contribution:**
+
+ChatGPT inspected the numerical reports published on the `PART-2` branch.
+
+For daily returns, ChatGPT supported GJR-GARCH-t despite EGARCH-t achieving lower AIC and BIC.
+
+The principal motivation was the compatibility of the fitted GJR-t moment structure with the empirical tail evidence from Part I:
+
+- Finite unconditional second moment.
+- Infinite unconditional fourth moment.
+
+The empirical tail-index estimates were treated as suggestive evidence rather than definitive proof of population moment existence.
+
+The weaker NIC agreement of GJR-t was acknowledged as a material limitation.
+
+For weekly returns, GJR-t was provisionally preferred, subject to further investigation of the conditional mean.
+
+### 5. Weekly conditional mean specification
+
+**Student prompts:**
+
+> Spiega in breve da dove nasce questa necessità.
+
+> Quando dici autocorrelazione dei rendimenti al lag 1, intendi una volta sottratta la costante, vero?
+
+> Se ben ricordo, il punto era che stimare un semplice weekly GJR-t ci lasciava con residui autocorrelati, forse addirittura con una struttura ARCH?
+
+**AI contribution:**
+
+ChatGPT explained the empirical motivation for introducing an AR(1) conditional mean:
+
+- Weekly return lag-one autocorrelation: approximately -0.0961.
+- HAC test p-value: approximately 0.0479.
+- Standardized-residual lag-one autocorrelation under constant-mean GJR-t: approximately -0.0822.
+- Preliminary residual HAC p-value: approximately 0.0157.
+- Remaining ARCH effects: ARCH-LM p-value approximately 0.0136.
+
+ChatGPT distinguished between centering returns, subtracting a conditional mean and standardizing innovations.
+
+It proposed estimating one additional weekly AR(1)-GJR-GARCH-t specification rather than reopening the broader model search.
+
+After inspecting the published results, ChatGPT reported that the AR coefficient was approximately -0.1127, with a robust standard error of 0.0365 and a conventional p-value of 0.0020.
+
+The AR extension improved AIC and BIC and substantially reduced residual linear autocorrelation. However, it did not eliminate remaining ARCH effects.
+
+**Outcome:**
+
+The preferred specifications became:
+
+- Daily: constant-mean GJR-GARCH(1,1)-t.
+- Weekly: AR(1)-GJR-GARCH(1,1)-t.
+
+These recommendations remained subject to student review and further NIC investigation.
+
+### 6. Critical assessment of the News Impact Curve methodology
+
+**Student prompts:**
+
+> Quale NIC dobbiamo tenere sotto osservazione per valutare se il modello riproduce gli stylized facts, sia per i weekly sia per i daily?
+
+> Non ho capito quante NIC abbiamo stimato per ogni modello e cosa cambi tra loro. Nelle slide il tema non viene approfondito così tanto, ma le NIC vengono presentate come se ce ne fosse un solo tipo.
+
+> Immagino che ci siano soltanto due NIC empiriche, una per frequenza. Giusto?
+
+> Me le puoi plottare?
+
+> Quali sono i due modelli vincitori per ora, uno per frequenza? Quali sono le loro NIC teoriche?
+
+**AI contribution:**
+
+ChatGPT distinguished between three objects:
+
+1. The theoretical fixed-state News Impact Curve.
+2. The empirical conditional second moment estimated through binning.
+3. The model-implied average fitted variance within the empirical bins.
+
+ChatGPT reconstructed graphical comparisons using the numerical NIC outputs published on GitHub, including empirical points, conventional uncertainty bars and theoretical curves.
+
+These graphical reconstructions did not involve additional model estimation.
+
+### 7. Comparability of theoretical and empirical NICs
+
+**Student prompts:**
+
+> Guarda il caso weekly: a occhio non mi sembra che le curve si assomiglino molto. A questo punto mi sembra di capire che non possiamo confrontarle dicendo "se si sovrappongono, allora abbiamo fatto un buon lavoro", ma piuttosto "se hanno la stessa forma, abbiamo fatto un buon lavoro". Corretto? La cosa è un po' fuorviante, visto che nelle slide sembrava che il punto fosse sovrapporle.
+
+> Ci sarebbe un modo per rendere interpretabile il nostro modello con una NIC come nelle slide? Intendo rendere informativo il confronto tra quella teorica e quella empirica. Per esempio, imponendo beta = 0?
+
+**AI contribution:**
+
+ChatGPT explained that the theoretical NIC holds the previous conditional variance fixed, whereas the empirical binned conditional second moment does not.
+
+For a correctly specified GJR-GARCH model, the empirical conditional second moment incorporates the conditional expectation of previous volatility given the previous innovation, rather than a fixed volatility level.
+
+Consequently, a lack of graphical overlap does not necessarily establish model misspecification. Similarly, qualitative agreement in shape does not establish model adequacy.
+
+Imposing beta = 0 would change the GARCH specification into an ARCH-type model rather than merely improve its graphical diagnostic.
+
+**Student contribution:**
+
+The student independently identified the limited graphical agreement of the weekly NICs and questioned whether the comparison was sufficiently informative for model evaluation.
+
+### 8. Reconsideration of the NIC distance criterion
+
+**Student prompts:**
+
+> Presenterei principalmente la NIC teorica con i punti empirici sovrapposti, esattamente come nelle slide. A patto che sia lecito usare il confronto tra le prime due come indicatore del fatto che un determinato modello M riproduce alcuni stylized facts, abbandonerei il terzo metodo.
+
+> Chi si occupa di questa materia per lavoro, quale confronto fa di solito?
+
+**AI contribution:**
+
+ChatGPT discussed the use of News Impact Curves as diagnostic and interpretative tools, alongside information criteria, residual diagnostics and moment analysis.
+
+It suggested discontinuing the previously introduced NIC MSE as a primary model selection criterion because it was an exploratory diagnostic rather than an established standard criterion in the literature considered during the discussion.
+
+**Outcome:**
+
+The student expressed a preference for a simpler and more interpretable presentation.
+
+Importantly, this methodological reconsideration occurred after the numerical results had already been observed. The GJR-t specifications performed relatively poorly according to the original NIC distance.
+
+To ensure transparency and avoid selective reporting, all previously calculated NIC distances, empirical bins and comparative results should be preserved and their unfavorable implications acknowledged.
+
+### 9. Partially nonparametric NIC: Engle and Ng (1993)
+
+**Student prompts:**
+
+> Uno di questi due metodi è considerato good practice nel campo?
+
+> Forse il migliore è il terzo?
+
+> Questo dovrebbe produrre una NIC empirica differente, più simile in magnitudo a quella model-based derivata dal GARCH?
+
+> Cosa ne fanno Engle e Ng?
+
+**AI contribution:**
+
+ChatGPT discussed three possible approaches to improving NIC comparability:
+
+- Conditioning empirical observations on similar previous volatility levels.
+- Adjusting squared innovations using the fitted previous conditional variance.
+- Estimating a partially nonparametric volatility model following Engle and Ng (1993).
+
+The first two approaches were presented as possible diagnostic constructions rather than established standard procedures.
+
+The third approach was motivated by the original literature:
+
+Engle, R. F., and Ng, V. K. (1993). Measuring and Testing the Impact of News on Volatility. *Journal of Finance*, 48(5), 1749–1778.
+
+[https://doi.org/10.1111/j.1540-6261.1993.tb05127.x](https://doi.org/10.1111/j.1540-6261.1993.tb05127.x)
+
+ChatGPT discussed the partially nonparametric model as a flexible representation of the news-response function that retains autoregressive conditional variance dynamics.
+
+Using a common fixed previous variance makes the PNP reference NIC and the parametric NICs more directly comparable.
+
+However, closer graphical agreement is not guaranteed and should not be imposed artificially.
+
+**Outcome:**
+
+The student favored investigating the partially nonparametric approach.
+
+ChatGPT prepared a proposed Codex prompt for implementing this diagnostic separately for daily and weekly returns, referring to Sections III and V of Engle and Ng (1993).
+
+### 10. Graphical presentation of the new NICs
+
+**Student prompt:**
+
+> Non sono molto interessato alla spline, quanto ai singoli punti.
+
+**AI contribution:**
+
+ChatGPT proposed retaining the spline as an estimation device while presenting the estimated PNP NIC through:
+
+- Black points evaluated at the spline knots.
+- Pointwise uncertainty bars, where reliable.
+- A continuous theoretical NIC for the selected parametric model.
+
+This would preserve the visual simplicity of the lecture slides while using a reference estimate that accounts for previous volatility.
+
+The proposed PNP models are diagnostic benchmarks, not additional forecasting candidates.
+
+### 11. Attribution, verification and limitations
+
+The student's contribution included:
+
+- Questioning the interpretation of information criteria.
+- Identifying limitations in the empirical and theoretical NIC comparison.
+- Requesting a methodology grounded in existing econometric literature.
+- Favoring a simpler graphical representation.
+- Requesting transparency regarding AI use and methodological decisions.
+
+ChatGPT contributed theoretical explanations, interpretations of published numerical results, graphical reconstructions, methodological suggestions and draft implementation prompts.
+
+ChatGPT inspected numerical outputs published on GitHub but did not independently rerun the model estimations during these discussions.
+
+No exact external search-query transcript is reproduced here unless independently available. Bibliographic references and methodological suggestions should not be interpreted as evidence that all theoretical claims were independently verified against the original sources.
+
+At the time of this record, the proposed PNP analysis had not been independently verified as implemented.
+
+No additional forecasting exercise, holdout-based model selection or Part III analysis was performed through these interactions.
+
+The reconsideration of NIC MSE and the proposed PNP diagnostic should also be documented in `DECISIONS.md`.
+
+### 12. Publication of this supplementary record (2026-12-22)
+
+The student reviewed and edited the draft record, removing one prompt, and explicitly authorized its addition to GitHub: "va bene scrivile sul git". ChatGPT inspected AGENTS.md and the current cumulative logs, and prepared this supplementary record and the corresponding decision-log entry for the same documentation-only commit. The approved text above describes the earlier discussion; by the time of publication, Codex's PNP implementation and its reported checks were already present in the repository (parent commit 8b5f7bb0b5c3ba82f274254e7093ac3b5ca956c5). This does not constitute a new independent rerun or verification by ChatGPT or the student. The existing Codex entries remain intact. No new empirical result or change of model selection is introduced by this documentation commit.
+
+
+## 2026-12-22 — Concise Part II synthesis and PNP NIC interpretation
+
+Associated commit: Record Part II synthesis requested in ChatGPT.
+
+### Student prompt (lightly edited for spelling and grammar; incomplete opening clauses clarified from context)
+
+> Ora considera tutte le analisi fatte fino ad ora, comprese le ultime analisi weekly AR(1)-GJR-GARCH-t pubblicate su GitHub, e fai il seguente report. Mantieni tutto il report il più breve possibile:
+> 1. Quali criteri utilizziamo per valutare la bontà del modello, cosa misurano e come si interpretano?
+> 2. Quali stylized facts emergono dalle analisi?
+> 3. Alla luce di questi stylized facts, quali sono i modelli candidati (subset delle generalizzazioni GARCH)?
+> 4. Quali due modelli, uno per frequenza, performano meglio dati i criteri del punto 1, e di quanto?
+> 5. Plotta le due NIC teoriche e le due NIC empiriche prodotte con il metodo di Engle e Ng e commenta le differenze.
+
+The student's original message ended with four asterisks, the agreed explicit authorization to record the interaction in the GitHub AI-use log. The first two requested items were partly garbled in the original message; the reconstruction above is marked as a contextual clarification rather than verbatim transcription.
+
+### AI contribution and outputs
+
+- Retrieved the current PART-2 head (9311748193d9b7bfa585a3e321c46180a260d5bf), and the PART-1 report at a8f1a1a55d6a5bf4a4b882815cb226661fbf7a77. Read the actual Part I numerical report, final Student-t summary, weekly AR comparison, PNP summary and both PNP points CSVs; no new external search, model fitting or holdout-based model selection was performed.
+- Produced a concise five-section report explaining AIC/BIC, residual Ljung-Box and ARCH-LM tests, Engle-Ng tests, distributional QQ/PIT diagnostics, PNP NIC comparison and theoretical/simulation-based stylized-fact replication. Distinguished the full-sample Part I descriptive evidence from training-only Part II results. Full-sample Hill estimates were treated as suggestive, not proof of moment existence.
+- Summarized the empirically motivated candidate set (six daily, nine weekly specifications, excluding the diagnostic PNP reference fits). Retained the previously recommended daily constant-mean GJR-t and weekly AR(1)-GJR-t. Daily GJR-t AIC/BIC=-19419.08/-19381.80; EGARCH-t is better on both by 24.82 but has infinite unconditional variance under its fitted law. Daily GJR-t improves AIC by 189.09 relative to Gaussian EGARCH, retains finite variance and implies an infinite fourth return moment at the fitted parameters. Weekly AR-GJR-t AIC/BIC=-2736.65/-2704.30, improving the constant-mean GJR-t by 7.35/2.73; residual ACF(1) changes -0.0822 to 0.0211. Weekly residual ARCH remains (lag-12 LM p=0.0199 and squared-residual LB p=0.0219). Its fitted-law second/fourth moments are finite, so the fourth-moment implication does not match the suggestive full-sample Hill evidence; neither empirical nor estimated-model moment conclusions are certain.
+- Reconstructed two graphical NIC overlays in the chat from the existing PNP point estimates, conditional HAC SEs, local counts and selected theoretical fixed-state GJR functions. Used the same previous-variance reference within each frequency, as actually implemented by Codex (baseline fitted training variance median); the horizontal axis is shock in sample innovation SD units. The plots contain nine unconnected PNP points, bars only where displayed by the saved outputs, and one continuous theoretical curve each. The daily central region broadly agrees, but the model is above the PNP estimate at -3 SD. Weekly central magnitudes are broadly similar but central curvature differs; both have positive negative-minus-positive contrasts for moderate shocks. Sparse outer points and conditional SE limitations prevent stronger conclusions. The original NIC MSE remains preserved and is not a primary criterion, as previously agreed.
+- This is AI interpretation and a graphical reconstruction of the existing results, not an independent rerun or verification of the econometric estimates. No new code, data, candidate models or numerical repository artifacts were produced. The recommendation to retain both selected models is AI advice, not a new student approval or proof of adequate specification.
+
+## 2026-12-22 — Merge completed Part II work into main
+
+Associated commit: Merge PART-2 into main.
+
+### Relevant user prompt (verbatim)
+
+> fai merge di quello che abbiamo fatto fino ad ora
+
+### AI work and actual checks
+
+- Reread AGENTS.md, README and both cumulative logs; checked the clean working tree, branch graph and remote default branch. Fetched origin and found one published documentation commit missing locally; fast-forwarded local PART-2 to `7280fcc`. The source includes the previous supplementary discussion record at `9311748`, PNP implementation at `8b5f7bb`, weekly AR extension and all earlier Part II work. The target main at `1d7f984` contains independent Part I analyses and paper/AI-use documents.
+- Began a non-fast-forward merge into main, pausing before committing. Only README.md, DECISIONS.md and USE_OF_AI.md conflicted. Verified that PART-2 had kept the common documentation prefix unchanged; resolved by retaining main's full edited documents and appending the entire independent Part II suffix, then added matching dated merge records. This preserves existing user edits and both cumulative histories without selecting one branch's documentation wholesale.
+- Ran the entire combined unit-test suite: 42 passed. Parsed all 18 Python scripts/test files. Independently compared the working files with source Git blobs: all 276 unique non-documentation files match exactly, with no changed data, code, numerical results, figures or compiled paper files. Checked documentation preservation and absence of conflict markers. These are AI-performed integration checks, not a new econometric rerun or independent student verification.
+- No research/search queries, new model, data source, holdout analysis, regenerated paper/figure or Part III work was introduced. The merge does not imply new student approval of selected-model adequacy. Verify both updated logs are staged in the merge commit, publish main, and verify remote commit identity and that both source tips are ancestors. Publication completion is checked after the commit/push rather than asserted prematurely in this entry.

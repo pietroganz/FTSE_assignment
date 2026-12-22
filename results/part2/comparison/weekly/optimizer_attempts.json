@@ -1,0 +1,301 @@
+[
+  {
+    "model": "IGARCH",
+    "start": "default",
+    "start_parameters_scaled": null,
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 9,
+    "function_evaluations": 44,
+    "log_likelihood_scaled": -2104.0749571949627,
+    "parameters_scaled": {
+      "mu": 0.43617279520255536,
+      "omega": 0.09728150806040504,
+      "alpha[1]": 0.06988707827673554
+    },
+    "warnings": []
+  },
+  {
+    "model": "IGARCH",
+    "start": "alpha_002",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.03899092249972934,
+      0.02
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 10,
+    "function_evaluations": 48,
+    "log_likelihood_scaled": -2104.0749571949696,
+    "parameters_scaled": {
+      "mu": 0.43617216808018955,
+      "omega": 0.09728133259075222,
+      "alpha[1]": 0.06988707147452367
+    },
+    "warnings": []
+  },
+  {
+    "model": "IGARCH",
+    "start": "alpha_012",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.19495461249864668,
+      0.12
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 12,
+    "function_evaluations": 57,
+    "log_likelihood_scaled": -2104.07495719496,
+    "parameters_scaled": {
+      "mu": 0.43617260454961015,
+      "omega": 0.09728135826409431,
+      "alpha[1]": 0.06988706244263969
+    },
+    "warnings": []
+  },
+  {
+    "model": "GARCH",
+    "start": "saved_baseline",
+    "start_parameters_scaled": [
+      0.4370975805611076,
+      0.19237609678778347,
+      0.06437394039188232,
+      0.9259940865175816
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 1,
+    "function_evaluations": 11,
+    "log_likelihood_scaled": -2103.3038966724207,
+    "parameters_scaled": {
+      "mu": 0.4370975805611076,
+      "omega": 0.19237609625098806,
+      "alpha[1]": 0.06437394361265472,
+      "beta[1]": 0.9259940886647633
+    },
+    "warnings": []
+  },
+  {
+    "model": "GARCH",
+    "start": "IGARCH_boundary",
+    "start_parameters_scaled": [
+      0.43617260454961015,
+      0.09728135826409431,
+      0.06988706244263969,
+      0.9301129375573604
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 10,
+    "function_evaluations": 61,
+    "log_likelihood_scaled": -2103.3038966724243,
+    "parameters_scaled": {
+      "mu": 0.4370982900421045,
+      "omega": 0.1923761879219496,
+      "alpha[1]": 0.06437397319336384,
+      "beta[1]": 0.9259940544526366
+    },
+    "warnings": []
+  },
+  {
+    "model": "GARCH",
+    "start": "default",
+    "start_parameters_scaled": null,
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 17,
+    "function_evaluations": 96,
+    "log_likelihood_scaled": -2103.3038966724234,
+    "parameters_scaled": {
+      "mu": 0.43709758056110765,
+      "omega": 0.19237609678778347,
+      "alpha[1]": 0.06437394039188232,
+      "beta[1]": 0.9259940865175816
+    },
+    "warnings": []
+  },
+  {
+    "model": "GJR",
+    "start": "nested_GARCH",
+    "start_parameters_scaled": [
+      0.4370975805611076,
+      0.19237609625098806,
+      0.06437394361265472,
+      0.0,
+      0.9259940886647633
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 16,
+    "function_evaluations": 110,
+    "log_likelihood_scaled": -2099.061697674418,
+    "parameters_scaled": {
+      "mu": 0.3466525064809038,
+      "omega": 0.22430298348343775,
+      "alpha[1]": 0.020098224746263993,
+      "gamma[1]": 0.0722351998694966,
+      "beta[1]": 0.929814462272159
+    },
+    "warnings": []
+  },
+  {
+    "model": "GJR",
+    "start": "asymmetric",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.19495461249864668,
+      0.02,
+      0.1,
+      0.92
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 13,
+    "function_evaluations": 93,
+    "log_likelihood_scaled": -2099.061697674442,
+    "parameters_scaled": {
+      "mu": 0.3466524949375345,
+      "omega": 0.22430335085740857,
+      "alpha[1]": 0.02009823437186405,
+      "gamma[1]": 0.07223530254793227,
+      "beta[1]": 0.9298143827397619
+    },
+    "warnings": []
+  },
+  {
+    "model": "GJR",
+    "start": "default",
+    "start_parameters_scaled": null,
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 14,
+    "function_evaluations": 95,
+    "log_likelihood_scaled": -2099.0616976744227,
+    "parameters_scaled": {
+      "mu": 0.3466520844675619,
+      "omega": 0.22430299895360623,
+      "alpha[1]": 0.020098221120816065,
+      "gamma[1]": 0.07223529176823015,
+      "beta[1]": 0.9298144277489272
+    },
+    "warnings": []
+  },
+  {
+    "model": "EGARCH",
+    "start": "default",
+    "start_parameters_scaled": null,
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 13,
+    "function_evaluations": 96,
+    "log_likelihood_scaled": -2100.202555752398,
+    "parameters_scaled": {
+      "mu": 0.3398621028665564,
+      "omega": 0.042893158204173304,
+      "alpha[1]": 0.10682175176704013,
+      "gamma[1]": -0.07415577600340939,
+      "beta[1]": 0.9851997834111238
+    },
+    "warnings": []
+  },
+  {
+    "model": "EGARCH",
+    "start": "leverage_persistent",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.05940363364121051,
+      0.1,
+      -0.1,
+      0.98
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 13,
+    "function_evaluations": 96,
+    "log_likelihood_scaled": -2100.202555752395,
+    "parameters_scaled": {
+      "mu": 0.3398621294893756,
+      "omega": 0.04289315689212562,
+      "alpha[1]": 0.10682175984008875,
+      "gamma[1]": -0.07415577746558569,
+      "beta[1]": 0.9851997838739391
+    },
+    "warnings": []
+  },
+  {
+    "model": "EGARCH",
+    "start": "leverage_moderate",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.2970181682060526,
+      0.2,
+      -0.1,
+      0.9
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 20,
+    "function_evaluations": 141,
+    "log_likelihood_scaled": -2100.2025557525335,
+    "parameters_scaled": {
+      "mu": 0.33986219012767155,
+      "omega": 0.04289323436219903,
+      "alpha[1]": 0.10682184364032943,
+      "gamma[1]": -0.07415575389874628,
+      "beta[1]": 0.9851997548082415
+    },
+    "warnings": []
+  },
+  {
+    "model": "EGARCH",
+    "start": "symmetric_start",
+    "start_parameters_scaled": [
+      0.3336210659667366,
+      0.11880726728242103,
+      0.15,
+      0.0,
+      0.96
+    ],
+    "success": true,
+    "status": 0,
+    "convergence_flag": 0,
+    "message": "Optimization terminated successfully",
+    "iterations": 15,
+    "function_evaluations": 124,
+    "log_likelihood_scaled": -2100.202555752084,
+    "parameters_scaled": {
+      "mu": 0.3398634854527346,
+      "omega": 0.042892676242309156,
+      "alpha[1]": 0.10682125330707765,
+      "gamma[1]": -0.07415554645183174,
+      "beta[1]": 0.9851999455821616
+    },
+    "warnings": []
+  }
+]

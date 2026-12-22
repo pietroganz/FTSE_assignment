@@ -1,0 +1,11 @@
+{
+  "n_train": 751,
+  "start": "2005-05-20",
+  "end": "2019-10-04",
+  "n_nic_pairs": 750,
+  "presample_return": 0.0,
+  "common_backcast": 0.0014391621169942985,
+  "constant_restriction_loglikelihood": 1370.6493935141962,
+  "saved_constant_loglikelihood": 1370.6493935141966,
+  "unrestricted_minus_restricted": 4.676267951176669
+}

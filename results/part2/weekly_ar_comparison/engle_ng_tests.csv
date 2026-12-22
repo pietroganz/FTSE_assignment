@@ -1,0 +1,9 @@
+test,statistic,p_value_approx,reference,reference_df,n_effective,model
+sign_bias,1.2900002957486283,0.19744922278841737,"Student t, conventional OLS",748,750,GJR-t
+negative_size_bias,-0.54630349483541985,0.58502023986763863,"Student t, conventional OLS",748,750,GJR-t
+positive_size_bias,-1.1685888356219212,0.24294162531108854,"Student t, conventional OLS",748,750,GJR-t
+joint_sign_size_bias,1.9708606018673525,0.5784766703705273,"chi-square, n*R^2",3,750,GJR-t
+sign_bias,1.6239770043066668,0.10480201421998576,"Student t, conventional OLS",748,750,AR1-GJR-t
+negative_size_bias,-0.35019045317340552,0.72629435604094073,"Student t, conventional OLS",748,750,AR1-GJR-t
+positive_size_bias,-1.2467677004109599,0.21287295438524881,"Student t, conventional OLS",748,750,AR1-GJR-t
+joint_sign_size_bias,3.3143381690594333,0.34565201905001058,"chi-square, n*R^2",3,750,AR1-GJR-t

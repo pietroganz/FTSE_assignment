@@ -1,0 +1,25 @@
+{
+  "original_data_file_opens_blocked_during_analysis": true,
+  "pre_existing_tracked_file_writes_blocked_during_analysis": true,
+  "all_pre_existing_tracked_file_hashes_unchanged": true,
+  "n_tracked_files_hashed": 68,
+  "training_artifacts_opened": [
+    "results/part2/daily/model_summary.json",
+    "results/part2/daily/nic/bins.csv",
+    "results/part2/daily/nic/fixed_nic_grid.csv",
+    "results/part2/daily/nic/pairs.csv",
+    "results/part2/daily/nic/summary.json",
+    "results/part2/daily/parameters.csv",
+    "results/part2/daily/training_fitted.csv",
+    "results/part2/nic_manifest.json",
+    "results/part2/run_manifest.json",
+    "results/part2/weekly/model_summary.json",
+    "results/part2/weekly/nic/bins.csv",
+    "results/part2/weekly/nic/fixed_nic_grid.csv",
+    "results/part2/weekly/nic/pairs.csv",
+    "results/part2/weekly/nic/summary.json",
+    "results/part2/weekly/parameters.csv",
+    "results/part2/weekly/training_fitted.csv"
+  ],
+  "provenance_note": "Full original-data bytes were hashed before/after the guarded analysis solely for preservation verification; the analysis itself could not open data/."
+}
