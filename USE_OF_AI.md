@@ -900,3 +900,288 @@ The second prompt authorizes commit/push after completing the implementation and
 - Ran the entire suite: 42 tests passed, including nine new independent timing/derivative/HAC/unit/support/guard/plot-contract checks. Generated both PDFs and rendered them; visual inspection found scientific y-axis notation colliding with the top SD tick label. Changed to plain decimal y-axis notation and regenerated both figures. Final export/render/preservation and independent numerical verification is recorded separately in `results/part2/pnp_nic/validation.json` when complete; the initial figure inspection is not substituted for final inspection.
 - The student authorized pushing the completed work. Before publication, verify both updated cumulative logs are staged with all new code/tests/tables/figures. Commit/push completion and remote equality are checked afterward; this entry documents authorization and the work/checks above, not an unperformed publication or independent student approval of econometric conclusions.
 - Final verification completed: reran the final script and full 42-test suite; independently reconstructed interpolation/variance loops, decimal Gaussian likelihoods, finite-differenced observation scores and statsmodels HAC sandwiches. Covariance differences were below 8e-10 in relative norm, and point SE differences below 1.4e-12. All nine values/counts/bar masks and optimizer records match. Input/code digests match; 210 earlier non-documentation tracked files remain byte-identical, with only README/DECISIONS/USE_OF_AI intentionally changed among the 213 pre-existing tracked files. Hashing original data solely for preservation was outside the analysis. Opened both final PDFs, checked one page and expected labels, rendered and visually inspected both final versions after the axis fix; corresponding PNGs and exactly two main figure pairs are present. Saved these AI-performed checks in `validation.json`; no independent student check or calibrated inferential guarantee is asserted.
+
+
+## 2026-12-21/22 — Supplementary methodological discussions with ChatGPT
+
+### Context
+
+In addition to the implementation work performed through Codex, the student used a separate ChatGPT conversation to discuss econometric theory, interpret estimation results, critically assess diagnostic methods and formulate instructions for subsequent analyses.
+
+The following record includes the most relevant student questions and instructions, lightly edited for spelling, grammar and punctuation without changing their substantive meaning. AI responses are summarized rather than transcribed in full.
+
+### 1. Candidate model selection and volatility persistence
+
+**Student prompts:**
+
+> Quindi ora stimiamo anche questi quattro modelli?
+
+> Una volta stimati tutti, cosa fare?
+
+**AI contribution:**
+
+ChatGPT discussed the empirical motivation for comparing GARCH, IGARCH, GJR-GARCH and EGARCH specifications, distinguishing between the integration of log prices and the persistence of conditional return variance.
+
+The discussion addressed IGARCH as a restricted GARCH specification, the distinction between strict and covariance stationarity, and the limitations of introducing additional specifications without sufficient empirical motivation.
+
+ChatGPT suggested restricting the candidate set to empirically motivated models rather than conducting an extensive specification search.
+
+**Outcome:**
+
+The student proceeded with the comparison of four Gaussian volatility specifications, separately for daily and weekly returns.
+
+### 2. Interpretation of information criteria
+
+**Student prompt:**
+
+> Come fai a dire che l'EGARCH è nettamente favorito?
+
+**AI contribution:**
+
+ChatGPT justified its characterization of daily Gaussian EGARCH using differences in AIC and BIC rather than their absolute values.
+
+The differences relative to GJR-GARCH were approximately 29.84 points for both criteria.
+
+ChatGPT clarified that information-criterion superiority is relative to the candidate set and does not establish correct model specification or superiority across all residual diagnostics.
+
+The interpretation of conventional information criteria under distributional misspecification was also qualified.
+
+### 3. Student-t innovations and alternative distributions
+
+**Student prompts:**
+
+> Se stimiamo con innovazioni Student-t, cambia la seconda parte della QMLE?
+
+> Quindi abbiamo già scelto un modello, almeno per i daily o per i weekly? Se no, cosa fare?
+
+> EGARCH con innovazioni GED: cioè?
+
+> È presente nelle slide?
+
+> Cosa stimiamo ora per concludere la scelta dei modelli?
+
+**AI contribution:**
+
+ChatGPT explained the differences between Gaussian and standardized Student-t likelihoods, including the treatment of extreme innovations and the additional degrees-of-freedom parameter.
+
+It clarified that the distributional robustness of Gaussian QMLE does not automatically extend to Student-t pseudo-maximum likelihood estimation.
+
+ChatGPT also proposed considering the Generalized Error Distribution (GED) for EGARCH because Student-t innovations may generate infinite unconditional return moments through the exponential variance dynamics.
+
+**Outcome:**
+
+Given the assignment's scope and the student's preference for an empirically motivated and limited specification search, six Student-t extensions were proposed and subsequently estimated through Codex. GED was not included.
+
+### 4. Interpretation of the Student-t model comparison
+
+**Student prompt:**
+
+> Ho completato tutte le stime e le ho pubblicate su GitHub.
+
+**AI contribution:**
+
+ChatGPT inspected the numerical reports published on the `PART-2` branch.
+
+For daily returns, ChatGPT supported GJR-GARCH-t despite EGARCH-t achieving lower AIC and BIC.
+
+The principal motivation was the compatibility of the fitted GJR-t moment structure with the empirical tail evidence from Part I:
+
+- Finite unconditional second moment.
+- Infinite unconditional fourth moment.
+
+The empirical tail-index estimates were treated as suggestive evidence rather than definitive proof of population moment existence.
+
+The weaker NIC agreement of GJR-t was acknowledged as a material limitation.
+
+For weekly returns, GJR-t was provisionally preferred, subject to further investigation of the conditional mean.
+
+### 5. Weekly conditional mean specification
+
+**Student prompts:**
+
+> Spiega in breve da dove nasce questa necessità.
+
+> Quando dici autocorrelazione dei rendimenti al lag 1, intendi una volta sottratta la costante, vero?
+
+> Se ben ricordo, il punto era che stimare un semplice weekly GJR-t ci lasciava con residui autocorrelati, forse addirittura con una struttura ARCH?
+
+**AI contribution:**
+
+ChatGPT explained the empirical motivation for introducing an AR(1) conditional mean:
+
+- Weekly return lag-one autocorrelation: approximately -0.0961.
+- HAC test p-value: approximately 0.0479.
+- Standardized-residual lag-one autocorrelation under constant-mean GJR-t: approximately -0.0822.
+- Preliminary residual HAC p-value: approximately 0.0157.
+- Remaining ARCH effects: ARCH-LM p-value approximately 0.0136.
+
+ChatGPT distinguished between centering returns, subtracting a conditional mean and standardizing innovations.
+
+It proposed estimating one additional weekly AR(1)-GJR-GARCH-t specification rather than reopening the broader model search.
+
+After inspecting the published results, ChatGPT reported that the AR coefficient was approximately -0.1127, with a robust standard error of 0.0365 and a conventional p-value of 0.0020.
+
+The AR extension improved AIC and BIC and substantially reduced residual linear autocorrelation. However, it did not eliminate remaining ARCH effects.
+
+**Outcome:**
+
+The preferred specifications became:
+
+- Daily: constant-mean GJR-GARCH(1,1)-t.
+- Weekly: AR(1)-GJR-GARCH(1,1)-t.
+
+These recommendations remained subject to student review and further NIC investigation.
+
+### 6. Critical assessment of the News Impact Curve methodology
+
+**Student prompts:**
+
+> Quale NIC dobbiamo tenere sotto osservazione per valutare se il modello riproduce gli stylized facts, sia per i weekly sia per i daily?
+
+> Non ho capito quante NIC abbiamo stimato per ogni modello e cosa cambi tra loro. Nelle slide il tema non viene approfondito così tanto, ma le NIC vengono presentate come se ce ne fosse un solo tipo.
+
+> Immagino che ci siano soltanto due NIC empiriche, una per frequenza. Giusto?
+
+> Me le puoi plottare?
+
+> Quali sono i due modelli vincitori per ora, uno per frequenza? Quali sono le loro NIC teoriche?
+
+**AI contribution:**
+
+ChatGPT distinguished between three objects:
+
+1. The theoretical fixed-state News Impact Curve.
+2. The empirical conditional second moment estimated through binning.
+3. The model-implied average fitted variance within the empirical bins.
+
+ChatGPT reconstructed graphical comparisons using the numerical NIC outputs published on GitHub, including empirical points, conventional uncertainty bars and theoretical curves.
+
+These graphical reconstructions did not involve additional model estimation.
+
+### 7. Comparability of theoretical and empirical NICs
+
+**Student prompts:**
+
+> Guarda il caso weekly: a occhio non mi sembra che le curve si assomiglino molto. A questo punto mi sembra di capire che non possiamo confrontarle dicendo "se si sovrappongono, allora abbiamo fatto un buon lavoro", ma piuttosto "se hanno la stessa forma, abbiamo fatto un buon lavoro". Corretto? La cosa è un po' fuorviante, visto che nelle slide sembrava che il punto fosse sovrapporle.
+
+> Ci sarebbe un modo per rendere interpretabile il nostro modello con una NIC come nelle slide? Intendo rendere informativo il confronto tra quella teorica e quella empirica. Per esempio, imponendo beta = 0?
+
+**AI contribution:**
+
+ChatGPT explained that the theoretical NIC holds the previous conditional variance fixed, whereas the empirical binned conditional second moment does not.
+
+For a correctly specified GJR-GARCH model, the empirical conditional second moment incorporates the conditional expectation of previous volatility given the previous innovation, rather than a fixed volatility level.
+
+Consequently, a lack of graphical overlap does not necessarily establish model misspecification. Similarly, qualitative agreement in shape does not establish model adequacy.
+
+Imposing beta = 0 would change the GARCH specification into an ARCH-type model rather than merely improve its graphical diagnostic.
+
+**Student contribution:**
+
+The student independently identified the limited graphical agreement of the weekly NICs and questioned whether the comparison was sufficiently informative for model evaluation.
+
+### 8. Reconsideration of the NIC distance criterion
+
+**Student prompts:**
+
+> Presenterei principalmente la NIC teorica con i punti empirici sovrapposti, esattamente come nelle slide. A patto che sia lecito usare il confronto tra le prime due come indicatore del fatto che un determinato modello M riproduce alcuni stylized facts, abbandonerei il terzo metodo.
+
+> Chi si occupa di questa materia per lavoro, quale confronto fa di solito?
+
+**AI contribution:**
+
+ChatGPT discussed the use of News Impact Curves as diagnostic and interpretative tools, alongside information criteria, residual diagnostics and moment analysis.
+
+It suggested discontinuing the previously introduced NIC MSE as a primary model selection criterion because it was an exploratory diagnostic rather than an established standard criterion in the literature considered during the discussion.
+
+**Outcome:**
+
+The student expressed a preference for a simpler and more interpretable presentation.
+
+Importantly, this methodological reconsideration occurred after the numerical results had already been observed. The GJR-t specifications performed relatively poorly according to the original NIC distance.
+
+To ensure transparency and avoid selective reporting, all previously calculated NIC distances, empirical bins and comparative results should be preserved and their unfavorable implications acknowledged.
+
+### 9. Partially nonparametric NIC: Engle and Ng (1993)
+
+**Student prompts:**
+
+> Uno di questi due metodi è considerato good practice nel campo?
+
+> Forse il migliore è il terzo?
+
+> Questo dovrebbe produrre una NIC empirica differente, più simile in magnitudo a quella model-based derivata dal GARCH?
+
+> Cosa ne fanno Engle e Ng?
+
+**AI contribution:**
+
+ChatGPT discussed three possible approaches to improving NIC comparability:
+
+- Conditioning empirical observations on similar previous volatility levels.
+- Adjusting squared innovations using the fitted previous conditional variance.
+- Estimating a partially nonparametric volatility model following Engle and Ng (1993).
+
+The first two approaches were presented as possible diagnostic constructions rather than established standard procedures.
+
+The third approach was motivated by the original literature:
+
+Engle, R. F., and Ng, V. K. (1993). Measuring and Testing the Impact of News on Volatility. *Journal of Finance*, 48(5), 1749–1778.
+
+[https://doi.org/10.1111/j.1540-6261.1993.tb05127.x](https://doi.org/10.1111/j.1540-6261.1993.tb05127.x)
+
+ChatGPT discussed the partially nonparametric model as a flexible representation of the news-response function that retains autoregressive conditional variance dynamics.
+
+Using a common fixed previous variance makes the PNP reference NIC and the parametric NICs more directly comparable.
+
+However, closer graphical agreement is not guaranteed and should not be imposed artificially.
+
+**Outcome:**
+
+The student favored investigating the partially nonparametric approach.
+
+ChatGPT prepared a proposed Codex prompt for implementing this diagnostic separately for daily and weekly returns, referring to Sections III and V of Engle and Ng (1993).
+
+### 10. Graphical presentation of the new NICs
+
+**Student prompt:**
+
+> Non sono molto interessato alla spline, quanto ai singoli punti.
+
+**AI contribution:**
+
+ChatGPT proposed retaining the spline as an estimation device while presenting the estimated PNP NIC through:
+
+- Black points evaluated at the spline knots.
+- Pointwise uncertainty bars, where reliable.
+- A continuous theoretical NIC for the selected parametric model.
+
+This would preserve the visual simplicity of the lecture slides while using a reference estimate that accounts for previous volatility.
+
+The proposed PNP models are diagnostic benchmarks, not additional forecasting candidates.
+
+### 11. Attribution, verification and limitations
+
+The student's contribution included:
+
+- Questioning the interpretation of information criteria.
+- Identifying limitations in the empirical and theoretical NIC comparison.
+- Requesting a methodology grounded in existing econometric literature.
+- Favoring a simpler graphical representation.
+- Requesting transparency regarding AI use and methodological decisions.
+
+ChatGPT contributed theoretical explanations, interpretations of published numerical results, graphical reconstructions, methodological suggestions and draft implementation prompts.
+
+ChatGPT inspected numerical outputs published on GitHub but did not independently rerun the model estimations during these discussions.
+
+No exact external search-query transcript is reproduced here unless independently available. Bibliographic references and methodological suggestions should not be interpreted as evidence that all theoretical claims were independently verified against the original sources.
+
+At the time of this record, the proposed PNP analysis had not been independently verified as implemented.
+
+No additional forecasting exercise, holdout-based model selection or Part III analysis was performed through these interactions.
+
+The reconsideration of NIC MSE and the proposed PNP diagnostic should also be documented in `DECISIONS.md`.
+
+### 12. Publication of this supplementary record (2026-12-22)
+
+The student reviewed and edited the draft record, removing one prompt, and explicitly authorized its addition to GitHub: "va bene scrivile sul git". ChatGPT inspected AGENTS.md and the current cumulative logs, and prepared this supplementary record and the corresponding decision-log entry for the same documentation-only commit. The approved text above describes the earlier discussion; by the time of publication, Codex's PNP implementation and its reported checks were already present in the repository (parent commit 8b5f7bb0b5c3ba82f274254e7093ac3b5ca956c5). This does not constitute a new independent rerun or verification by ChatGPT or the student. The existing Codex entries remain intact. No new empirical result or change of model selection is introduced by this documentation commit.
