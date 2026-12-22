@@ -1,0 +1,35 @@
+{
+  "input_sha256": {
+    "results/part2/final_comparison/daily/models.json": "2fdb7b900405924360a2be7a6f2a62d66084ac60aae5bc4ec2c5ecaad9aea42b",
+    "results/part2/final_comparison/daily/student_fitted_paths.csv": "e69f4f7fa86d8cc63dbdcfead1b5537cc079b511c6989d973edae73d4bee668b",
+    "results/part2/daily/nic/summary.json": "ce48e8a40b038b9491ea6ff8143a3bb170b976df2278a43ac4b96dd54074040e",
+    "results/part2/weekly_ar_comparison/models.json": "f2811b4222aa0c69ff69ae5b2199536a6d90c1a5991ae601610ecae0832f181c",
+    "results/part2/weekly_ar_comparison/ar_fitted_paths.csv": "6d0273754e14eec2730c2f168d26f76c7c218223983f233d1b84de3d1291b82f",
+    "results/part2/weekly/nic/summary.json": "6a3c2fe951e4d3aad7284317cdf7f25564f12df745e58e0b976369c433ede9d2"
+  },
+  "code_sha256": {
+    "scripts/part2_pnp_nic.py": "ef9994e92ba84aee046a9f3302f40fc60e6b9e3dd71e7d490fd28b4e86f4c17d"
+  },
+  "python": "3.14.5",
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9",
+    "arch": "9.0.0",
+    "statsmodels": "0.14.6"
+  },
+  "training_only": true,
+  "holdout_used": false,
+  "selected_models_refitted": false,
+  "main_figures": [
+    "daily_nic",
+    "weekly_nic"
+  ],
+  "references": {
+    "Engle and Ng (1993), section III, PNP recursive linear spline": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1993.tb05127.x",
+    "Cavaliere lecture, slides 30 and 41, graphical presentation only": "https://drive.google.com/file/d/1ZZ1spmeoI7KWznHfz5flwD4Q1lMjnuBM/view",
+    "Bartlett HAC bandwidth convention": "https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_hac.html"
+  },
+  "runtime_data_open_and_previous_output_write_guard": true
+}

@@ -856,3 +856,47 @@ AI opened official arch ARX/mean-alignment documentation and the author/institut
 - AI reread AGENTS/relevant logs, checked branch/remote/pending files and verified every weekly AR input/code digest against the manifest. No source or numerical output changed, so the prior successful 33-test suite and numerical/isolation/render checks were not repeated without cause.
 - Updated both cumulative logs for `Add weekly AR(1)-GJR-GARCH Student-t model` and corrected the narrative publication status. Preserved all analytical conclusions, limitations, daily selection and historical review-stage entries. No new substantive analytical decision or AI-generated econometric result accompanies publication.
 - Stage the complete weekly AR change set, verify both updated logs are included, commit and push with Git CLI, then verify the remote hash and clean working tree. This entry records authorization/preparation rather than claiming the subsequent operations have already succeeded.
+
+## 2026-12-22 — Fixed-state PNP NIC figures and authorized publication
+
+### Relevant user prompts (verbatim)
+
+> Produce exactly two main News Impact Curve figures, one per frequency, following the visual presentation used in the lecture slides.
+>
+> - Represent the estimated partially nonparametric NIC using black points at 0 and ±1, ±2, ±3 and ±4 innovation standard deviations.
+> - Include pointwise ±2 robust standard error bars, where reliable.
+> - Do not connect the PNP points or display the estimated spline as a continuous curve.
+> - Overlay the continuous theoretical NIC of the selected model: GJR-GARCH-t for daily returns and AR(1)-GJR-GARCH-t for weekly returns.
+> - Evaluate both NICs at the same fixed previous conditional variance.
+> - Clearly identify points supported by relatively few observations.
+> - Discuss agreement in magnitude, curvature and asymmetry.
+>
+> The spline is an estimation device, not the main object of graphical interest. Our objective is to obtain a flexible, data-driven reference against which the theoretical NIC can be meaningfully compared.
+>
+> Retain all other requirements of the previous prompt.
+
+> pusha tutto dopo
+
+> done?
+
+The second prompt authorizes commit/push after completing the implementation and checks. The status question changes neither scope nor the data restriction. No independent student numerical verification is claimed.
+
+### Actual source discovery and research queries
+
+- Read repository AGENTS, README and cumulative logs before implementation; inspected selected-model scripts/outputs/tests and the pasted earlier assignment requests for context. Used the Google Drive and PDF skills. Drive search queries actually issued: `FTSE`, `beamer`. Found lecture metadata and inspected the already cached FTSE-p1-beamer.pdf rather than downloading a new copy. Extracted relevant content and rendered/visually inspected slides 30/41; the slides establish graphical style and fixed previous variance, not a PNP estimator.
+- Web searches actually issued: `Engle Ng 1993 partially nonparametric news impact curve spline PNP model knots standard deviation`; `Cavaliere econometrics news impact curve PNP partially nonparametric spline`; `site.statsmodels.org cov_hac sandwich covariance finite fourth moment GARCH QMLE spline robust standard errors`; `Engle Ng partially nonparametric ARCH positivity constraints linear spline QML estimation`.
+- Read Engle-Ng (1993) primary Wiley HTML, section III and related discussion/tables, for the recursive linear-spline PNP, SD knot scale and inference limits; checked official statsmodels Bartlett-HAC documentation. Attempted NBER working-paper PDF access failed and is not claimed as a read source. Source links appear in the report/manifest. No new market data was sought.
+
+### AI work actually performed
+
+- Determined existing NIC work had raw empirical bins but no PNP estimator; implemented a dedicated training-only recursive Gaussian-QML spline reference, retaining selected Student models/means and the original common reference variance. Initially explored global nonnegative news-level/tail constraints in temporary prototypes; observed binding constraints and rejected ordinary interior Wald inference for those fits. Implemented unrestricted news-component values with observed-path/display-node positivity and explicitly disclosed lack of global admissibility/forecast use. No extra GARCH candidate or model-selection exercise was performed.
+- Added analytic likelihood/filter derivatives, deterministic multistart optimization, observed-Hessian/HAC score-sandwich covariance and fixed-state delta-method gradients in decimal units. Removed an unidentified weekly upper-tail slope with no data above +4 SD. Estimated nine PNP points but drew no PNP curve or connecting segments. Added the unchanged continuous selected-model NIC, local-count annotations/open points and bars only at supported points, with comprehensive conditional-inference caveats.
+- Exported point estimates/SEs/model values, local-window boundaries/counts and separate raw squared-innovation means/conventional SEs/model bin averages, training pairs, full fit/covariance/Hessian/optimizer records, theoretical curve data and numerical knot/support/HAC sensitivities. Generated exactly two one-panel main figures in PDF/PNG. Preserved previous outputs and selections.
+- Wrote the numerical interpretation: central magnitudes broadly agree, daily curvature is flatter with a -3 SD discrepancy, weekly central shape differs and tail reversals are poorly supported. Explained fixed-state versus state-averaged targets, sparse-tail and heavy-tail limitations, estimated-first-stage uncertainty and the distinction between predictive asymmetry and causal leverage. Updated README and both cumulative logs; these are AI-authored analyses for student review, not student-authored conclusions or verified causal findings.
+
+### Actual verification and publication
+
+- Executed the new script using the pinned existing environment and an active guard against original-data/holdout opens and writes to older result/figure trees. Used only 3,684/750 training pairs, checked means/AR timing, selected-model variance recursion, chronological dates/counts and input fingerprints. All three primary and coarser-knot starts converge, primary constraints are interior, and observed Hessians are positive definite. Verified finite-difference step sensitivity and reported numerical condition values rather than treating convergence alone as adequacy.
+- Ran the entire suite: 42 tests passed, including nine new independent timing/derivative/HAC/unit/support/guard/plot-contract checks. Generated both PDFs and rendered them; visual inspection found scientific y-axis notation colliding with the top SD tick label. Changed to plain decimal y-axis notation and regenerated both figures. Final export/render/preservation and independent numerical verification is recorded separately in `results/part2/pnp_nic/validation.json` when complete; the initial figure inspection is not substituted for final inspection.
+- The student authorized pushing the completed work. Before publication, verify both updated cumulative logs are staged with all new code/tests/tables/figures. Commit/push completion and remote equality are checked afterward; this entry documents authorization and the work/checks above, not an unperformed publication or independent student approval of econometric conclusions.
+- Final verification completed: reran the final script and full 42-test suite; independently reconstructed interpolation/variance loops, decimal Gaussian likelihoods, finite-differenced observation scores and statsmodels HAC sandwiches. Covariance differences were below 8e-10 in relative norm, and point SE differences below 1.4e-12. All nine values/counts/bar masks and optimizer records match. Input/code digests match; 210 earlier non-documentation tracked files remain byte-identical, with only README/DECISIONS/USE_OF_AI intentionally changed among the 213 pre-existing tracked files. Hashing original data solely for preservation was outside the analysis. Opened both final PDFs, checked one page and expected labels, rendered and visually inspected both final versions after the axis fix; corresponding PNGs and exactly two main figure pairs are present. Saved these AI-performed checks in `validation.json`; no independent student check or calibrated inferential guarantee is asserted.
