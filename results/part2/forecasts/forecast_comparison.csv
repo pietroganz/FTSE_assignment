@@ -1,0 +1,5 @@
+forecast,target,n,first_target,last_target,MSE,QLIKE
+"Daily GJR-t, h.1",daily squared return,1843,2019-10-10,2026-12-18,5.3064716986930792e-06,-7.0094318295802855
+"Daily GJR-t, h.5",daily squared return,1839,2019-10-16,2026-12-18,6.2979405749745244e-06,-6.9114332674014651
+"Daily GJR-t, sum h.1:h.k",weekly sum of daily squared returns,375,2019-10-18,2026-12-18,5.2837481258521305e-05,-5.3854968112547938
+"Weekly AR(1)-GJR-t, h.1",weekly sum of daily squared returns,375,2019-10-18,2026-12-18,6.3480961614139061e-05,-5.3270243378181377

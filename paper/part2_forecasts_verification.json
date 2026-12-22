@@ -1,0 +1,78 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "previous_commit": "7bf90d36358e0e1f50702aff933d147090c2c001",
+  "paper_pages": 10,
+  "new_figures": 2,
+  "new_comparison_tables": 1,
+  "complete_original_Part_I_II_source_prefix_unchanged": true,
+  "unchanged_original_rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "unchanged_page_render_sha256": {
+    "1": "8ae73cbb9b36451ce79d9fffb2c180668a5757733c480e03532c11d555a55638",
+    "2": "29f0739495b5ce7efe6b36d8eccf1166dc8fb776161df7c5b2eff9f586745b6d",
+    "3": "d28c1cbd76c78bf909f95aa9ea2065f6ccbb07daac42c1ec4ce5c40c34615017",
+    "4": "51c02214449d3a6ace665116e5121af07b0d0767e361796cdc2aaa9c2b22fecf",
+    "5": "ccbf7caae6e7f669a85a2911f33a697b0ea7193a9d2282a1d0eec30855f5e299",
+    "6": "0e16e4e23bf69bf1d4b7573e911e71b1537c5816a954f9f9c0b8ab45beee6fc4",
+    "7": "84c6d3fa4ef0aee84d1b044ed9a18d3b47e01214c47c70d3e41fd3a2c8323e03",
+    "8": "cc1e050e640e15244d15b7331dbccd2fccc34f639a9b9890542bdc8872d176cf"
+  },
+  "new_figure_PDFs_and_paper_pages_9_10_visually_inspected": true,
+  "tex_log_clean": true,
+  "paper_table_values_verified_against_forecast_comparison_CSV": true,
+  "pdf_sha256": "3c43d77c96e7d62b33f98aa0b26084cf5175b9dd002333fdd5e9fe56786e2e02",
+  "tex_sha256": "9c60de982ad40f046c87c24e74f2c11009053c328ba4568ef1d4bb4c64312249",
+  "figures": {
+    "daily_forecasts": {
+      "pdf_sha256": "7df323208201b5270c567298c9b207595a2074cc963bc2ea33902d20ebee8454",
+      "png_sha256": "a703166f5193651de107bf3dded1d6bf44c0f0374950a72873157f71fc14abe5",
+      "png_dimensions": [
+        1564,
+        900
+      ],
+      "PDF_render_visually_inspected": true
+    },
+    "weekly_comparison": {
+      "pdf_sha256": "55eb79250a7912df0e72e32cbc83f6fe51e59f82ff87e913476da6909f799e64",
+      "png_sha256": "59e2120a927b5d8b83404651831a8ce4779ed6e4ca7e1816811a03de8cba2268",
+      "png_dimensions": [
+        1564,
+        636
+      ],
+      "PDF_render_visually_inspected": true
+    }
+  },
+  "historical_verification_records_unchanged": true,
+  "staged_committed_or_pushed": false,
+  "assignment_part": "II",
+  "Part_II_forecasting_pages": [
+    9,
+    10
+  ],
+  "classification_correction": {
+    "separate_Part_3_heading_removed": true,
+    "unchanged_pages_since_previous_forecast_draft": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "paper_pages_9_10_visually_inspected": true,
+    "all_numerical_CSV_and_figure_bytes_unchanged": true,
+    "numerical_analysis_rerun": false
+  }
+}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.1)  22 DEC 2026 15:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.1)  22 DEC 2026 16:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -271,77 +271,99 @@ Package pdftex.def Info: ../figures/figure_6_tails.pdf  used on input line 121.
 <../figures/part2/final_comparison/daily/residual_acf_comparison.pdf, id=312, 972.52115pt x 538.07022pt>
 File: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 189.
-(pdftex.def)             Requested size: 154.78653pt x 153.78935pt.
+Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 191.
+(pdftex.def)             Requested size: 145.49971pt x 144.56227pt.
 File: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 190.
-(pdftex.def)             Requested size: 154.78653pt x 25.96445pt.
+Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 192.
+(pdftex.def)             Requested size: 145.49971pt x 24.40663pt.
 File: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 194.
-(pdftex.def)             Requested size: 154.78653pt x 155.78659pt.
+Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 196.
+(pdftex.def)             Requested size: 145.49971pt x 146.43968pt.
 File: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 195.
-(pdftex.def)             Requested size: 154.78653pt x 25.96445pt.
+Package pdftex.def Info: ../figures/part2/final_comparison/daily/residual_acf_comparison.pdf  used on input line 197.
+(pdftex.def)             Requested size: 145.49971pt x 24.40663pt.
 <../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf, id=317, 778.09384pt x 516.82288pt>
 File: ../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf  used on input line 198.
-(pdftex.def)             Requested size: 154.78653pt x 151.14369pt.
+Package pdftex.def Info: ../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf  used on input line 200.
+(pdftex.def)             Requested size: 145.49971pt x 142.07477pt.
 <../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf, id=319, 645.26006pt x 570.00705pt>
 File: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 203.
-(pdftex.def)             Requested size: 154.78653pt x 82.29236pt.
+Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 205.
+(pdftex.def)             Requested size: 145.49971pt x 77.35718pt.
 File: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 204.
-(pdftex.def)             Requested size: 154.78653pt x 13.7154pt.
+Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 206.
+(pdftex.def)             Requested size: 145.49971pt x 12.89287pt.
 File: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 208.
-(pdftex.def)             Requested size: 154.78653pt x 80.82285pt.
+Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 210.
+(pdftex.def)             Requested size: 145.49971pt x 75.9758pt.
 File: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 209.
-(pdftex.def)             Requested size: 154.78653pt x 13.7154pt.
+Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf  used on input line 211.
+(pdftex.def)             Requested size: 145.49971pt x 12.89287pt.
 <../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf, id=324, 717.04889pt x 336.28587pt>
 File: ../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf Graphic file (type pdf)
 <use ../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf>
-Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf  used on input line 212.
-(pdftex.def)             Requested size: 154.78653pt x 131.5038pt.
- [7 <../figures/part2/final_comparison/daily/residual_acf_comparison.pdf> <../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf> <../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf> <../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf>]
-<../figures/part2/pnp_nic/daily_nic.pdf, id=394, 578.16pt x 411.939pt>
+Package pdftex.def Info: ../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf  used on input line 214.
+(pdftex.def)             Requested size: 145.49971pt x 123.61385pt.
+<../figures/part2/pnp_nic/daily_nic.pdf, id=326, 578.16pt x 411.939pt>
 File: ../figures/part2/pnp_nic/daily_nic.pdf Graphic file (type pdf)
 <use ../figures/part2/pnp_nic/daily_nic.pdf>
-Package pdftex.def Info: ../figures/part2/pnp_nic/daily_nic.pdf  used on input line 247.
+Package pdftex.def Info: ../figures/part2/pnp_nic/daily_nic.pdf  used on input line 236.
 (pdftex.def)             Requested size: 239.42758pt x 133.1775pt.
-<../figures/part2/pnp_nic/weekly_nic.pdf, id=396, 578.16pt x 411.939pt>
+<../figures/part2/pnp_nic/weekly_nic.pdf, id=328, 578.16pt x 411.939pt>
 File: ../figures/part2/pnp_nic/weekly_nic.pdf Graphic file (type pdf)
 <use ../figures/part2/pnp_nic/weekly_nic.pdf>
-Package pdftex.def Info: ../figures/part2/pnp_nic/weekly_nic.pdf  used on input line 248.
+Package pdftex.def Info: ../figures/part2/pnp_nic/weekly_nic.pdf  used on input line 237.
 (pdftex.def)             Requested size: 239.42758pt x 133.1775pt.
- [8 <../figures/part2/pnp_nic/daily_nic.pdf> <../figures/part2/pnp_nic/weekly_nic.pdf>] (./main.aux)
+ [7 <../figures/part2/final_comparison/daily/residual_acf_comparison.pdf> <../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf> <../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf> <../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf> <../figures/part2/pnp_nic/daily_nic.pdf> <../figures/part2/pnp_nic/weekly_nic.pdf>]
+<../figures/part2/forecasts/daily_forecasts.pdf, id=552, 513.6289pt x 294.7956pt>
+File: ../figures/part2/forecasts/daily_forecasts.pdf Graphic file (type pdf)
+<use ../figures/part2/forecasts/daily_forecasts.pdf>
+Package pdftex.def Info: ../figures/part2/forecasts/daily_forecasts.pdf  used on input line 247.
+(pdftex.def)             Requested size: 454.67622pt x 260.9593pt.
+<../figures/part2/forecasts/weekly_comparison.pdf, id=553, 514.04356pt x 208.42918pt>
+File: ../figures/part2/forecasts/weekly_comparison.pdf Graphic file (type pdf)
+<use ../figures/part2/forecasts/weekly_comparison.pdf>
+Package pdftex.def Info: ../figures/part2/forecasts/weekly_comparison.pdf  used on input line 251.
+(pdftex.def)             Requested size: 454.67622pt x 184.35962pt.
+ [8 <../figures/part2/forecasts/daily_forecasts.pdf> <../figures/part2/forecasts/weekly_comparison.pdf>]
+<../figures/part2/var/daily_var.pdf, id=601, 514.28514pt x 419.32787pt>
+File: ../figures/part2/var/daily_var.pdf Graphic file (type pdf)
+<use ../figures/part2/var/daily_var.pdf>
+Package pdftex.def Info: ../figures/part2/var/daily_var.pdf  used on input line 281.
+(pdftex.def)             Requested size: 483.69687pt x 394.38579pt.
+ [9 <../figures/part2/var/daily_var.pdf>]
+<../figures/part2/var/weekly_var.pdf, id=617, 514.28514pt x 419.32787pt>
+File: ../figures/part2/var/weekly_var.pdf Graphic file (type pdf)
+<use ../figures/part2/var/weekly_var.pdf>
+Package pdftex.def Info: ../figures/part2/var/weekly_var.pdf  used on input line 288.
+(pdftex.def)             Requested size: 483.69687pt x 394.38579pt.
+ [10 <../figures/part2/var/weekly_var.pdf>] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3846 strings out of 469040
- 69092 string characters out of 5456350
- 489541 words of memory out of 5000000
- 32971 multiletter control sequences out of 15000+600000
+ 3888 strings out of 469040
+ 70948 string characters out of 5456350
+ 487541 words of memory out of 5000000
+ 33013 multiletter control sequences out of 15000+600000
  636092 words of font info for 66 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,9n,65p,686b,326s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,10n,65p,686b,326s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main.pdf (8 pages, 1102640 bytes).
+Output written on main.pdf (10 pages, 1301658 bytes).
 PDF statistics:
- 614 PDF objects out of 1000 (max. 8388607)
- 265 compressed objects within 3 object streams
+ 693 PDF objects out of 1000 (max. 8388607)
+ 305 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
- 151 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 171 words of extra memory for PDF output out of 10000 (max. 10000000)
 

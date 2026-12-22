@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797948710.7856 "main.tex" "main.pdf" "main" 1797948711.36561 0
+["pdflatex"] 1797954089.34925 "main.tex" "main.pdf" "main" 1797954089.71883 0
   "../figures/figure_1_prices.pdf" 1797938030.16474 98829 c5b8d905073be32085af59084eaafa66 ""
   "../figures/figure_2_returns.pdf" 1797938030.16791 91144 85aad16c85449e393d28f79fb9d36213 ""
   "../figures/figure_3_autocorrelations.pdf" 1797938030.1723 59206 31049761b7d1ed11dfbd3d3855e0f38d ""
@@ -8,8 +8,12 @@
   "../figures/figure_6_tails.pdf" 1797938030.18512 97797 c5140891eb9f915dfa23ae89606074a6 ""
   "../figures/part2/final_comparison/daily/distribution_qq_comparison.pdf" 1797936442.02102 262378 e92d8ad177fb6ddd76e26d5548ea7655 ""
   "../figures/part2/final_comparison/daily/residual_acf_comparison.pdf" 1797948553.89 31151 8d6cc0cd9ecba9df0e02dee1f75c5a66 ""
+  "../figures/part2/forecasts/daily_forecasts.pdf" 1797950377.51363 50641 4b80294ba07e7f17c690b9abe2ed73ca ""
+  "../figures/part2/forecasts/weekly_comparison.pdf" 1797950378.60086 28675 947c05d819b95bc5ee852a9d87e7978e ""
   "../figures/part2/pnp_nic/daily_nic.pdf" 1797936442.03602 27017 1255595dc8207d833577c246e6290786 ""
   "../figures/part2/pnp_nic/weekly_nic.pdf" 1797936442.03805 26713 6193a0d7a9f691eb435ee532139c8356 ""
+  "../figures/part2/var/daily_var.pdf" 1797952944.04437 87134 eb96fe5efb57f95dddcd1e63c13acd6d ""
+  "../figures/part2/var/weekly_var.pdf" 1797952944.70476 34884 f20c53272c89642be2c629688f9755e9 ""
   "../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf" 1797936442.05443 32139 7c8352c80473378a2389087fda091e57 ""
   "../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf" 1797948559.74417 20849 e4d7c39ffe0e37d5cd6d26cf47b94ff5 ""
   "/Users/pietromenci/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -71,8 +75,8 @@
   "/Users/pietromenci/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793963568 93469 9486ee367b0ea160cd84c22205b1e83c ""
   "/Users/pietromenci/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1790825484 2264068 747b021452be46da6f46dcd7382c9963 ""
   "/Users/pietromenci/Library/TinyTeX/texmf.cnf" 1790825445 637 edd806fb06a89761a6034e1968af9017 ""
-  "main.aux" 1797948711.2856 4197 70127a63d7e29740a395908e12c8e73a "pdflatex"
-  "main.tex" 1797948709.76027 20973 370c02e3458e51858daac2208ab2fc7b ""
+  "main.aux" 1797954089.6457 5373 ec59a71ea5b01407592190e99cb56ca9 "pdflatex"
+  "main.tex" 1797954088.6413 21350 7d137ce97e1cd0e512cbb27c8eafc001 ""
   (generated)
   "main.aux"
   "main.log"

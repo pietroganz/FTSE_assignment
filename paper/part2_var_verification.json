@@ -1,0 +1,66 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "previous_commit": "7bf90d36358e0e1f50702aff933d147090c2c001",
+  "paper_pages": 12,
+  "variance_forecasts_remain_in_Part_II": true,
+  "complete_original_Part_I_II_source_prefix_unchanged": true,
+  "unchanged_original_rendered_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "unchanged_page_render_sha256": {
+    "1": "8ae73cbb9b36451ce79d9fffb2c180668a5757733c480e03532c11d555a55638",
+    "2": "29f0739495b5ce7efe6b36d8eccf1166dc8fb776161df7c5b2eff9f586745b6d",
+    "3": "d28c1cbd76c78bf909f95aa9ea2065f6ccbb07daac42c1ec4ce5c40c34615017",
+    "4": "51c02214449d3a6ace665116e5121af07b0d0767e361796cdc2aaa9c2b22fecf",
+    "5": "ccbf7caae6e7f669a85a2911f33a697b0ea7193a9d2282a1d0eec30855f5e299",
+    "6": "0e16e4e23bf69bf1d4b7573e911e71b1537c5816a954f9f9c0b8ab45beee6fc4",
+    "7": "84c6d3fa4ef0aee84d1b044ed9a18d3b47e01214c47c70d3e41fd3a2c8323e03",
+    "8": "cc1e050e640e15244d15b7331dbccd2fccc34f639a9b9890542bdc8872d176cf",
+    "9": "0a0ec593b6123d15f430dc75686c3057546bc77cea687083c99117ea6945bae0",
+    "10": "cce78cecf25fdf0d9560d16051a070d8fd99d6ee71853c2737fec31be9aa50b1"
+  },
+  "new_figure_PDFs_and_paper_pages_11_12_visually_inspected": true,
+  "tex_log_clean": true,
+  "paper_table_values_verified_against_backtests_CSV": true,
+  "pdf_sha256": "d37a79f3c35eada73575f7675354c5f353e414a2c3dfbd25271b24ebd0e73fdc",
+  "tex_sha256": "14dc539c21c0d60c8f1e683bcd24c8b733c40f3b4fe5045fa0cf33906d4e5c5b",
+  "figures": {
+    "daily_var": {
+      "pdf_sha256": "1e6c40c5abcddc349c73cc565a239dc9e76c32bf808d268c2505889471f52d86",
+      "png_sha256": "64bc997b3339da4f6ba50969443bcbc1a5ebb1cbc64c3139548d473fcd26e561",
+      "png_dimensions": [
+        1567,
+        928
+      ],
+      "PDF_render_visually_inspected": true
+    },
+    "weekly_var": {
+      "pdf_sha256": "9aee96cac2377ef3ef38feaa7d43d8bee3465ae587614af5d06e9711359845ac",
+      "png_sha256": "b0efcdc75933176a21b6bf51c7f9eb5bcd0cf75dc12b3bbfa9770ea77505fee9",
+      "png_dimensions": [
+        1566,
+        928
+      ],
+      "PDF_render_visually_inspected": true
+    }
+  },
+  "historical_verification_records_unchanged": true,
+  "staged_committed_or_pushed": false,
+  "VaR_pages_in_that_draft": [
+    11,
+    12
+  ],
+  "historical_review_snapshot": true,
+  "superseded_by": "paper/part2_five_pages_verification.json",
+  "classification_correction": "All reported material belongs to Part II; its entire section is limited to five pages."
+}

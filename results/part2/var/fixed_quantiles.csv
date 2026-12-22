@@ -1,0 +1,9 @@
+method,alpha,innovation_quantile,n_training_residuals,fitted_nu,training_residuals_below_quantile,quantile_method,frequency,train_start,train_end
+Student-t,0.01,-2.5839762884737669,3685,5.5303599399446028,37,unit-variance Student-t inverse CDF,daily,2005-05-12,2019-10-09
+FHS,0.01,-2.5852822815977543,3685,5.5303599399446028,37,linear order-statistic interpolation,daily,2005-05-12,2019-10-09
+Student-t,0.050000000000000003,-1.5764851914941871,3685,5.5303599399446028,185,unit-variance Student-t inverse CDF,daily,2005-05-12,2019-10-09
+FHS,0.050000000000000003,-1.5765133825444753,3685,5.5303599399446028,185,linear order-statistic interpolation,daily,2005-05-12,2019-10-09
+Student-t,0.01,-2.5050197603235902,751,8.1534325903201204,8,unit-variance Student-t inverse CDF,weekly,2005-05-20,2019-10-04
+FHS,0.01,-2.5571615591753645,751,8.1534325903201204,8,linear order-statistic interpolation,weekly,2005-05-20,2019-10-04
+Student-t,0.050000000000000003,-1.6115265621061392,751,8.1534325903201204,50,unit-variance Student-t inverse CDF,weekly,2005-05-20,2019-10-04
+FHS,0.050000000000000003,-1.7604482241524662,751,8.1534325903201204,38,linear order-statistic interpolation,weekly,2005-05-20,2019-10-04

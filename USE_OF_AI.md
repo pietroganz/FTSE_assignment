@@ -1589,3 +1589,126 @@ Associated commit: Replace iid ACF bands with archived bootstrap references.
 - The new instruction authorizes publication of the completed ACF-band change on main, superseding the earlier review restriction. No independent student numerical verification is inferred.
 - Reread AGENTS and pending changes, refreshed origin and confirmed the local and remote main heads match. Reverified the replay-script hash, all archived/local input hashes, updated figure and paper hashes, unchanged Q-Q files and clean compilation log. No implementation or output changed, so the five passing targeted tests and prior reconstruction/visual checks were not repeated without cause. No new research query, model fit or original/holdout-data analysis was performed.
 - Appended publication entries to both cumulative logs while retaining historical review-stage records. Stage the complete change set and both logs, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records authorization and preparation rather than prematurely asserting publication success.
+
+## 2026-12-22 — Part III: fixed-parameter out-of-sample forecasts
+
+Review change; no staging, commit or push is performed.
+
+### Relevant user prompt (verbatim)
+
+> Complete Part III using the selected daily GJR-t and weekly AR(1)-GJR-t models.
+>
+> - Keep estimated parameters fixed and update conditional variances recursively over the out-of-sample period.
+> - Produce daily one-step and five-step ahead forecasts and weekly one-step ahead forecasts.
+> - Compare weekly variance forecasts from both models against realized variance (sum of squared daily returns). Aggregate daily forecasts from a common forecast origin, accounting for trading holidays and aligning the out-of-sample weeks.
+> - Evaluate forecast accuracy using MSE and QLIKE.
+> - Produce two compact figures, one comparison table and a brief interpretation.
+>
+> Reuse existing code and estimates. Avoid additional estimation, simulations or unnecessary analysis. Follow `AGENTS.md`. Do not commit or push until reviewed.
+
+### Sources and queries actually used
+
+- Read AGENTS, existing README/logs, processed-file conventions and split metadata, selected parameter/path outputs, existing GJR/AR recursion helpers and paper source. Used the PDF skill and bundled PDF/runtime tools. No other original data source or new return download was used.
+- Opened https://arch.readthedocs.io/en/stable/univariate/forecasting.html and inspected installed arch 9.0.0 `GARCH._analytic_forecast` source. The online stable page identifies version 7.2.0; installed-engine verification is separately documented.
+- Actual web search: `site.public.econ.duke.edu patton volatility forecast comparison imperfect volatility proxies QLIKE loss pdf`.
+- Actual web search: `site.public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf "QLIKE" "log"`.
+- Consulted primary-source indexed excerpts of Patton (2011), https://public.econ.duke.edu/~ap172/Patton_vol_proxies_JoE_2011.pdf. Direct full-PDF open/find failed; no complete reading of that paper is claimed. No alternative-model research or selection search was performed.
+
+### Implemented AI work and methodological choices
+
+- Treated the current explicit Part III instruction as authorization to use the reserved holdouts for forecast evaluation. Kept historical Part II selection/holdout metadata and all estimates/previous numerical results unchanged. Reused the selected daily constant mean and weekly AR equation, saved terminal training states and original recursion helpers. No parameter optimization, simulation, tuning, new candidate, extreme-loss analysis or model-selection revision was performed.
+- Implemented a deterministic Part III script that forecasts before observing each target, then updates innovations/variances with the realized return. Saved daily h.1 through h.5, weekly h.1, origins/targets, causal filter states, realized proxies, per-observation losses and exclusion flags. Explicitly defined daily h.5 as the fifth future session's variance, distinct from a cumulative sum. Final four unobserved fifth-session targets remain unscored.
+- Identified the unequal split boundaries before implementation. Kept the weekly forecast for 2019-10-11 but excluded it from the common comparison: its origin precedes the daily training cutoff. Compared 375 aligned weeks from 2019-10-18, using actual 3/4/5-session intervals and sums of same-origin daily forecasts. Verified each interval's daily return sum and count rather than imposing five sessions or summing future-updated forecasts.
+- Used the required raw sum-of-squares weekly proxy, and zero-safe QLIKE `log(f)+y/f` without target-only constants. Retained all 24 zero daily proxies. Produced one four-row comparison table with only the final two rows comparing the same weekly targets. Reported the daily aggregation's 16.8% lower weekly MSE and .05847 lower QLIKE descriptively, without significance or selection claims. Documented proxy-bias, heavy-tail, parameter-uncertainty and working-law limitations.
+- Produced exactly two compact figure PDF/PNG pairs, a brief results interpretation with methodological documentation, and two appended Part III paper pages. Left all prior paper content and figure sources unchanged. The first standalone weekly figure's long vertical label was clipped; shortened it, regenerated the outputs and rebuilt the paper before final inspection. Decimal units remain explicit in captions. No rejected model/analysis prototype was added.
+
+### Actual verification and restrictions
+
+- Eight targeted tests passed on the final source, with hand-calculated recursion/expected-sign values, future-shock invariance and target timing, AR innovation timing, holiday aggregation from one origin, explicit first-week exclusion, zero-safe losses/unit changes, independent arch analytic forecasts without fitting, and write guards. No full old-model simulation or estimation suite was run unnecessarily.
+- Independently reconstructed both full OOS variance paths with arch's C engine and all daily five-horizon/weekly one-step forecasts with its analytic forecast engine. Checked all 1,843 daily origin rows, all 376 weekly rows and all 375 common-origin aggregates; maximum engine forecast discrepancy is below 7e-18 and aggregation discrepancy below 2.1e-17. Used independent Boolean date intervals/Python summation to verify counts, weekly return sums, RV and all four MSE/QLIKE rows, and checked every daily target date. Runtime optimizer/simulation counts were zero; input/code fingerprints match and protected Part I/II/data artifacts are unchanged.
+- Compiled the paper cleanly to 10 pages using latexmk/pdfLaTeX with SyncTeX. Rendered all 10 final pages and all eight previous pages; original eight page renders are byte-identical, and the complete Part I/II source prefix is unchanged. Visually inspected both new full figure PDF renders and paper pages 9--10. Checked table values, labels and the absence of warnings/unresolved references/overfull or underfull boxes. Saved actual numerical and paper checks in new Part III verification records, leaving historical snapshots untouched.
+- Updated README and both cumulative logs. These are AI-performed checks, not independent student replication. The new holdout analysis implements the student's requested exercise; model choices remain those prescribed before evaluation. All changes remain unstaged, uncommitted and unpushed for review.
+
+## 2026-12-22 — Correction: forecasting continues Part II
+
+### Relevant user prompt (verbatim)
+
+> this is not part III!!! it is still part 2
+
+### AI correction and actual checks
+
+- Acknowledged the incorrect assignment-part label and classified the existing forecasts as a continuation of Part II. Retained the original prompt and earlier implementation entry as history; this correction supersedes their classification and old paths. It does not start Part III or authorize publication.
+- Removed the separate Part 3 heading, renamed the forecasting implementation/tests and moved results/figures under `part2/forecasts`. Updated current documentation, LaTeX paths/labels, guard wording, manifest and verification references/fingerprints. The paper remains a ten-page document with forecasting subsections inside Part II.
+- Saved pre-correction fingerprints and checked all five CSVs and four figure files byte-for-byte after moving. Exact source comparison permits only the new paths, guard wording and assignment-part metadata; all calculations and results are unchanged. No numerical analysis, estimation or simulation was repeated and no new research/search query was used.
+- Reran the renamed targeted test suite: all eight tests passed. Rebuilt the paper with latexmk/pdfLaTeX; render, layout and unchanged-page verification are recorded in `paper/part2_forecasts_verification.json`. Historical numerical checks remain applicable to the unchanged algorithm and outputs. No independent student numerical replication is claimed. All changes remain unstaged, uncommitted and unpushed.
+
+## 2026-12-22 — Part III: fixed-quantile one-step VaR
+
+Review change; nothing is staged, committed or pushed.
+
+### Relevant user prompt (verbatim)
+
+> Extend Part III with one-step-ahead VaR forecasts at the 1% and 5% levels for both daily and weekly selected models.
+>
+> - Reuse the out-of-sample conditional mean and variance forecasts.
+> - Compute parametric VaR using fitted standardized Student-t quantiles and FHS VaR using empirical quantiles of training standardized residuals.
+> - Report expected and observed exceedances and exceedance rates.
+> - Perform Kupiec unconditional coverage and Christoffersen independence and conditional coverage backtests. Flag sparse exceedances and non-computable tests.
+> - Produce one compact results table, VaR plots and a brief interpretation.
+>
+> Keep parameters and innovation quantiles fixed. Avoid look-ahead bias, new estimation and unnecessary simulations. Follow AGENTS.md. Do not commit or push until reviewed.
+
+### Sources and queries actually used
+
+- Read AGENTS, current documentation/logs, saved Part II forecast/selection/training artifacts, the forecast implementation and paper source. Used the PDF skill and bundled runtime for figures and paper. No original-data file, new return download or model-search source was used.
+- Consulted official arch VaR/FHS documentation: https://arch.readthedocs.io/en/stable/univariate/univariate_volatility_forecasting.html. The online page identifies 7.2.0; independently checked standardized Student quantiles with installed arch 9.0.0. Used the primary Kupiec (1995) working-paper record at https://fraser.stlouisfed.org/files/docs/publications/bog_feds/feds_1995-024.pdf and indexed sections 3.1--3.3 of Christoffersen (1998), https://users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf. The latter's scanned full-PDF text/screenshot attempts were unavailable; the indexed primary-source excerpts, rather than a full visual reading, supplied the likelihood conventions.
+- Actual searches: `Christoffersen 1998 Evaluating interval forecasts conditional coverage likelihood n00 n01 PDF`; `Kupiec 1995 Techniques for verifying the accuracy of risk measurement models Federal Reserve PDF`.
+- Actual searches: `site:users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf "846" "conditional" "first"`; `site:users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf "LRcc" "LRuc"`.
+- Actual search: `site:users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf "847" "sum" "likelihood"` (no results).
+
+### Implemented AI work
+
+- Followed the latest explicit Part III label for VaR, keeping the corrected Part II variance-forecast section intact. Reused the selected daily GJR-t and weekly AR(1)-GJR-t saved means/variances and fitted nu. Computed fixed unit-variance Student quantiles and fixed linear empirical quantiles from training z only, without recentring/rescaling or drawing random samples. No return-model parameter was re-estimated or quantile updated with holdout residuals.
+- Kept all 1,843 daily and 376 weekly VaR targets; explained why the first weekly forecast is valid here despite its exclusion from the earlier common-frequency variance comparison. Implemented the loss/return sign convention, strict breach rule and unshifted target alignment, saving all forecasts, quantiles and breach indicators. Plots show lower-tail return thresholds and identify breaches from both methods.
+- Implemented full-N Kupiec UC and conditional-on-first-hit Christoffersen IND/CC, with separate transition UC to preserve the exact likelihood decomposition. Closed-form Bernoulli/Markov hit-rate calculations are backtest auxiliaries, not model refits or parameter optimization. Explicitly flagged sparse hits, small observed/expected transition cells and boundary MLEs; undefined/degenerate IND/CC cases produce NC status/reasons and missing p-values rather than fabricated nonrejections.
+- Produced one compact eight-row comparison, two VaR figure PDF/PNG pairs, a brief interpretation and methodological documentation. Daily CC rejects both levels conventionally; weekly nonrejections are qualified by sparse 1% information and borderline UC. No new candidate, holdout-based model/quantile selection, simulation, bootstrap, expected shortfall or additional risk analysis was introduced. Corrected an initial Matplotlib warning about edge colors on an unfilled marker, then regenerated the final figures before inspection.
+- Appended a Part III VaR section to the paper while preserving the original ten-page source prefix, and updated README plus both cumulative logs. Earlier numerical/figure/verification files remain untouched; new numerical and paper verification records document this addition.
+
+### Actual verification and restrictions
+
+- Nine targeted tests passed, including independent arch Student quantiles, hand-interpolated empirical quantiles, signed VaR/strict ties and future-outcome invariance, manual likelihood/transition calculations, ordering-sensitive IND, zero/all/one-hit and single-observation NC cases, retained zero transition cells, all weekly inputs and runtime guards.
+- Independently verified all 8,876 forecast/hit rows, fixed quantiles against arch or sorted-order interpolation, unchanged source means/variances, dates, counts and rates. All 24 LR statistics match independent contingency-deviance calculations within 4.1e-13; all 24 p-values match analytic erfc/exp chi-square survival identities within 8e-13. Quantile/threshold errors are below 4.5e-16/5.6e-17. All actual tests are computable; sparse/boundary flags match the sequences. No fitting, optimization or simulation call occurred.
+- Verified source fingerprints, original data/Part I/II preservation and byte-identical prior Part II forecast tables/figures. Built the paper with latexmk/pdfLaTeX; actual final page/render/numerical-table checks are recorded in `paper/part3_var_verification.json`, and numerical checks in `results/part3/var/validation.json`. These are AI-performed checks, not independent student replication or a finite-sample calibration guarantee. All changes remain unstaged, uncommitted and unpushed for review.
+- Final paper checks: clean 12-page compilation including SyncTeX; all ten earlier page renders and the complete earlier source prefix are unchanged. Rendered all pages, inspected both new full figure PDFs and pages 11--12, and verified every table row/rounded p-value/rejection marker/count/rate against the CSV. Saved final hashes and checks. Poppler's `pdftotext` executable was unavailable; the bundled pypdf reader, source checks and rendered pages supplied document verification. No publication action was taken.
+
+## 2026-12-22 — Shorten Part III and prioritize figures
+
+Relevant user prompt (verbatim):
+
+> Hai scritto decisamente troppe informazioni non essenziali. Tieni conto che tutta la parte 3 deve estare dentro 5 pagine. Ci sono troppe parole, lascia parar epiu possibile i grafici
+
+- Shortened paper prose/captions by about 61%, condensed identical results into five rows covering eight cases, and enlarged the two figures. Part III remains two pages within the five-page total budget. Also shortened the results summary/README; preserved technical records and all numerical results.
+- Changed only figure height in the analysis script and regenerated plots from saved forecast CSVs. No calculation, fit, simulation or research query was repeated. Existing numerical tests were not rerun for this editorial change.
+- Verified unchanged numerical bytes, identical hit sequences in merged rows, all displayed values and unchanged earlier pages. Compiled and visually inspected the new pages/figures; final checks and hashes are in the new editorial verification record. These are AI-performed checks. Nothing staged, committed or pushed.
+
+## 2026-12-22 — Correction: all Part II within five pages
+
+Relevant user prompt (verbatim):
+
+> non ci siamo. La parte che tu chiami part 3 è sempre part 2. e deve stare dneto le 5 pagine
+
+- Corrected the misunderstanding: VaR also belongs to Part II, and the five-page ceiling applies to its entire contents. Removed the Part III heading and renamed VaR code/tests/output paths and active documentation accordingly; earlier prompts and draft records remain historical.
+- Condensed all Part II into pages 6--10: selection/estimates; diagnostics/NICs; variance forecasts; daily VaR; weekly VaR/backtests. Preserved Part I, body font/margins, all table cells and all source figures. Removed a temporary one-word overflow by shortening prose.
+- Nine renamed tests pass. Verified 85 numerical/figure files byte-identical and all ten tabular blocks unchanged; compiled and visually inspected the five-page section. Current hashes and Part I render checks are in `paper/part2_five_pages_verification.json`. No numerical analysis, estimation, simulation or search was repeated. Nothing staged, committed or pushed.
+
+## 2026-12-22 — Publish completed Part II forecasts and VaR
+
+Associated commit: Complete Part II forecasts and VaR in five pages.
+
+Relevant user prompt (verbatim):
+
+> Pusha tutto.
+
+- This authorizes staging, committing and pushing all completed pending Part II work on main, superseding the review restriction. It does not imply independent student numerical replication.
+- Reread AGENTS and pending changes; fetched origin and confirmed synchronized heads. Reverified implementation/input/output hashes, final paper hashes and five-page Part II budget, unchanged data, zero estimation/simulation records and clean compilation log. No analytical output changed, so prior tests and numerical/visual checks were retained without unnecessary reruns. No research query or new analysis was performed.
+- Update and stage both cumulative logs with all implementation/output/document changes, verify their inclusion, commit and push main, then verify remote equality and a clean working tree. This entry records preparation rather than prematurely asserting publication success.

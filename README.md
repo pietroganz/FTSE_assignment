@@ -73,6 +73,8 @@ Numerical outputs and a concise interpretation are in [`results/part1/`](results
 
 ## Part II: baseline GARCH(1,1)
 
+The current paper presents all Part II material in five pages. Sections below document its successive implementation stages.
+
 `scripts/fit_part2_garch.py` estimates separate constant-mean GARCH(1,1) models for daily `r_t` and weekly `r_t_t_plus_k`, using Gaussian quasi-maximum likelihood and Bollerslev-Wooldridge robust standard errors from `arch`. It reads the existing processed CSVs without regenerating or modifying Part I data.
 
 | Frequency | Available returns | Training returns | First training return end | Last training return end | Reserved holdout |
@@ -228,3 +230,29 @@ Central variance magnitudes are close (PNP/model ratios at zero: 1.024 daily, 1.
 ```
 
 This replay-only step reads the committed PART-2 bootstrap archives, verifies original return hashes and diagnostics, and replaces the selected daily GJR-t and weekly AR(1)-GJR-t z/z-squared shadings with **95% pointwise parametric bootstrap reference bands with model re-estimation**. No parameter optimization is repeated. Bands use 998 valid daily and 999 valid weekly replications; failed daily ID 510 is explicitly retained in the audit and omitted from quantiles without replacement. Layout, observed bars/scales and Q-Q plots are preserved; other comparison panels retain their original iid reference shading. `results/part2/bootstrap_acf_bands/` holds band tables, ACF matrices and reconstruction/validation records. Rebuild the paper from `paper/` using `latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error main.tex` after this step. Earlier numerical outputs, selected models and historical verification records remain unchanged; `paper/bootstrap_acf_verification.json` records this graphical revision.
+
+## Part II: fixed-parameter out-of-sample forecasts
+
+```bash
+.venv/bin/python scripts/part2_forecasts.py
+.venv/bin/python -m unittest tests.test_part2_forecasts -v
+```
+
+Forecasting belongs to **Part II**; this exercise does not start Part III. The subsequent forecasting request authorizes using the reserved holdouts for evaluation, with the selected **daily GJR-t** and **weekly AR(1)-GJR-t** parameters fixed. Earlier statements about untouched holdouts and pending recommendations describe their historical stage. No additional estimation, simulation or model selection is performed. The script reuses the saved terminal training states and recursion helpers, verifies the training samples, and updates conditional variances using only returns observed by each forecast origin.
+
+Daily outputs include one-step and five-step single-session variance forecasts (1,843 and 1,839 observable targets respectively). Weekly one-step forecasts are compared with sums of same-origin daily h.1 through h.k against realized variance, the sum of raw squared daily log returns. The common comparison covers **375 weeks from 2019-10-18 to 2026-12-18**, with actual 3/4/5-session intervals accounting for holidays. The first weekly holdout is explicitly excluded from the comparison because its origin precedes the daily training cutoff; its weekly forecast remains saved. Aggregating daily forecasts improves weekly MSE by 16.8% and QLIKE by 0.05847 in this sample, without changing model selection.
+
+`results/part2/forecasts/summary.md` explains the single comparison table, methods, interpretation and limitations. CSVs expose forecasts, origins/targets, causal filter updates, realized proxies, per-observation losses and exclusions. MSE uses decimal-return fourth-power units; QLIKE is `log(f)+y/f`, omitting target-only constants and retaining zero daily proxies. Only same-target weekly rows compare the two models. `figures/part2/forecasts/` contains exactly two compact PDF/PNG figure pairs. The manifest and validation record document fixed estimates, input/code hashes, alignment and actual checks. The forecasting subsections continue Part II in `paper/main.tex`; its first eight pages and all earlier numerical results remain unchanged. Build the paper with the latexmk command above. Proxy noise/bias, heavy tails, structural change and omitted parameter uncertainty limit interpretation; no formal significance claim is made.
+
+## Part II: one-step VaR and coverage backtests
+
+```bash
+.venv/bin/python scripts/part2_var.py
+.venv/bin/python -m unittest tests.test_part2_var -v
+```
+
+VaR and variance forecasting both belong to Part II. Reuse its saved means/variances with fixed standardized Student-t or training-residual FHS quantiles. No refitting, rolling quantiles or simulations. All 1,843 daily and 376 weekly targets are retained.
+
+`results/part2/var/summary.md` gives the compact table and interpretation. Forecast CSVs, `backtests.csv` and `fixed_quantiles.csv` preserve every numerical result, likelihood, transition count and sparse/boundary/non-computable flag. `figures/part2/var/` contains the two PDF/PNG figures. The entire Part II occupies **five pages**, including model selection, diagnostics/NICs, variance forecasts and VaR; Part I is unchanged. Full implementation conventions remain in the manifest, script and cumulative logs.
+
+Daily conditional coverage rejects at both levels. Weekly nonrejections, particularly borderline 1% UC, are qualified by sparse tail and transition information. Asymptotic calibration, training uncertainty and multiplicity limit interpretation; selections remain unchanged.

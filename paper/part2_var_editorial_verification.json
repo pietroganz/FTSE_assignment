@@ -1,0 +1,48 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "revision": "Editorial shortening; numerical algorithm/results unchanged",
+  "paper_pages": 12,
+  "approximate_prose_caption_words_before": 363,
+  "approximate_prose_caption_words_after": 142,
+  "word_count_excludes_tables_equations_figures_and_TeX_commands": true,
+  "display_table_rows": 5,
+  "backtest_cases_represented": 8,
+  "all_displayed_values_and_rejection_markers_match_CSV": true,
+  "merged_rows_have_identical_hit_sequences": true,
+  "earlier_pages_1_to_10_pixel_identical": true,
+  "earlier_source_prefix_unchanged": true,
+  "tex_log_clean": true,
+  "new_figure_PDFs_and_pages_11_12_visually_inspected": true,
+  "numerical_csv_sha256_unchanged": {
+    "results/part2/var/backtests.csv": "967e622c06cfa16fae730ca84d850be29f0690f28e2dda6b3c61e2bc76fba18a",
+    "results/part2/var/fixed_quantiles.csv": "3702a1f2970ed0fd3242db5f2c3494c269966dead523aafbdf40a69ac0bd981f",
+    "results/part2/var/daily/forecasts.csv": "ad0462e8ed1c9e596105dc69b5c8cf23438d0e61b9b3afea428d0a86b7dcf237",
+    "results/part2/var/weekly/forecasts.csv": "d0561c871c3a6321f32591cce9265455a5aa82deefa03cf0cf7dbd8c2a8a74c3"
+  },
+  "script_change_limited_to_figure_height": true,
+  "numerical_analysis_rerun": false,
+  "previous_numerical_tests_rerun": false,
+  "pdf_sha256": "b5d410fffd059757e019f10984b10db8491edcb1a86fd8a76bf6f55d44c34436",
+  "tex_sha256": "3fde8a07a90a19a4b490bf21bbf3a8485c69f6545a28e6ae1ec9e996feb61de0",
+  "figures": {
+    "daily_var": {
+      "PDF_sha256": "606b1e14e423f01a7342a5d31c996e234e8f819029150528752654d904337b15",
+      "PNG_sha256": "a05cea891c6ac04b1bfe4ddf698cc55dfeaaba3902afac26e33bd317d092ec91"
+    },
+    "weekly_var": {
+      "PDF_sha256": "468e15e24d9e008388880042688da3ecbf3552ad46dd965bf580a421edf87924",
+      "PNG_sha256": "66e1634cc9bf4df00464afe466466eb2c1fc982f988156a641b955ed6af3cdce"
+    }
+  },
+  "staged_committed_or_pushed": false,
+  "VaR_pages_in_that_draft": [
+    11,
+    12
+  ],
+  "previously_misapplied_page_limit": 5,
+  "previously_claimed_remaining_pages": 3,
+  "historical_review_snapshot": true,
+  "superseded_by": "paper/part2_five_pages_verification.json",
+  "classification_correction": "All reported material belongs to Part II; its entire section is limited to five pages."
+}

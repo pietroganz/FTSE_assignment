@@ -1,0 +1,54 @@
+{
+  "verified_on": "2026-12-22",
+  "verification_performed_by": "AI agent, not independent student replication",
+  "targeted_tests_passed": 8,
+  "original_models_data_and_Part_II_outputs_unchanged": true,
+  "original_Part_I_II_source_prefix_unchanged": true,
+  "independent_arch_C_engine_checks": {
+    "daily": {
+      "full_C_engine_filter_max_abs_error": 4.336808689942018e-18,
+      "all_origin_horizon_C_engine_forecast_max_abs_error": 5.204170427930421e-18
+    },
+    "weekly": {
+      "full_C_engine_filter_max_abs_error": 6.938893903907228e-18,
+      "all_origin_horizon_C_engine_forecast_max_abs_error": 6.938893903907228e-18
+    }
+  },
+  "all_1843_daily_five_horizon_forecast_rows_verified": true,
+  "all_376_weekly_one_step_rows_verified": true,
+  "all_375_same_origin_aggregations_verified": true,
+  "all_weekly_counts_return_sums_and_realized_variances_verified": true,
+  "maximum_realized_variance_difference": 1.3877787807814457e-17,
+  "maximum_aggregated_forecast_difference": 2.0816681711721685e-17,
+  "all_4_MSE_QLIKE_rows_recomputed_with_math_fsum": true,
+  "all_daily_origin_target_dates_verified": true,
+  "daily_zero_proxies_retained": 24,
+  "out_of_sample_selection_performed": false,
+  "optimization_calls": 0,
+  "simulation_calls": 0,
+  "paper_render_verification_pending": false,
+  "paper_verification_record": "paper/part2_forecasts_verification.json",
+  "exactly_two_PDF_PNG_figures_verified": true,
+  "final_new_PDFs_visually_inspected": true,
+  "script_sha256": "1bca88a933fb6ae7b63609b9bb11f1b184af7803dec4eb859da0944b67839fc3",
+  "test_source_sha256": "21e6c37c08e62831dd1f4ce7011a154556037304e5edf6416b88bbc38f47cc4a",
+  "classification_correction": {
+    "assignment_part": "II",
+    "numerical_and_figure_content_unchanged": true,
+    "unchanged_artifact_sha256": {
+      "results/part2/forecasts/daily_forecasts.csv": "3f3539b23c7d31969cc85e98db111662269fa443d93e9ae3ab865d4acae4fc59",
+      "results/part2/forecasts/forecast_comparison.csv": "02981258f4aa4a76c9c542146a90d07e0f8934b685a95a38fc567cf550b4bb38",
+      "results/part2/forecasts/weekly_updated_filter.csv": "3012f961b101dcc29f3cf20c6e8370c58901b09113029668850d30274b9b718f",
+      "results/part2/forecasts/weekly_forecasts.csv": "d4e975733228807dee6ea07eeea4ecb134f97f6c55b9fc154b01d654173d3668",
+      "results/part2/forecasts/daily_updated_filter.csv": "d68906678fdd3282b2087ea68bfe80776b8e3fc0724d0342a4b56a897f63a5e2",
+      "figures/part2/forecasts/weekly_comparison.png": "59e2120a927b5d8b83404651831a8ce4779ed6e4ca7e1816811a03de8cba2268",
+      "figures/part2/forecasts/weekly_comparison.pdf": "55eb79250a7912df0e72e32cbc83f6fe51e59f82ff87e913476da6909f799e64",
+      "figures/part2/forecasts/daily_forecasts.pdf": "7df323208201b5270c567298c9b207595a2074cc963bc2ea33902d20ebee8454",
+      "figures/part2/forecasts/daily_forecasts.png": "a703166f5193651de107bf3dded1d6bf44c0f0374950a72873157f71fc14abe5"
+    },
+    "script_changes_limited_to_paths_labels_and_part_metadata": true,
+    "numerical_analysis_rerun": false,
+    "renamed_targeted_tests_passed": 8,
+    "paper_has_no_Part_3_heading": true
+  }
+}

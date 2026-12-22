@@ -1,0 +1,71 @@
+{
+  "assignment_part": "II",
+  "forecast_horizon": 1,
+  "models": {
+    "daily": "GJR-t",
+    "weekly": "AR1-GJR-t"
+  },
+  "parameters_decimal_fixed": {
+    "daily": {
+      "mu": 0.000743857632119184,
+      "omega": 2.9648849751834017e-06,
+      "alpha[1]": 0.01813311449971494,
+      "gamma[1]": 0.07919316091629777,
+      "beta[1]": 0.9382286984633984,
+      "nu": 5.530359939944603
+    },
+    "weekly": {
+      "c": 0.004933173603989186,
+      "phi": -0.11272589049079719,
+      "omega": 3.623619682721094e-05,
+      "alpha[1]": 0.015306824354679477,
+      "gamma[1]": 0.10878756319550305,
+      "beta[1]": 0.9062987552592133,
+      "nu": 8.15343259032012
+    }
+  },
+  "input_sha256": {
+    "results/part2/weekly_ar_comparison/selection.json": "b802364728a74733f3974473987f21cddf52aef5d4e2ba268d9227c515725179",
+    "results/part2/final_comparison/daily/student_fitted_paths.csv": "e69f4f7fa86d8cc63dbdcfead1b5537cc079b511c6989d973edae73d4bee668b",
+    "results/part2/weekly_ar_comparison/ar_fitted_paths.csv": "6d0273754e14eec2730c2f168d26f76c7c218223983f233d1b84de3d1291b82f",
+    "results/part2/forecasts/manifest.json": "86aa0c30458d5e75c03920f119cd23f5f04cc3a2b1e36469406484950dde53c5",
+    "results/part2/forecasts/daily_forecasts.csv": "3f3539b23c7d31969cc85e98db111662269fa443d93e9ae3ab865d4acae4fc59",
+    "results/part2/forecasts/daily_updated_filter.csv": "d68906678fdd3282b2087ea68bfe80776b8e3fc0724d0342a4b56a897f63a5e2",
+    "results/part2/forecasts/weekly_forecasts.csv": "d4e975733228807dee6ea07eeea4ecb134f97f6c55b9fc154b01d654173d3668",
+    "results/part2/forecasts/weekly_updated_filter.csv": "3012f961b101dcc29f3cf20c6e8370c58901b09113029668850d30274b9b718f"
+  },
+  "code_sha256": "d0f313c17eb8e86fbc7b1de202805292fb945a189fb5d6a5a1fc6ae3b6ac1381",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "arch": "9.0.0",
+    "matplotlib": "3.10.9"
+  },
+  "n_oos": {
+    "daily": 1843,
+    "weekly": 376
+  },
+  "levels": [
+    0.01,
+    0.05
+  ],
+  "quantile_update": "none; fixed at each frequency's training cutoff",
+  "FHS": "Linear empirical quantiles of saved selected training z; no recentering, rescaling or resampling",
+  "VaR_convention": "loss VaR=-(forecast_mean+sqrt(forecast_variance)*innovation_quantile); no clipping",
+  "exceedance": "strict realized return < forecast lower-tail return quantile",
+  "Kupiec_UC": "all N binary hits, chi-square(1) asymptotic reference",
+  "Christoffersen_IND_CC": "conditional on first hit; N-1 transitions; chi-square(1)/chi-square(2)",
+  "CC_decomposition": "LR_CC=LR_UC_transition+LR_IND; full-N Kupiec statistic is reported separately",
+  "noncomputable_policy": "IND/CC are NC if no transitions, a predecessor state is absent or transition destinations have no variation; zero individual cells otherwise allowed and flagged",
+  "sparse_policy": "expected/observed hit or non-hit count<5; observed or fitted-iid expected transition cell<5. These are reporting heuristics, not calibration guarantees",
+  "optimization_calls": 0,
+  "simulation_calls": 0,
+  "model_selection_changed": false,
+  "original_data_opened": false,
+  "references": {
+    "arch parametric and filtered historical VaR": "https://arch.readthedocs.io/en/stable/univariate/univariate_volatility_forecasting.html#value-at-risk-forecasting",
+    "Kupiec (1995), FEDS 95-24": "https://fraser.stlouisfed.org/files/docs/publications/bog_feds/feds_1995-024.pdf",
+    "Christoffersen (1998), sections 3.1-3.3": "https://users.ssc.wisc.edu/~behansen/718/Christoffersen1998.pdf"
+  }
+}
