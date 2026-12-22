@@ -1466,3 +1466,27 @@ Associated commit: Calibrate Part II diagnostics by parametric bootstrap.
 - Student prompt (Italian, spelling lightly corrected; logging marker omitted): “Ok, allora forse sarebbe meglio mettere le bande di confidenza risultanti dal parametric bootstrap piuttosto che quelle da +/-1.96/radice di T? Già che le abbiamo calcolate mi sembrano più accurate, cosa ne pensi?”
 - AI response: recommended pointwise 95% model-based bootstrap reference bands for the ACF of standardized and squared standardized residuals, using empirical lag-specific 2.5%/97.5% quantiles from the existing simulated/refitted models. Explained that the bands account for refitting under the maintained fitted Student-t GARCH null but are not general heteroskedasticity-robust or simultaneous confidence bands.
 - AI inspected the GitHub bootstrap script and daily GJR-t replication CSV. Individual ACF ordinates are not archived in the diagnostic statistics; the script records seed entropy, simulated-return hashes and decimal refitted parameters, permitting proposed deterministic reconstruction of the same paths and filters without repeating optimization. Reconstruction and verification have not yet been performed. Suggested checking saved return hashes and diagnostic statistics, and retaining explicit reporting of the failed daily replication. Only these documentation entries are implemented in this commit; no new estimation, figures or paper edits.
+
+
+## 2026-12-22 — Prompt for implementing bootstrap ACF bands
+
+- Student prompt (Italian, spelling lightly corrected; logging marker clarified in the subsequent message “era ****”): “Ok, fai un prompt per implementare nel paper le bande di confidenza calcolate a partire dal bootstrap parametrico anziché dagli intervalli canonici.”
+- AI produced the following Codex prompt:
+
+> Replace the conventional ±1.96/√T reference bands in the Part II standardized residual ACF plots with 95% pointwise parametric bootstrap reference bands.
+>
+> - Use the existing bootstrap replications for the selected daily GJR-t and weekly AR(1)-GJR-t models.
+> - Reconstruct simulated returns and standardized residuals using the archived seeds and refitted parameters. Do not repeat parameter optimization.
+> - Verify reconstruction against the saved return hashes and diagnostic statistics.
+> - For each displayed lag, compute the empirical 2.5% and 97.5% quantiles of the bootstrap ACFs of standardized and squared standardized residuals.
+> - Account transparently for the failed daily replication (998 valid daily and 999 valid weekly replications).
+> - Replace the shaded areas in the existing figures, preserving their layout, scale and graphical style.
+> - Leave the Q-Q plots unchanged.
+>
+> Update the figure caption in `paper/main.tex` accordingly. Refer to the new bands as "95% pointwise parametric bootstrap reference bands with model re-estimation", not as simultaneous confidence bands or generally heteroskedasticity-robust bands.
+>
+> Preserve previous numerical results and model selection. Compile and inspect the paper, update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, and run relevant verification checks.
+>
+> Do not stage, commit or push until reviewed.
+
+- AI supplied implementation instructions only; the reconstruction, graphical edits and paper verification were not performed by this assistant. The present commit updates the cumulative logs only, as authorized by the student's clarified four-asterisk marker.
