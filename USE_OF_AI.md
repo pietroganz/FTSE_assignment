@@ -1209,3 +1209,24 @@ The student's original message ended with four asterisks, the agreed explicit au
 - Summarized the empirically motivated candidate set (six daily, nine weekly specifications, excluding the diagnostic PNP reference fits). Retained the previously recommended daily constant-mean GJR-t and weekly AR(1)-GJR-t. Daily GJR-t AIC/BIC=-19419.08/-19381.80; EGARCH-t is better on both by 24.82 but has infinite unconditional variance under its fitted law. Daily GJR-t improves AIC by 189.09 relative to Gaussian EGARCH, retains finite variance and implies an infinite fourth return moment at the fitted parameters. Weekly AR-GJR-t AIC/BIC=-2736.65/-2704.30, improving the constant-mean GJR-t by 7.35/2.73; residual ACF(1) changes -0.0822 to 0.0211. Weekly residual ARCH remains (lag-12 LM p=0.0199 and squared-residual LB p=0.0219). Its fitted-law second/fourth moments are finite, so the fourth-moment implication does not match the suggestive full-sample Hill evidence; neither empirical nor estimated-model moment conclusions are certain.
 - Reconstructed two graphical NIC overlays in the chat from the existing PNP point estimates, conditional HAC SEs, local counts and selected theoretical fixed-state GJR functions. Used the same previous-variance reference within each frequency, as actually implemented by Codex (baseline fitted training variance median); the horizontal axis is shock in sample innovation SD units. The plots contain nine unconnected PNP points, bars only where displayed by the saved outputs, and one continuous theoretical curve each. The daily central region broadly agrees, but the model is above the PNP estimate at -3 SD. Weekly central magnitudes are broadly similar but central curvature differs; both have positive negative-minus-positive contrasts for moderate shocks. Sparse outer points and conditional SE limitations prevent stronger conclusions. The original NIC MSE remains preserved and is not a primary criterion, as previously agreed.
 - This is AI interpretation and a graphical reconstruction of the existing results, not an independent rerun or verification of the econometric estimates. No new code, data, candidate models or numerical repository artifacts were produced. The recommendation to retain both selected models is AI advice, not a new student approval or proof of adequate specification.
+
+
+## 2026-12-22 — Student approval of final Part II model selection
+
+Associated commit: Record final student-approved Part II model selection.
+
+### Student prompts
+
+The preceding diagnostic question (lightly edited for spelling and grammar):
+
+> Perché sembra sempre che le curvature diminuiscano attorno a tre deviazioni standard negative? L'ho visto anche con altri dati.
+
+The subsequent explicit student decision and publication instruction (verbatim):
+
+> ok. Direi che abbiamo scelto i due modelli. Scrivilo su github ***
+
+### AI contribution and student decision
+
+- In the preceding discussion, ChatGPT considered possible explanations for the apparent flattening of the estimated news-response function in the negative tail, including a subquadratic response, sparse local observations, estimation sensitivity and the role of lagged volatility. These are hypotheses, not established mechanisms. No universal threshold at three standard deviations was inferred. The PNP reference already controls for lagged variance, and its spline specification and uncertainty remain limitations.
+- The student explicitly approved the two specifications previously recommended in the Part II synthesis: daily constant-mean GJR-GARCH(1,1) with standardized Student-t innovations; weekly AR(1)-GJR-GARCH(1,1) with standardized Student-t innovations. This is a student model-selection decision, not merely an AI recommendation.
+- ChatGPT inspected the current repository instructions and cumulative logs and recorded the approval in both documentation files. No further fitting, external research, numerical validation, holdout analysis or forecasting was performed in this interaction. No claim of independent student replication or full model adequacy is made. Prior unfavorable diagnostics and PNP results remain preserved.

@@ -205,3 +205,20 @@ Associated commit: Record supplementary ChatGPT methodological discussions. This
 Associated commit: Record Part II synthesis requested in ChatGPT.
 
 No new substantive analytical or implementation decision was made. The student requested a concise synthesis and graphical presentation of the existing results. The AI recommendation remains daily constant-mean GJR-t and weekly AR(1)-GJR-t, with the previously documented fit/moment trade-offs, weekly residual ARCH and PNP local shape discrepancies. The original NIC MSE is preserved as exploratory evidence, not a primary selection criterion. The PNP plots were reconstructed in the chat from existing outputs; no estimation, forecast, data, code or numerical result changed. See the accompanying USE_OF_AI.md entry for the request, sources and limitations. No new student approval of model adequacy is inferred.
+
+
+## 2026-12-22 — Student approval of final Part II model selection
+
+Associated commit: Record final student-approved Part II model selection.
+
+The student explicitly closes the model-selection stage and approves the following specifications for the remainder of the assignment:
+
+| Frequency | Final conditional mean | Final conditional variance | Innovation distribution |
+| --- | --- | --- | --- |
+| Daily | Constant | GJR-GARCH(1,1) | Standardized Student-t |
+| Weekly | AR(1) | GJR-GARCH(1,1) | Standardized Student-t |
+
+- **Daily rationale:** improved conditional density fit relative to the Gaussian candidates; asymmetric volatility response; fitted-law finite second and infinite fourth unconditional return moments, consistent with suggestive Part I tail evidence. EGARCH-t nevertheless has better AIC/BIC by 24.82 points and is not preferred because its fitted law implies infinite unconditional variance. PNP NIC central agreement is encouraging but the selected curve overstates the response at -3 innovation SD.
+- **Weekly rationale:** relative to constant-mean GJR-t, AR(1)-GJR-t improves AIC/BIC by 7.35/2.73 and reduces standardized-residual lag-one autocorrelation from -0.0822 to 0.0211. Remaining squared-residual dependence and ARCH-LM rejection (lag-12 p=0.0199), PNP curvature discrepancies and fitted-law finite fourth moment despite suggestive empirical tail evidence remain limitations.
+- **Scope:** no further candidate search is planned. The decision is a reasoned choice within the evaluated set, not a proof of correct specification. The original NIC MSE evidence is retained as exploratory analysis, and PNP tail points are interpreted cautiously given sparse local support. A possible subquadratic response in the negative tail is a hypothesis, not a new selected model or an established threshold.
+- This entry supersedes the earlier pending-review status for the model-selection decision only. Historical reports and metadata are preserved as records of their respective estimation stages. No numerical results, code or data are changed, and no holdout analysis or forecast is undertaken by this commit.
