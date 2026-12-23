@@ -56,18 +56,27 @@
 \rfoot{\small\thepage}
 \fancypagestyle{titlepage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\rfoot{\small\thepage}}
 
-% Page 1: contents, figures and tables side by side; the body is one column.
-% The lists show the short title of \caption[short title]{caption}.
-% \listpart{lof|lot} goes in the first figure or table of a part: a float that lands after the
-% next part heading is still listed under its own part.
-\newcommand{\listpart}[1]{\addtocontents{#1}{\protect\exhibitpart{Part \thesection}}}
-\newcommand{\exhibitpart}[1]{\par\addvspace{2pt}{\bfseries #1\par}\nobreak}
-\setlength{\cftfigindent}{5pt}
-\setlength{\cfttabindent}{5pt}
+% Page 1, two columns: contents and the code/AI box (left), figures and tables (right).
+% The body is one column. The list shows the short title of \caption[short title]{caption}.
+% Figures and tables share one list (tables are written to the .lof), grouped by the part that
+% defines them: \listpart opens every float, so one that lands after the next part heading is
+% still listed under its own part.
+\makeatletter
+\renewcommand*{\ext@table}{lof}
+\newcommand{\listpart}{\addtocontents{lof}{\protect\exhibitpart{Part \thesection}}}
+\newcommand*{\exhibit@last}{}
+\newcommand{\exhibitpart}[1]{\def\exhibit@now{#1}\ifx\exhibit@now\exhibit@last\else
+  \global\let\exhibit@last\exhibit@now
+  \par\addvspace{2pt}{\bfseries #1\par}\nobreak\fi}
+\makeatother
+\setlength{\cftfigindent}{8pt}
+\setlength{\cfttabindent}{8pt}
 \setlength{\cftbeforefigskip}{0pt}
 \setlength{\cftbeforetabskip}{0pt}
-\setlength{\cftfignumwidth}{14pt}
-\setlength{\cfttabnumwidth}{14pt}
+\renewcommand{\cftfigpresnum}{Figure~}
+\renewcommand{\cfttabpresnum}{Table~}
+\setlength{\cftfignumwidth}{48pt}
+\setlength{\cfttabnumwidth}{48pt}
 \renewcommand{\cftfigleader}{\cftdotfill{8}}
 \renewcommand{\cfttableader}{\cftdotfill{8}}
 \cftsetrmarg{14pt}
@@ -81,7 +90,6 @@
 \makeatletter
 \newcommand{\compacttoc}{\@starttoc{toc}}
 \newcommand{\compactlof}{\@starttoc{lof}}
-\newcommand{\compactlot}{\@starttoc{lot}}
 \makeatother
 
 % Page 1 box: a thin blue frame on white
@@ -93,7 +101,7 @@
 \newcommand{\refentry}[1]{\hypertarget{ref:#1}{}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newcommand{\repo}{https://github.com/pietroganz/FTSE_assignment}
-\newcommand{\chart}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\linewidth]{#2.pdf}\caption[#3]{#4}\end{figure}}
+\newcommand{\chart}[4]{\begin{figure}[!htb]\listpart\centering\includegraphics[width=#1\linewidth]{#2.pdf}\caption[#3]{#4}\end{figure}}
 
 \begin{document}
 \thispagestyle{titlepage}
@@ -105,30 +113,24 @@
   {\normalsize Pietro Ganzerli {\small(0001226495)} \qquad Pietro Menci {\small(0001233621)} \qquad Gianluca Tisci {\small(0001223282)}}
 \end{center}
 
+{\fontsize{9}{11.5}\selectfont\setlength{\parskip}{0pt}
+\noindent\begin{minipage}[t]{.5\linewidth}
+{\centering\small\bfseries Contents\par}
+\vspace{2pt}
+\compacttoc
+\vspace{4pt}
 \begin{databox}
-\footnotesize\setlength{\parskip}{1.5pt}
-{\small\bfseries Code and Use of AI}\par
+\fontsize{9}{10.8}\selectfont\setlength{\parskip}{1.5pt}\raggedright
+{\footnotesize\bfseries Code and Use of AI}\par
 \textbf{Code and data:} \url{https://github.com/pietroganz/FTSE_assignment} (Python; all work tracked in git).\par
 \textbf{Use of AI document:} \href{\repo/blob/main/paper/use_of_ai.pdf}{\mbox{\nolinkurl{use_of_ai.pdf}}}, submitted with this paper. Full record of prompts and checks: \href{\repo/blob/main/USE_OF_AI.md}{\mbox{\nolinkurl{USE_OF_AI.md}}}; reasons for our choices: \href{\repo/blob/main/DECISIONS.md}{\mbox{\nolinkurl{DECISIONS.md}}}.\par
 \textbf{How we used AI:} ChatGPT, Codex and Claude Code helped us discuss econometric choices, search for sources, write and run the Python code, draft and revise the \LaTeX\ paper, and keep the project logs.
 \end{databox}
-
-\vspace{4pt}
-{\fontsize{8.5}{11.9}\selectfont\setlength{\parskip}{0pt}
-\noindent\begin{minipage}[t]{.45\linewidth}
-{\centering\small\bfseries Contents\par}
-\vspace{2pt}
-\compacttoc
 \end{minipage}\hfill
-\begin{minipage}[t]{.255\linewidth}
-{\centering\small\bfseries Figures\par}
+\begin{minipage}[t]{.47\linewidth}
+{\centering\small\bfseries Figures and Tables\par}
 \vspace{2pt}
 \compactlof
-\end{minipage}\hfill
-\begin{minipage}[t]{.255\linewidth}
-{\centering\small\bfseries Tables\par}
-\vspace{2pt}
-\compactlot
 \end{minipage}\par}
 
 \assignmentpart{sec:part1}
@@ -141,16 +143,16 @@ r_t=p_t-p_{t-1},\qquad r(t,t+k)=\sum_{j=1}^{k}r_{t+j}=p_{t+k}-p_t.
 \end{equation}
 Here $t$ is the last trading session of the preceding week and $k$ counts the sessions in the current week. This convention accommodates holidays without imputing prices. We obtain 5,528 daily and 1,127 weekly returns.
 
-\begin{figure}[!htb]\listpart{lof}\centering\includegraphics[width=.55\linewidth]{figure_1_prices.pdf}\caption[Prices and log-prices]{Safran closing prices and log-prices.}
+\begin{figure}[!htb]\listpart \centering\includegraphics[width=.55\linewidth]{figure_1_prices.pdf}\caption[Closing prices and log-prices]{Safran closing prices and log-prices.}
 \end{figure}
 
-\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{figure_2_returns.pdf}\caption[Log-returns]{Log-returns in decimal units on a common scale.}
+\begin{figure}[!htb]\listpart \centering\includegraphics[width=.55\linewidth]{figure_2_returns.pdf}\caption[Daily and weekly log-returns]{Log-returns in decimal units on a common scale.}
 \end{figure}
 
 \subsection{Random walk hypothesis and order of integration}
 A random walk with drift, $p_t=p_{t-1}+\mu+\varepsilon_t$ with i.i.d. innovations, implies $I(1)$ log-prices. Dickey--Fuller (DF) and augmented DF (ADF) tests include an intercept; BIC selects one lagged difference for weekly log-prices and zero elsewhere. Non-rejection in levels alone cannot establish $I(1)$: testing $r_t=\Delta p_t$ assesses whether differencing once suffices. Table~\ref{tab:unit-roots} supports $I(1)$ log-prices and $I(0)$ returns at both frequencies, since the unit-root null is strongly rejected only for returns.
 
-\begin{table}[!htb]\listpart{lot}\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Unit-root tests]{Unit-root tests on log-prices and returns}\label{tab:unit-roots}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -167,7 +169,7 @@ DF and ADF, return & $-75.187$ & $<.001$ & $-37.169$ & $<.001$\\
 
 \subsection{Uncorrelatedness of returns}
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \vbox{\offinterlineskip
 \hbox{\includegraphics[width=.90\linewidth,trim=0 318bp 0 0,clip]{figure_3_autocorrelations.pdf}}
 \hbox{\includegraphics[width=.90\linewidth,trim=0 0 0 429bp,clip]{figure_3_autocorrelations.pdf}}}
@@ -176,8 +178,8 @@ DF and ADF, return & $-75.187$ & $<.001$ & $-37.169$ & $<.001$\\
 
 To assess uncorrelatedness, we test $H_0:\rho_r(1)=\cdots=\rho_r(12)=0$. The conventional Ljung--Box test may have an invalid asymptotic distribution when returns are uncorrelated but statistically dependent, as under conditional heteroskedasticity. We therefore use heteroskedasticity- and autocorrelation-consistent (HAC) inference to account for statistical dependence when testing for zero autocorrelation.
 
-\begin{table}[!htb]\centering
-\caption[Autocorrelation tests]{Joint tests of return autocorrelation through lag 12}\label{tab:return-autocorrelation}
+\begin{table}[!htb]\listpart \centering
+\caption[Return autocorrelation tests]{Joint tests of return autocorrelation through lag 12}\label{tab:return-autocorrelation}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -193,24 +195,24 @@ HAC Wald (12) & 7.742 & .805 & 15.854 & .198\\
 Table~\ref{tab:return-autocorrelation} shows that the conventional Ljung--Box test rejects at both frequencies, whereas the HAC Wald test fails to reject. The conclusion is unchanged when doubling the HAC bandwidth (with $p$-values of .871 and .251). Thus, there is no robust evidence of autocorrelation at the tested lags.
 \subsection{Volatility clustering and asymmetric responses}
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.70\linewidth,trim=0 0 0 145bp,clip]{figure_3_autocorrelations.pdf}
-\caption[Volatility clustering]{Sample autocorrelations of absolute and squared returns. Dashed lines mark $\pm1.96/\sqrt T$.}
+\caption[Autocorrelations of magnitudes]{Sample autocorrelations of absolute and squared returns. Dashed lines mark $\pm1.96/\sqrt T$.}
 \end{figure}
 
 The magnitudes of returns show persistent dependence. At lag one, the sample autocorrelation of $|r_t|$ is .255 daily and .326 weekly. For $r_t^2$ it is .262 and .505. Absolute returns are particularly useful for assessing volatility clustering because their autocorrelations require only a finite second moment of returns, whereas those of squared returns require a finite fourth moment. \citelink{engle1982}{Engle's (1982)} ARCH-LM statistic, from regressing squared demeaned returns on a constant and twelve own lags, equals 1568.340 daily and 357.742 weekly (both $p<.001$ under conventional calibration), indicating conditional heteroskedasticity.
 
 Unlike magnitude autocorrelations, which measure volatility persistence, the leverage effect is assessed through $\operatorname{Corr}(r_t,r_{t+k}^2)$ and $\operatorname{Corr}(r_t,|r_{t+k}|)$ for $k=1,\ldots,24$. These relate signed returns to future volatility proxies. Negative values indicate that lower returns tend to precede larger return magnitudes, consistent with stronger volatility responses to negative shocks.
 
-\begin{figure}[!htb]\centering\includegraphics[width=.60\linewidth]{figure_4_leverage.pdf}\caption[Leverage effect]{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}
+\begin{figure}[!htb]\listpart \centering\includegraphics[width=.60\linewidth]{figure_4_leverage.pdf}\caption[Leverage effect]{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}
 \end{figure}
 
 Most estimated cross-correlations are negative. At lead one, correlations with future absolute returns are $-.037$ daily and $-.147$ weekly, versus $-.032$ and $-.132$ for squares. None is statistically significant at 5\%. Several later leads cross the pointwise bands, which do not adjust for multiple comparisons. The evidence is therefore suggestive, not conclusive, of a leverage effect.
 \subsection{Marginal distributions and extreme losses}
 
-\chart{.75}{figure_5_distributions}{Densities, Q-Q plots}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
+\chart{.75}{figure_5_distributions}{Distributions and Q-Q plots}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Distribution of returns]{Distribution of log-returns by sampling frequency}\label{tab:return-distribution}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -225,7 +227,7 @@ Both distributions concentrate more mass near zero than the Gaussian benchmark a
 
 Under the Gaussian benchmark, $200\Phi(-4)\approx0.00633\%$ of standardized returns are expected to lie outside $[-4,4]$. In our sample, the corresponding percentages are 0.579\% for daily returns and 0.532\% for weekly returns, approximately 91 and 84 times the Gaussian benchmark, respectively.
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Largest daily losses]{Five largest daily losses and fitted Gaussian recurrence intervals}\label{tab:largest-losses}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -247,7 +249,7 @@ For losses $X=-r_t$ and gains $X=r_t$, assume $\Pr(X>x)\sim c x^{-\alpha}$ as $x
 \widehat\alpha(k)=\left[\frac1k\sum_{j=1}^k\log\frac{X_{(j)}}{X_{(k+1)}}\right]^{-1}.
 \]
 
-\begin{figure}[!htb]\centering\includegraphics[width=.64\linewidth]{figure_6_tails.pdf}\caption[Tails, Hill estimates]{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}
+\begin{figure}[!htb]\listpart \centering\includegraphics[width=.64\linewidth]{figure_6_tails.pdf}\caption[Tail survival and Hill estimates]{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}
 \end{figure}
 
 At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly. Only 11 weekly extremes enter each estimate, compared with 55 daily. The smaller index falls to 2.56 daily and 2.28 weekly at 5\%. Under the assumed tails, $E|r_t|^q$ exists for $q<\min(\alpha_L,\alpha_R)$ and diverges above it. The three thresholds suggest finite means and variances, an uncertain third absolute moment and an infinite fourth moment.
@@ -259,7 +261,7 @@ Estimation uses 3,685 daily and 751 weekly returns, corresponding to the first t
 
 Volatility clustering motivates the standard GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses in \hyperref[sec:part1]{Part~1} motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals of the Gaussian models motivate specifications with Student-$t$ innovations. We compare models using information criteria, residual diagnostics and their ability to reproduce the empirical properties documented in \hyperref[sec:part1]{Part~1}.
 
-\begin{table}[!htb]\listpart{lot}\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Information criteria]{Information criteria by model and sampling frequency}\label{tab:part2-ic}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -293,7 +295,7 @@ r_t &= c+\phi r_{t-1}+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\label{eq:
 \end{align}
 In equations~\eqref{eq:part2-mean}--\eqref{eq:part2-gjr}, $z_t$ is i.i.d. standardized Student-$t$, with zero mean, unit variance and $\nu$ degrees of freedom; daily $\phi=0$. Conditional likelihood estimates and robust standard errors are reported in decimal-return units in Table~\ref{tab:part2-parameters}. Positive asymmetry coefficients imply stronger responses to negative innovations. Persistence $\alpha+\beta+\gamma/2$ is .996 daily and .976 weekly.
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Parameter estimates]{Selected-model estimates, with robust standard errors in parentheses}\label{tab:part2-parameters}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
@@ -314,7 +316,7 @@ $\nu$ & 5.530 (.495) & 8.153 (2.250)\\
 We assess adequacy using Ljung--Box tests on standardized and squared standardized residuals, testing for remaining linear and volatility dependence, respectively. The joint Engle--Ng test assesses remaining sign and size bias. To account for parameter estimation under the fitted model, we calibrate the tests with 999 parametric-bootstrap replications and model re-estimation.
 % Existing vector panels are cropped only for presentation; no statistics are recomputed.
 
-\begin{figure}[!htb]\listpart{lof}\centering
+\begin{figure}[!htb]\listpart \centering
 \begin{minipage}{.92\linewidth}\centering
 \begin{minipage}[t]{.32\linewidth}\centering
 \vbox{\offinterlineskip
@@ -347,7 +349,7 @@ We assess adequacy using Ljung--Box tests on standardized and squared standardiz
 \caption[Residual diagnostics]{Diagnostics: daily above, weekly below; $z_t$/$z_t^2$ ACFs and Student-$t$ Q-Q plots. Shading: 95\% pointwise parametric bootstrap reference bands with model re-estimation (998/999 valid daily/weekly refits; one daily failure).}\label{fig:part2-diagnostics}
 \end{figure}
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Diagnostic $p$-values]{Diagnostic $p$-values: conventional / refitted bootstrap}\label{tab:part2-diagnostics}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -369,7 +371,7 @@ For daily returns, bootstrap calibration yields a borderline rejection of zero r
 \subsection{Replication of stylized facts}
 To assess whether the selected models reproduce the stylized facts of \hyperref[sec:part1]{Part I}, we simulate 500 paths per model, each of the same length as the corresponding estimation sample.
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Simulated stylized facts]{Training statistics and medians of 500 saved simulated paths}\label{tab:part2-stylized}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -389,7 +391,7 @@ Table~\ref{tab:part2-stylized} shows that the simulated series broadly reproduce
 
 These simulated finite-sample statistics must be distinguished from theoretical population moments. At the estimated parameters, both models imply finite unconditional variances. The daily model implies an infinite fourth moment, consistent with the suggestive tail-index evidence of \hyperref[sec:part1]{Part~1}, whereas the weekly model implies a finite fourth moment. A finite simulated sample kurtosis does not establish existence of the corresponding population moment.
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/daily_nic.pdf}\hfill
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/weekly_nic.pdf}
 \caption[News impact curves]{NICs: daily/weekly. Black: PNP; blue: model, with common variance within frequency. Bars: $\pm2$ conditional HAC standard errors, excluding first-stage estimation uncertainty; open points: $n<20$.}\label{fig:part2-nic}
@@ -404,9 +406,9 @@ z_t=\frac{r_t-m_t}{\sigma_t},\qquad m_t=c+\phi r_{t-1}.
 \label{eq:part2-extreme-z}
 \end{equation}
 
-\begin{table}[!htb]\captionsetup{hypcap=false,list=no}
+\begin{table}[!htb]\listpart \captionsetup{hypcap=false,list=no}
 \input{../results/part2/extreme_losses/table.tex}
-\addcontentsline{lot}{table}{\protect\numberline{\thetable}Extreme losses}
+\addcontentsline{lof}{table}{\protect\numberline{\thetable}Largest losses, standardized}
 \end{table}
 
 In equation~\eqref{eq:part2-extreme-z}, $m_t=c$ daily and $m_t=c+\phi r_{t-1}$ weekly, consistently with equation~\eqref{eq:part2-mean}. Conditional standardization reduces the magnitude of all ten extremes in Table~\ref{tab:part2-extreme-losses}. The largest daily loss, on 18 March 2020, decreases from 12.15 to 3.41 standard deviations, illustrating the importance of accounting for time-varying volatility.
@@ -421,7 +423,7 @@ Keeping parameters fixed, we update variances as returns arrive. One-step foreca
 \label{eq:part2-forecast}
 \end{equation}
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.88\linewidth]{part2/forecasts/daily_forecasts.pdf}
 \caption[Daily variance forecasts]{Daily variance forecasts: one step above, five steps below; gray: $r_t^2$, orange: forecast.}\label{fig:part2-forecasts-daily}
 \end{figure}
@@ -432,13 +434,13 @@ Figure~\ref{fig:part2-forecasts-daily}'s five-step forecast concerns the fifth f
 \label{eq:part2-weekly-rv}
 \end{equation}
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.88\linewidth]{part2/forecasts/weekly_comparison.pdf}
 \caption[Weekly variance forecasts]{Weekly realized variance (gray), common-origin aggregated daily forecasts (orange) and weekly forecasts (blue).}\label{fig:part2-forecasts-weekly}
 \end{figure}
 
-\begin{table}[!htb]\centering
-\caption[Forecast losses]{Out-of-sample variance forecast losses; lower is better}\label{tab:part2-forecasts-losses}
+\begin{table}[!htb]\listpart \centering
+\caption[Variance forecast losses]{Out-of-sample variance forecast losses; lower is better}\label{tab:part2-forecasts-losses}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -464,7 +466,7 @@ where $c_\alpha$ is a fitted standardized Student-$t$ quantile or an empirical t
 
 We assess VaR validity using Kupiec's unconditional coverage (UC) test and Christoffersen's independence (IND) and conditional coverage (CC) tests, which jointly assess the frequency and temporal dependence of exceedances.
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[VaR exceedances]{VaR exceedances and coverage $p$-values}\label{tab:part2-var}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
@@ -480,10 +482,10 @@ Weekly FHS & 5\% & 18.80 & 16 & 4.26 & .497 & .168 & .309\\
 \end{tabular*}
 \end{table}
 
-\begin{figure}[!htb]\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.495\linewidth]{part2/var/daily_var.pdf}\hfill
 \includegraphics[width=.495\linewidth]{part2/var/weekly_var.pdf}
-\caption[VaR and breaches]{VaR thresholds: daily left, weekly right; 1\% above, 5\% below. Gray: returns; orange: Student-$t$; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-var}
+\caption[VaR thresholds and breaches]{VaR thresholds: daily left, weekly right; 1\% above, 5\% below. Gray: returns; orange: Student-$t$; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-var}
 \end{figure}
 
 Figure~\ref{fig:part2-var} illustrates the VaR forecasts and their exceedances. Table~\ref{tab:part2-var} combines methods yielding identical exceedance sequences. Bold values indicate rejection at the 5\% significance level. Sparse expected transition counts, particularly for weekly VaR at 1\%, limit the reliability of asymptotic inference.
@@ -509,7 +511,7 @@ The estimated VaR contains two errors: one from the GARCH parameters $\widehat\t
 \subsection{Candidate bootstrap methods}
 In equation~\eqref{eq:part3-garch} the i.i.d. variables are the innovations, so we resample residuals. Ljung--Box tests with 20 lags find no evidence of autocorrelation in $\widehat z_t$ ($p=.685$) or $\widehat z_t^2$ ($p=.952$). They do not detect a remaining leverage effect, which we discuss under the limitations. Table~\ref{tab:part3-candidates} summarizes the methods we considered with the help of AI.
 
-\begin{table}[!htb]\listpart{lot}\centering
+\begin{table}[!htb]\listpart \centering
 \caption[Bootstrap methods]{Bootstrap methods considered}\label{tab:part3-candidates}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
@@ -547,7 +549,7 @@ Reversed tails requires the estimation error to have a symmetric distribution in
 \subsection{Application to daily returns}
 We apply the algorithm to all 5,528 daily returns, with $B=9{,}999$ bootstrap replications. The forecast is for the first trading day after 18 December 2026. The estimated parameters are $\widehat\omega=.0482$ (in squared percentage points), $\widehat\alpha=.0692$ and $\widehat\beta=.9206$. They give a volatility forecast of $\widehat\sigma_{n+1}=1.957\%$. Multiplying it by the residual quantiles, $-2.583$ at 1\% and $-1.532$ at 5\%, and changing the sign gives the VaR in Table~\ref{tab:part3-var}.
 
-\begin{table}[!htb]\centering
+\begin{table}[!htb]\listpart \centering
 \caption[VaR confidence intervals]{One-step VaR (\% log-return) and 95\% bootstrap confidence intervals}\label{tab:part3-var}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
@@ -568,9 +570,9 @@ Subsample & [2.38, 5.48] & [1.91, 3.32]\\
 
 \emph{Precision.} The 1\% VaR is less precise than the 5\% VaR: its interval is 16\% as long as the estimate, against 10\%. The reason is that few observations fall so far in the tail. Figure~\ref{fig:part3-bootstrap} shows that the bootstrap values also have a longer right tail, so the reversed-tails interval extends further above the estimate than below it. The basic interval does the opposite.
 
-\begin{figure}[!htb]\listpart{lof}\centering
+\begin{figure}[!htb]\listpart \centering
 \includegraphics[width=.72\linewidth]{part3/bootstrap_var_interval.pdf}
-\caption[Bootstrap distribution]{Bootstrap distribution of the VaR. Blue: central 95\%; dashed: Gaussian innovations.}\label{fig:part3-bootstrap}
+\caption[Bootstrap distribution of the VaR]{Bootstrap distribution of the VaR. Blue: central 95\%; dashed: Gaussian innovations.}\label{fig:part3-bootstrap}
 \end{figure}
 
 \emph{Comparison with Gaussian innovations.} With the same volatility, Gaussian quantiles would give a VaR of 4.55\% at 1\% and 3.22\% at 5\%. Both lie outside our intervals. Assuming Gaussian innovations would therefore understate the 1\% VaR and overstate the 5\% VaR. At equal variance, heavy tails mean more very large losses but fewer moderate ones, so the 5\% quantile is closer to zero. This agrees with the heavy tails found in \hyperref[sec:part1]{Part~1} and with the Student-$t$ innovations of \hyperref[sec:part2]{Part~2}, whose 1\% quantile ($-2.584$) is almost equal to our empirical one.
@@ -590,8 +592,8 @@ This may concern our data. The fourth moment of $z_t$ exists only if its tail in
 
 To see what happens in practice, we simulate returns for which the true VaR is known. For each of six innovation distributions, we generate 400 samples of 5,528 returns, with parameters close to our estimates, and count how often the interval contains the true VaR.
 
-\begin{table}[!htb]\centering
-\caption[Simulated coverage]{Simulated 95\% intervals for the 1\% VaR}\label{tab:part3-coverage}
+\begin{table}[!htb]\listpart \centering
+\caption[Simulated coverage of the intervals]{Simulated 95\% intervals for the 1\% VaR}\label{tab:part3-coverage}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule

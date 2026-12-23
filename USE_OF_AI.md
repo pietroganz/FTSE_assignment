@@ -2217,3 +2217,12 @@ Associated commit: Add list of tables on page 1. Tool: Claude Code (Anthropic).
 - AI contribution: the third column and the short table titles; it chose three columns because one shared list would have pushed the text down.
 - AI error corrected: in the previous commit Figure 7 was listed under the wrong part.
 - Checks by the AI: 15 pages; the text on page 1 does not start lower than before; the text of pages 2–15 is identical; all internal links resolve.
+
+## 2026-12-23 — Paper: page-1 layout with Claude Code
+
+Associated commit: Merge figure and table lists, move box under contents. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "No, put both figures and tables in one column; if needed, save space by rearranging figures and tables in the PDF. Then I will move the block on the code and use of AI under the index."
+- Student contribution: rejected the AI's three-column layout and chose the new one.
+- AI contribution: merged the two lists and placed the box below the contents, in the left column.
+- Checks by the AI: 15 pages; the text of pages 2–15 is identical; wording and numbers unchanged; all internal links resolve.

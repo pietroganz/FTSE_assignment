@@ -511,3 +511,7 @@ Associated commit: Add list of figures beside the contents. On page 1 the conten
 ## 2026-12-23 — Paper: tables added to the page-1 lists
 
 Associated commit: Add list of tables on page 1. Contents, figures and tables now sit in three columns, in 8.5pt type (the body stays at 12pt, in one column), with short titles used only in the lists. The block takes no more vertical space than before, and pages 2–15 are unchanged. Correction: Figure 7 was listed under Part 2 because it lands after that heading; exhibits are now grouped by the part that defines them. No new analytical or methodological decision.
+
+## 2026-12-23 — Paper: one list of figures and tables, box under the contents
+
+Associated commit: Merge figure and table lists, move box under contents. At the student's request, page 1 has two columns instead of three: contents on the left with the code and AI box below them, and one list of figures and tables, grouped by part, on the right (9pt type; the body stays at 12pt in one column). The body text starts about 32pt lower on page 1 but still fits there, so pages 2–15 are unchanged and no exhibit had to be moved. No new analytical or methodological decision.
