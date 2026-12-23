@@ -27,7 +27,7 @@
   "optimization_calls": 0,
   "simulation_calls": 0,
   "paper_render_verification_pending": false,
-  "paper_verification_record": "paper/part2_forecasts_verification.json",
+  "paper_verification_record": "paper/verification/part2_forecasts_verification.json",
   "exactly_two_PDF_PNG_figures_verified": true,
   "final_new_PDFs_visually_inspected": true,
   "script_sha256": "1bca88a933fb6ae7b63609b9bb11f1b184af7803dec4eb859da0944b67839fc3",

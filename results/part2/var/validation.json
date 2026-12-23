@@ -23,7 +23,7 @@
   "paper_verification_pending": false,
   "script_sha256": "d0f313c17eb8e86fbc7b1de202805292fb945a189fb5d6a5a1fc6ae3b6ac1381",
   "test_source_sha256": "419405f64c69d20e7cfb5888adc21846457ef0982aaf91e6a510da29b62c3810",
-  "paper_verification_record": "paper/part2_five_pages_verification.json",
+  "paper_verification_record": "paper/verification/part2_five_pages_verification.json",
   "exactly_two_PDF_PNG_figures_verified": true,
   "final_new_PDFs_visually_inspected": true,
   "editorial_revision": {

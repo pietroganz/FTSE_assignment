@@ -16,3 +16,15 @@ __pycache__/
 .Rhistory
 .RData
 .Ruserdata/
+
+# LaTeX build files (recreated by latexmk)
+paper/.aux/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz

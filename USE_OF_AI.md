@@ -1,5 +1,7 @@
 # Use of AI log
 
+Entries are in date order. Jump to: [Data and Part 1](#2026-12-21---obtain-safran-daily-prices-and-construct-weekly-returns) · [Part 2: models](#2026-12-21--part-ii-preliminary-garch-model-evaluation-strategy) · [Part 2: paper, forecasts and VaR](#2026-12-22--review-draft-part-ii-of-the-latex-paper) · [Part 3](#2026-12-23--part-3-bootstrap-var-interval-with-claude-code) · [Layout and repository](#2026-12-23--paper-new-latex-style-with-claude-code)
+
 ## 2026-12-21 — Establish assignment documentation workflow
 
 ### Relevant user prompts
@@ -2341,3 +2343,11 @@ Associated commit: Merge remaining PART-2 work into main. Tool: Claude Code (Ant
 - Student prompts (verbatim): "ok wait everything is pushed in origin we have the final pdf?"; "yes, then reorganize better the repo if necessary so that is better to read and navigate".
 - AI contribution: found that four PART-2 commits were missing from `main`, merged them after the student's approval, and resolved the conflicts in `README.md` and the two logs.
 - Checks by the AI: all 97 unit tests pass; no log entry of either branch was lost. The bootstrap itself was not rerun.
+
+## 2026-12-23 — Repository reorganization with Claude Code
+
+Associated commit: Reorganize the repository for readers. Tool: Claude Code (Anthropic).
+
+- Student prompt (verbatim): "yes, then reorganize better the repo if necessary so that is better to read and navigate".
+- AI contribution: proposed and made the changes listed in `DECISIONS.md`: new README, `docs/replication.md`, build files untracked, check records in `paper/verification/`, links at the top of the logs.
+- Checks by the AI: unit tests pass; the paper builds from a fresh clone; README links and script names exist; `part2_bootstrap_acf_bands.py` runs in a separate copy and reproduces its bands. The long simulations were not rerun.

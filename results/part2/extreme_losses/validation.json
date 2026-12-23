@@ -29,5 +29,5 @@
   "test_source_sha256": "d79568fc3bc68718c9b592c8873543f567a195f9fce41a81eba1e5ab71073835",
   "paper_verification_pending": false,
   "subsequent_script_change_only_adds_full_sample_caption": true,
-  "paper_verification_record": "paper/part2_extreme_losses_verification.json"
+  "paper_verification_record": "paper/verification/part2_extreme_losses_verification.json"
 }

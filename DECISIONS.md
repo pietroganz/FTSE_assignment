@@ -1,5 +1,7 @@
 # Decisions log
 
+Entries are in date order. Jump to: [Data and Part 1](#2026-12-21---obtain-safran-daily-prices-and-construct-weekly-returns) · [Part 2: models](#2026-12-21--part-ii-document-preliminary-model-evaluation-discussion) · [Part 2: paper, forecasts and VaR](#2026-12-22--review-draft-append-part-ii-to-the-paper) · [Part 3](#2026-12-23--part-3-bootstrap-confidence-interval-for-the-one-step-var) · [Layout and repository](#2026-12-23--paper-new-latex-style)
+
 ## 2026-12-21 — Establish assignment documentation workflow
 
 - Maintain cumulative, dated records of project decisions in this file and AI use in `USE_OF_AI.md`, updated together before each commit. This supports deliverables (i) and (ii) in `take_home_assignment_2026-27.pdf`.
@@ -569,3 +571,14 @@ Associated commit: Merge figure and table lists, move box under contents. At the
 ## 2026-12-23 — Merge the remaining PART-2 commits into main
 
 Associated commit: Merge remaining PART-2 work into main. Four commits of 22 December (`c1dbd44`, `1845006`, `dbaf614`, `8b3e726`) were only on `PART-2`. They hold the parametric-bootstrap code, test and results behind Table 7, which the ACF bands of Figure 8 also need, and the log entries approving the final Part II models. Both logs keep every entry of both branches; the PART-2 entries are placed in date order. No new analytical decision; the paper is unchanged.
+
+## 2026-12-23 — Repository: easier to read and navigate
+
+Associated commit: Reorganize the repository for readers.
+
+- **README:** now a one-page guide with the main documents, the folders, a map from each table and figure to its script and results, and the order of the scripts. The previous 300-line text is kept in `docs/replication.md`, with sections in the order of the analysis.
+- **`paper/`:** LaTeX build files are no longer tracked (they are recreated at each build), and the nine JSON check records move to `paper/verification/`. Older log entries still give their previous paths.
+- **Logs:** a line of links at the top; no entry changed.
+- **Not moved:** data, scripts, results, figures and tests. Saved manifests record their paths and hashes, so moving them would break the replication checks.
+- No new analytical decision; data, code, estimates, figures and both PDFs are unchanged.
+- **Limitation:** `part2_bootstrap_acf_bands.py` reads the bootstrap archive from the Git history, so it does not run from a ZIP copy.

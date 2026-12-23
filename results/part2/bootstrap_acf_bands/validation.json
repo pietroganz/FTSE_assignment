@@ -84,6 +84,6 @@
   "original_numerical_results_and_selection_unchanged": true,
   "band_coverage": "pointwise fitted-model parametric bootstrap reference, not simultaneous or arbitrary-misspecification robust",
   "paper_verification_pending": false,
-  "paper_verification_record": "paper/bootstrap_acf_verification.json",
+  "paper_verification_record": "paper/verification/bootstrap_acf_verification.json",
   "updated_figure_PDFs_visually_inspected": true
 }
