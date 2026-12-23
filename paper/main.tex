@@ -1,27 +1,109 @@
 \documentclass[a4paper,12pt]{article}
-\usepackage[margin=20mm,footskip=13mm]{geometry}
-\usepackage{amsmath,array,graphicx,booktabs,caption}
+% Style: the format of our Machine Learning for Economists paper (Palatino, running header,
+% dark-blue hyperlinks, framed box on page 1), always in one column. Limits set by the
+% assignment: A4, 12pt, at most 15 pages. Build: cd paper && latexmk -pdf main.tex
+\usepackage[left=16mm,right=16mm,top=18mm,bottom=20mm,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}       % Palatino text + PazoMath
+\usepackage{amsmath,array,graphicx,booktabs}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \graphicspath{{../figures/}}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{1pt}
-\setlength{\emergencystretch}{1em}
-\newcommand{\chart}[3]{\begin{center}\includegraphics[width=#1\linewidth]{#2.pdf}\captionof{figure}{#3}\end{center}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\headheight}{15pt}
+
+% Exhibits are floats: text fills the page around them, so no page is left half empty
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\captionsetup[table]{position=above}
+
+% Hyperlinks: dark blue for references, citations and URLs
+\definecolor{darkblue}{rgb}{0.0,0.0,0.55}
+\hypersetup{colorlinks=true,linkcolor=darkblue,urlcolor=darkblue,citecolor=darkblue,
+  pdftitle={Take-Home Assignment: Financial and Time Series Econometrics},
+  pdfauthor={Pietro Ganzerli, Pietro Menci, Gianluca Tisci}}
+
+% Headings: centred parts, numbered bold subsections
+\titleformat{\section}{\normalfont\Large\bfseries\centering}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex minus .3ex}{0.8ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .8ex minus .2ex}{0.5ex plus .2ex}
+% \assignmentpart{label}: heading "Part N", numbered so that subsections print as N.1, N.2, ...
+\newcommand{\assignmentpart}[1]{\refstepcounter{section}\label{#1}%
+  \section*{Part \thesection}\addcontentsline{toc}{section}{Part \thesection}}
+
+% Running header, as in the earlier paper; none on page 1
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\small Financial and Time Series Econometrics}
+\chead{\small LM(EC)$^2$}
+\rhead{\small Ganzerli, Menci, Tisci}
+\rfoot{\small\thepage}
+\fancypagestyle{titlepage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\rfoot{\small\thepage}}
+
+% Compact contents list
+\setcounter{tocdepth}{2}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftsubsecindent}{1em}
+\setlength{\cftsubsecnumwidth}{2em}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftsubsecleader}{\cftdotfill{8}}
+\makeatletter
+\newcommand{\compacttoc}{\@starttoc{toc}}
+\makeatother
+
+% Page 1 box: a thin blue frame on white
+\newtcolorbox{databox}{colback=white,colframe=darkblue,boxrule=0.5pt,sharp corners,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=4pt,after skip=6pt}
+
+% \citelink{key}{text}: link to the entry \refentry{key} of the reference list
+\newcommand{\citelink}[2]{\hyperlink{ref:#1}{#2}}
+\newcommand{\refentry}[1]{\hypertarget{ref:#1}{}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\repo}{https://github.com/pietroganz/FTSE_assignment}
+\newcommand{\chart}[3]{\begin{figure}[!htb]\centering\includegraphics[width=#1\linewidth]{#2.pdf}\caption{#3}\end{figure}}
+
 \begin{document}
+\thispagestyle{titlepage}
+\vspace*{-26pt}
 \begin{center}
-{\small Universit\`a di Bologna \quad Financial and Time Series Econometrics \quad 2026--27}\\[12pt]
-{\LARGE\bfseries Take-Home Assignment}\\[10pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
-Pietro Ganzerli & Pietro Menci & Gianluca Tisci\\
-\small 0001226495 & \small 0001233621 & \small 0001223282
-\end{tabular*}
+  {\small University of Bologna --- MSc in Economics and Econometrics --- A.Y.\ 2026/2027}\\[12pt]
+  {\LARGE\textbf{Take-Home Assignment}}\\[6pt]
+  {\Large Financial and Time Series Econometrics}\\[10pt]
+  {\normalsize Pietro Ganzerli {\small(0001226495)} \qquad Pietro Menci {\small(0001233621)} \qquad Gianluca Tisci {\small(0001223282)}}
 \end{center}
 
-\begin{center}
-\section*{Part 1}
-\end{center}
+\begin{databox}
+\footnotesize\setlength{\parskip}{1.5pt}
+{\small\bfseries Code and Use of AI}\par
+\textbf{Code and data:} \url{https://github.com/pietroganz/FTSE_assignment} (Python; all work tracked in git).\par
+\textbf{Use of AI document:} \href{\repo/blob/main/paper/use_of_ai.pdf}{\mbox{\nolinkurl{use_of_ai.pdf}}}, submitted with this paper. Full record of prompts and checks: \href{\repo/blob/main/USE_OF_AI.md}{\mbox{\nolinkurl{USE_OF_AI.md}}}; reasons for our choices: \href{\repo/blob/main/DECISIONS.md}{\mbox{\nolinkurl{DECISIONS.md}}}.\par
+\textbf{How we used AI:} ChatGPT, Codex and Claude Code helped us discuss econometric choices, search for sources, write and run the Python code, draft and revise the \LaTeX\ paper, and keep the project logs.
+\end{databox}
 
-\subsection*{Data and return construction}
+\vspace{4pt}
+{\footnotesize\setlength{\parskip}{0pt}
+{\centering\small\bfseries Contents\par}
+\vspace{2pt}
+\compacttoc\par}
+
+\assignmentpart{sec:part1}
+\subsection{Data and return construction}
 We obtained daily closing prices for Safran SA (SAF.PA, Euronext Paris) from Yahoo Finance. The sample starts on 11 May 2005 and ends on 18 December 2026. The resulting series contains 5,529 closing prices $P_t$ in euros.
 
 Writing $p_t=\log P_t$, we compute daily log-returns and aggregate them over non-overlapping calendar weeks,
@@ -29,14 +111,18 @@ Writing $p_t=\log P_t$, we compute daily log-returns and aggregate them over non
 r_t=p_t-p_{t-1},\qquad r(t,t+k)=\sum_{j=1}^{k}r_{t+j}=p_{t+k}-p_t.
 \end{equation}
 Here $t$ is the last trading session of the preceding week and $k$ counts the sessions in the current week. This convention accommodates holidays without imputing prices. We obtain 5,528 daily and 1,127 weekly returns.
-\par\begingroup\centering\includegraphics[width=.57\linewidth]{figure_1_prices.pdf}\captionof{figure}{Safran closing prices and log-prices.}\par\endgroup\vspace{10pt}
-\par\begingroup\centering\includegraphics[width=.57\linewidth]{figure_2_returns.pdf}\captionof{figure}{Log-returns in decimal units on a common scale.}\par\endgroup
-\newpage
-\subsection*{Random walk hypothesis and order of integration}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{figure_1_prices.pdf}\caption{Safran closing prices and log-prices.}
+\end{figure}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.55\linewidth]{figure_2_returns.pdf}\caption{Log-returns in decimal units on a common scale.}
+\end{figure}
+
+\subsection{Random walk hypothesis and order of integration}
 A random walk with drift, $p_t=p_{t-1}+\mu+\varepsilon_t$ with i.i.d. innovations, implies $I(1)$ log-prices. Dickey--Fuller (DF) and augmented DF (ADF) tests include an intercept; BIC selects one lagged difference for weekly log-prices and zero elsewhere. Non-rejection in levels alone cannot establish $I(1)$: testing $r_t=\Delta p_t$ assesses whether differencing once suffices. Table~\ref{tab:unit-roots} supports $I(1)$ log-prices and $I(0)$ returns at both frequencies, since the unit-root null is strongly rejected only for returns.
 
-\par\vspace{10pt}\begingroup\centering
-\captionof{table}{Unit-root tests on log-prices and returns}\label{tab:unit-roots}
+\begin{table}[!htb]\centering
+\caption{Unit-root tests on log-prices and returns}\label{tab:unit-roots}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -48,17 +134,21 @@ ADF, log-price & $-0.372$ & .915 & $-0.221$ & .936\\
 DF and ADF, return & $-75.187$ & $<.001$ & $-37.169$ & $<.001$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{10pt}
-\subsection*{Uncorrelatedness of returns}
-\par\begingroup\centering
+\end{table}
+
+\subsection{Uncorrelatedness of returns}
+
+\begin{figure}[!htb]\centering
 \vbox{\offinterlineskip
-\hbox{\includegraphics[width=.92\linewidth,trim=0 318bp 0 0,clip]{figure_3_autocorrelations.pdf}}
-\hbox{\includegraphics[width=.92\linewidth,trim=0 0 0 429bp,clip]{figure_3_autocorrelations.pdf}}}
-\captionof{figure}{Sample ACFs of returns. Dashed lines: $\pm1.96/\sqrt T$; solid orange lines: pointwise 95\% HAC null bands based on lag-product scores.}\label{fig:raw-acf}
-\par\endgroup\vspace{10pt}
+\hbox{\includegraphics[width=.90\linewidth,trim=0 318bp 0 0,clip]{figure_3_autocorrelations.pdf}}
+\hbox{\includegraphics[width=.90\linewidth,trim=0 0 0 429bp,clip]{figure_3_autocorrelations.pdf}}}
+\caption{Sample ACFs of returns. Dashed lines: $\pm1.96/\sqrt T$; solid orange lines: pointwise 95\% HAC null bands based on lag-product scores.}\label{fig:raw-acf}
+\end{figure}
+
 To assess uncorrelatedness, we test $H_0:\rho_r(1)=\cdots=\rho_r(12)=0$. The conventional Ljung--Box test may have an invalid asymptotic distribution when returns are uncorrelated but statistically dependent, as under conditional heteroskedasticity. We therefore use heteroskedasticity- and autocorrelation-consistent (HAC) inference to account for statistical dependence when testing for zero autocorrelation.
-\par\vspace{10pt}\begingroup\centering
-\captionof{table}{Joint tests of return autocorrelation through lag 12}\label{tab:return-autocorrelation}
+
+\begin{table}[!htb]\centering
+\caption{Joint tests of return autocorrelation through lag 12}\label{tab:return-autocorrelation}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -69,24 +159,30 @@ Ljung--Box $Q(12)$ & 47.955 & $<.001$ & 41.484 & $<.001$\\
 HAC Wald (12) & 7.742 & .805 & 15.854 & .198\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{10pt}
+\end{table}
+
 Table~\ref{tab:return-autocorrelation} shows that the conventional Ljung--Box test rejects at both frequencies, whereas the HAC Wald test fails to reject. The conclusion is unchanged when doubling the HAC bandwidth (with $p$-values of .871 and .251). Thus, there is no robust evidence of autocorrelation at the tested lags.
-\newpage
-\subsection*{Volatility clustering and asymmetric responses}
-\par\begingroup\centering
-\includegraphics[width=.72\linewidth,trim=0 0 0 145bp,clip]{figure_3_autocorrelations.pdf}
-\captionof{figure}{Sample autocorrelations of absolute and squared returns. Dashed lines mark $\pm1.96/\sqrt T$.}
-\par\endgroup\vspace{10pt}
-The magnitudes of returns show persistent dependence. At lag one, the sample autocorrelation of $|r_t|$ is .255 daily and .326 weekly. For $r_t^2$ it is .262 and .505. Absolute returns are particularly useful for assessing volatility clustering because their autocorrelations require only a finite second moment of returns, whereas those of squared returns require a finite fourth moment. Engle's (1982) ARCH-LM statistic, from regressing squared demeaned returns on a constant and twelve own lags, equals 1568.340 daily and 357.742 weekly (both $p<.001$ under conventional calibration), indicating conditional heteroskedasticity.
+\subsection{Volatility clustering and asymmetric responses}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.70\linewidth,trim=0 0 0 145bp,clip]{figure_3_autocorrelations.pdf}
+\caption{Sample autocorrelations of absolute and squared returns. Dashed lines mark $\pm1.96/\sqrt T$.}
+\end{figure}
+
+The magnitudes of returns show persistent dependence. At lag one, the sample autocorrelation of $|r_t|$ is .255 daily and .326 weekly. For $r_t^2$ it is .262 and .505. Absolute returns are particularly useful for assessing volatility clustering because their autocorrelations require only a finite second moment of returns, whereas those of squared returns require a finite fourth moment. \citelink{engle1982}{Engle's (1982)} ARCH-LM statistic, from regressing squared demeaned returns on a constant and twelve own lags, equals 1568.340 daily and 357.742 weekly (both $p<.001$ under conventional calibration), indicating conditional heteroskedasticity.
 
 Unlike magnitude autocorrelations, which measure volatility persistence, the leverage effect is assessed through $\operatorname{Corr}(r_t,r_{t+k}^2)$ and $\operatorname{Corr}(r_t,|r_{t+k}|)$ for $k=1,\ldots,24$. These relate signed returns to future volatility proxies. Negative values indicate that lower returns tend to precede larger return magnitudes, consistent with stronger volatility responses to negative shocks.
-\par\vspace{10pt}\begingroup\centering\includegraphics[width=.61\linewidth]{figure_4_leverage.pdf}\captionof{figure}{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}\par\endgroup\vspace{10pt}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.60\linewidth]{figure_4_leverage.pdf}\caption{Correlation of current returns with future squared and absolute returns. Dashed lines show pointwise 95\% HAC null bands. Positive leads measure future trading days or weeks.}
+\end{figure}
+
 Most estimated cross-correlations are negative. At lead one, correlations with future absolute returns are $-.037$ daily and $-.147$ weekly, versus $-.032$ and $-.132$ for squares. None is statistically significant at 5\%. Several later leads cross the pointwise bands, which do not adjust for multiple comparisons. The evidence is therefore suggestive, not conclusive, of a leverage effect.
-\newpage
-\subsection*{Marginal distributions and extreme losses}
-\chart{.83}{figure_5_distributions}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
-\begin{center}
-\captionof{table}{Distribution of log-returns by sampling frequency}\label{tab:return-distribution}
+\subsection{Marginal distributions and extreme losses}
+
+\chart{.75}{figure_5_distributions}{Unconditionally standardized returns $\tilde r_t=(r_t-\bar r)/s_r$. Histograms and Gaussian kernel estimates are compared with the standard normal density. The lower panels compare sample and theoretical quantiles.}
+
+\begin{table}[!htb]\centering
+\caption{Distribution of log-returns by sampling frequency}\label{tab:return-distribution}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
@@ -94,12 +190,14 @@ Frequency & Mean (\%) & SD (\%) & Skewness & Kurtosis & Jarque--Bera\\\midrule
 Daily & .061 & 2.142 & $-.437$ & 15.398 & 35,581.09\\
 Weekly & .298 & 4.712 & $-.739$ & 10.134 & 2,492.40\\\bottomrule
 \end{tabular*}
-\end{center}
+\end{table}
+
 Both distributions concentrate more mass near zero than the Gaussian benchmark and depart sharply from it in the tails. The conventional Jarque--Bera statistic gives nominal $p$-values below .001 at both frequencies. The distributional plots corroborate the departures from Gaussianity.
 
 Under the Gaussian benchmark, $200\Phi(-4)\approx0.00633\%$ of standardized returns are expected to lie outside $[-4,4]$. In our sample, the corresponding percentages are 0.579\% for daily returns and 0.532\% for weekly returns, approximately 91 and 84 times the Gaussian benchmark, respectively.
-\par\vspace{10pt}\begingroup\centering
-\captionof{table}{Five largest daily losses and fitted Gaussian recurrence intervals}\label{tab:largest-losses}
+
+\begin{table}[!htb]\centering
+\caption{Five largest daily losses and fitted Gaussian recurrence intervals}\label{tab:largest-losses}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
@@ -110,26 +208,30 @@ Date & $r_t$ & Loss (\%) & $\tilde r_t$ & $\Phi(\tilde r_t)$ & Interval (days)\\
 31 Jul 2008 & $-.17171$ & 15.78 & $-8.04$ & $4.31\times10^{-16}$ & $2.32\times10^{15}$\\
 23 Mar 2020 & $-.14893$ & 13.84 & $-6.98$ & $1.46\times10^{-12}$ & $6.85\times10^{11}$\\\bottomrule
 \end{tabular*}
-\par\endgroup\vspace{10pt}
+\end{table}
+
 Table~\ref{tab:largest-losses} ranks the five most negative daily log-returns and reports simple percentage losses, $100(1-e^{r_t})$. Standardizing returns as $\tilde r_t=(r_t-\bar r)/s_r$ measures their distance from the mean in standard deviations. The standard normal CDF $\Phi(\tilde r_t)$ gives the probability of a loss at least as large under the fitted Gaussian model; $1/\Phi(\tilde r_t)$ is the expected waiting time in trading days under independent draws.
 
-\subsection*{Tail indices and existence of moments}
-For losses $X=-r_t$ and gains $X=r_t$, assume $\Pr(X>x)\sim c x^{-\alpha}$ as $x\to\infty$. With positive magnitudes ordered from largest to smallest, Hill's (1975) estimator is
+\subsection{Tail indices and existence of moments}
+For losses $X=-r_t$ and gains $X=r_t$, assume $\Pr(X>x)\sim c x^{-\alpha}$ as $x\to\infty$. With positive magnitudes ordered from largest to smallest, \citelink{hill1975}{Hill's (1975)} estimator is
 \[
 \widehat\alpha(k)=\left[\frac1k\sum_{j=1}^k\log\frac{X_{(j)}}{X_{(k+1)}}\right]^{-1}.
 \]
-\par\vspace{10pt}\begingroup\centering\includegraphics[width=.64\linewidth]{figure_6_tails.pdf}\captionof{figure}{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}\par\endgroup\vspace{10pt}
+
+\begin{figure}[!htb]\centering\includegraphics[width=.64\linewidth]{figure_6_tails.pdf}\caption{Empirical log survival and Hill estimates. Dashed fits use the largest 1\% of the full sample per tail. Dots mark 1\%, 2.5\% and 5\% thresholds.}
+\end{figure}
+
 At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly. Only 11 weekly extremes enter each estimate, compared with 55 daily. The smaller index falls to 2.56 daily and 2.28 weekly at 5\%. Under the assumed tails, $E|r_t|^q$ exists for $q<\min(\alpha_L,\alpha_R)$ and diverges above it. The three thresholds suggest finite means and variances, an uncertain third absolute moment and an infinite fourth moment.
 
 
-\clearpage
-\begin{center}\section*{Part 2}\end{center}
-\subsection*{Candidate specifications and model selection}
+\assignmentpart{sec:part2}
+\subsection{Candidate specifications and model selection}
 Estimation uses 3,685 daily and 751 weekly returns, corresponding to the first two-thirds of each sample (ending on 9 and 4 October 2019, respectively).
 
-Volatility clustering motivates the standard GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses in Part~1 motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals of the Gaussian models motivate specifications with Student-$t$ innovations. We compare models using information criteria, residual diagnostics and their ability to reproduce the empirical properties documented in Part~1.
-\par\begingroup\centering
-\captionof{table}{Information criteria by model and sampling frequency}\label{tab:part2-ic}
+Volatility clustering motivates the standard GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses in \hyperref[sec:part1]{Part~1} motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals of the Gaussian models motivate specifications with Student-$t$ innovations. We compare models using information criteria, residual diagnostics and their ability to reproduce the empirical properties documented in \hyperref[sec:part1]{Part~1}.
+
+\begin{table}[!htb]\centering
+\caption{Information criteria by model and sampling frequency}\label{tab:part2-ic}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -147,9 +249,9 @@ EGARCH-$t$ & $-19443.9$ & $-19406.6$ & $-2729.2$ & $-2701.5$\\
 AR(1)-GJR-$t$ & --- & --- & $-2736.7$ & $-2704.3$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
-For daily returns, EGARCH-$t$ minimizes AIC and BIC in Table~\ref{tab:part2-ic}, but its fitted dynamics imply infinite unconditional variance. We select GJR-$t$, second under both criteria, with a finite second but infinite fourth moment, consistent with Part~1's suggestive tail evidence. Dashes denote unestimated cases; criteria are comparable only within frequency.
+For daily returns, EGARCH-$t$ minimizes AIC and BIC in Table~\ref{tab:part2-ic}, but its fitted dynamics imply infinite unconditional variance. We select GJR-$t$, second under both criteria, with a finite second but infinite fourth moment, consistent with \hyperref[sec:part1]{Part~1}'s suggestive tail evidence. Dashes denote unestimated cases; criteria are comparable only within frequency.
 
 For weekly returns, GJR-$t$ minimizes both information criteria among constant-mean specifications. Its standardized residuals exhibit negative first-order autocorrelation ($-.082$, preliminary HAC $p=.016$), motivating an AR(1) conditional mean. This extension reduces residual autocorrelation to .021 and improves AIC and BIC by 7.35 and 2.73 points, respectively.
 
@@ -161,8 +263,9 @@ r_t &= c+\phi r_{t-1}+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\label{eq:
 +\beta\sigma_{t-1}^2.\label{eq:part2-gjr}
 \end{align}
 In equations~\eqref{eq:part2-mean}--\eqref{eq:part2-gjr}, $z_t$ is i.i.d. standardized Student-$t$, with zero mean, unit variance and $\nu$ degrees of freedom; daily $\phi=0$. Conditional likelihood estimates and robust standard errors are reported in decimal-return units in Table~\ref{tab:part2-parameters}. Positive asymmetry coefficients imply stronger responses to negative innovations. Persistence $\alpha+\beta+\gamma/2$ is .996 daily and .976 weekly.
-\par\begingroup\centering
-\captionof{table}{Selected-model estimates, with robust standard errors in parentheses}\label{tab:part2-parameters}
+
+\begin{table}[!htb]\centering
+\caption{Selected-model estimates, with robust standard errors in parentheses}\label{tab:part2-parameters}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
@@ -176,13 +279,14 @@ $\beta$ & .9382 (.0133) & .9063 (.0234)\\
 $\nu$ & 5.530 (.495) & 8.153 (2.250)\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
-\subsection*{Specification analysis}
+\subsection{Specification analysis}
 We assess adequacy using Ljung--Box tests on standardized and squared standardized residuals, testing for remaining linear and volatility dependence, respectively. The joint Engle--Ng test assesses remaining sign and size bias. To account for parameter estimation under the fitted model, we calibrate the tests with 999 parametric-bootstrap replications and model re-estimation.
 % Existing vector panels are cropped only for presentation; no statistics are recomputed.
-\par\begingroup\centering
-\begin{minipage}{.94\linewidth}\centering
+
+\begin{figure}[!htb]\centering
+\begin{minipage}{.92\linewidth}\centering
 \begin{minipage}[t]{.32\linewidth}\centering
 \vbox{\offinterlineskip
 \hbox{\includegraphics[width=\linewidth,trim=650bp 352.06bp 163.8878bp 30bp,clip]{part2/final_comparison/daily/residual_acf_comparison.pdf}}
@@ -211,10 +315,11 @@ We assess adequacy using Ljung--Box tests on standardized and squared standardiz
 \includegraphics[width=\linewidth,trim=355bp 3.0295bp .37bp 27bp,clip]{part2/weekly_ar_comparison/distribution_qq_comparison.pdf}
 \end{minipage}
 \end{minipage}
-\captionof{figure}{Diagnostics: daily above, weekly below; $z_t$/$z_t^2$ ACFs and Student-$t$ Q-Q plots. Shading: 95\% pointwise parametric bootstrap reference bands with model re-estimation (998/999 valid daily/weekly refits; one daily failure).}\label{fig:part2-diagnostics}
-\par\endgroup\vspace{3pt}
-\par\begingroup\centering
-\captionof{table}{Diagnostic $p$-values: conventional / refitted bootstrap}\label{tab:part2-diagnostics}
+\caption{Diagnostics: daily above, weekly below; $z_t$/$z_t^2$ ACFs and Student-$t$ Q-Q plots. Shading: 95\% pointwise parametric bootstrap reference bands with model re-estimation (998/999 valid daily/weekly refits; one daily failure).}\label{fig:part2-diagnostics}
+\end{figure}
+
+\begin{table}[!htb]\centering
+\caption{Diagnostic $p$-values: conventional / refitted bootstrap}\label{tab:part2-diagnostics}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -226,16 +331,17 @@ LB($z^2$) & .8364 & .662--.663 & \textbf{.0219} & \textbf{.037}\\
 Engle--Ng & .8239 & .757--.758 & .3457 & .267\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
 The Ljung--Box tests in Table~\ref{tab:part2-diagnostics} use 20 daily and 12 weekly lags. Bold values indicate rejection at the 5\% significance level. Bootstrap p-value bounds account for one failed daily replication.
 
 For daily returns, bootstrap calibration yields a borderline rejection of zero residual autocorrelation, while providing no evidence of dependence in squared residuals. For weekly returns, no remaining linear autocorrelation is detected, but some volatility dependence remains. Neither model is rejected by the joint Engle--Ng test. The borderline daily residual and weekly squared-residual decisions are sensitive to Monte Carlo uncertainty: their 95\% intervals cross .05. Calibration is conditional on the fitted model, not robust to arbitrary misspecification. The Q-Q plots in Figure~\ref{fig:part2-diagnostics} fit the centre reasonably well, with remaining tail departures, particularly weekly.
 
-\subsection*{Replication of stylized facts}
-To assess whether the selected models reproduce the stylized facts of Part I, we simulate 500 paths per model, each of the same length as the corresponding estimation sample.
-\par\begingroup\centering
-\captionof{table}{Training statistics and medians of 500 saved simulated paths}\label{tab:part2-stylized}
+\subsection{Replication of stylized facts}
+To assess whether the selected models reproduce the stylized facts of \hyperref[sec:part1]{Part I}, we simulate 500 paths per model, each of the same length as the corresponding estimation sample.
+
+\begin{table}[!htb]\centering
+\caption{Training statistics and medians of 500 saved simulated paths}\label{tab:part2-stylized}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -248,54 +354,61 @@ Sample kurtosis & $7.74$ & $11.09$ & $6.01$ & $5.24$\\
 Leverage, lead 1 & $-0.041$ & $-0.023$ & $-0.127$ & $-0.053$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
 Table~\ref{tab:part2-stylized} shows that the simulated series broadly reproduce volatility clustering and heavy tails, although median simulated leverage correlations are weaker than those observed. The leverage statistic is $\operatorname{Corr}(r_t,r_{t+1}^2)$, computed from raw returns. The weekly AR(1) specification also captures the negative first-order autocorrelation of training returns.
 
-These simulated finite-sample statistics must be distinguished from theoretical population moments. At the estimated parameters, both models imply finite unconditional variances. The daily model implies an infinite fourth moment, consistent with the suggestive tail-index evidence of Part~1, whereas the weekly model implies a finite fourth moment. A finite simulated sample kurtosis does not establish existence of the corresponding population moment.
-\par\begingroup\centering
+These simulated finite-sample statistics must be distinguished from theoretical population moments. At the estimated parameters, both models imply finite unconditional variances. The daily model implies an infinite fourth moment, consistent with the suggestive tail-index evidence of \hyperref[sec:part1]{Part~1}, whereas the weekly model implies a finite fourth moment. A finite simulated sample kurtosis does not establish existence of the corresponding population moment.
+
+\begin{figure}[!htb]\centering
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/daily_nic.pdf}\hfill
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/weekly_nic.pdf}
-\captionof{figure}{NICs: daily/weekly. Black: PNP; blue: model, with common variance within frequency. Bars: $\pm2$ conditional HAC standard errors, excluding first-stage estimation uncertainty; open points: $n<20$.}\label{fig:part2-nic}
-\par\endgroup
-Following Engle and Ng (1993), Figure~\ref{fig:part2-nic} compares theoretical News Impact Curves with partially nonparametric estimates, holding previous conditional variance fixed at a common value within each frequency. Both models reproduce stronger volatility responses to moderate negative innovations. The daily specification overestimates the response around $-3$ innovation standard deviations. The weekly specification broadly matches the empirical news impact curve for moderate shocks, while discrepancies in the tails should be interpreted with caution given the limited number of observations.
+\caption{NICs: daily/weekly. Black: PNP; blue: model, with common variance within frequency. Bars: $\pm2$ conditional HAC standard errors, excluding first-stage estimation uncertainty; open points: $n<20$.}\label{fig:part2-nic}
+\end{figure}
 
-\subsection*{Extreme losses}
+Following \citelink{engleng1993}{Engle and Ng (1993)}, Figure~\ref{fig:part2-nic} compares theoretical News Impact Curves with partially nonparametric estimates, holding previous conditional variance fixed at a common value within each frequency. Both models reproduce stronger volatility responses to moderate negative innovations. The daily specification overestimates the response around $-3$ innovation standard deviations. The weekly specification broadly matches the empirical news impact curve for moderate shocks, while discrepancies in the tails should be interpreted with caution given the limited number of observations.
+
+\subsection{Extreme losses}
 We reconsider the five largest losses at each frequency over the full sample, using conditional rather than unconditional moments:
 \begin{equation}
 z_t=\frac{r_t-m_t}{\sigma_t},\qquad m_t=c+\phi r_{t-1}.
 \label{eq:part2-extreme-z}
 \end{equation}
-\noindent\begin{minipage}{\linewidth}
+
+\begin{table}[!htb]\captionsetup{hypcap=false}
 \input{../results/part2/extreme_losses/table.tex}
-\end{minipage}
+\end{table}
 
 In equation~\eqref{eq:part2-extreme-z}, $m_t=c$ daily and $m_t=c+\phi r_{t-1}$ weekly, consistently with equation~\eqref{eq:part2-mean}. Conditional standardization reduces the magnitude of all ten extremes in Table~\ref{tab:part2-extreme-losses}. The largest daily loss, on 18 March 2020, decreases from 12.15 to 3.41 standard deviations, illustrating the importance of accounting for time-varying volatility.
 
 Nevertheless, residuals as large as $-5.44$ daily and $-4.81$ weekly remain, indicating that volatility dynamics alone do not account for all extreme observations. Conditional variances within the estimation sample are obtained from fitted filters, while subsequent values use fixed-parameter one-step forecasts. Each variance uses only lagged innovations and variances, before observing the corresponding return; training filters nevertheless use parameters estimated on the whole training sample.
 
-\subsection*{Out-of-sample volatility forecasts}
+\subsection{Out-of-sample volatility forecasts}
 Keeping parameters fixed, we update variances as returns arrive. One-step forecasts follow equation~\eqref{eq:part2-gjr}. For longer horizons, with $h_t=\sigma_t^2$,
 \begin{equation}
 \widehat h_{t+j\mid t}=\widehat\omega+
 (\widehat\alpha+\widehat\beta+\widehat\gamma/2)\widehat h_{t+j-1\mid t},\qquad j\geq2.
 \label{eq:part2-forecast}
 \end{equation}
-\par\begingroup\centering
-\includegraphics[width=.90\linewidth]{part2/forecasts/daily_forecasts.pdf}
-\captionof{figure}{Daily variance forecasts: one step above, five steps below; gray: $r_t^2$, orange: forecast.}\label{fig:part2-forecasts-daily}
-\par\endgroup
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.88\linewidth]{part2/forecasts/daily_forecasts.pdf}
+\caption{Daily variance forecasts: one step above, five steps below; gray: $r_t^2$, orange: forecast.}\label{fig:part2-forecasts-daily}
+\end{figure}
+
 Figure~\ref{fig:part2-forecasts-daily}'s five-step forecast concerns the fifth future daily return, not cumulative five-day variance. For a week of $k$ actual trading sessions, common-origin aggregation gives
 \begin{equation}
 \widehat{RV}^{D}_{t+k\mid t}=\sum_{j=1}^k\widehat h_{t+j\mid t},\qquad RV_{t+k}=\sum_{j=1}^k r_{t+j}^2.
 \label{eq:part2-weekly-rv}
 \end{equation}
-\par\begingroup\centering
-\includegraphics[width=.90\linewidth]{part2/forecasts/weekly_comparison.pdf}
-\captionof{figure}{Weekly realized variance (gray), common-origin aggregated daily forecasts (orange) and weekly forecasts (blue).}\label{fig:part2-forecasts-weekly}
-\par\endgroup
-\par\begingroup\centering
-\captionof{table}{Out-of-sample variance forecast losses; lower is better}\label{tab:part2-forecasts-losses}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.88\linewidth]{part2/forecasts/weekly_comparison.pdf}
+\caption{Weekly realized variance (gray), common-origin aggregated daily forecasts (orange) and weekly forecasts (blue).}\label{fig:part2-forecasts-weekly}
+\end{figure}
+
+\begin{table}[!htb]\centering
+\caption{Out-of-sample variance forecast losses; lower is better}\label{tab:part2-forecasts-losses}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -307,11 +420,11 @@ Daily GJR-$t$, weekly aggregation & 375 & 52.8375 & $-5.38550$\\
 Weekly AR(1)-GJR-$t$, one step & 375 & 63.4810 & $-5.32702$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
 The comparison uses 375 common out-of-sample weeks (18 October 2019--18 December 2026), excluding the first week whose forecast origin precedes the daily estimation cutoff. MSE and QLIKE average $(y-f)^2$ and $\log f+y/f$, respectively, where $y$ is the realized variance proxy and $f$ its forecast. The aggregated daily forecasts outperform the weekly model under both MSE and QLIKE, with a 16.8\% reduction in MSE.
 
-\subsection*{Value-at-Risk and backtesting}
+\subsection{Value-at-Risk and backtesting}
 We compute one-step VaR at 1\% and 5\% using
 \begin{equation}
 \operatorname{VaR}_{\alpha,t}=-\left(m_t+\sqrt{h_t}\,c_\alpha\right),
@@ -320,8 +433,9 @@ We compute one-step VaR at 1\% and 5\% using
 where $c_\alpha$ is a fitted standardized Student-$t$ quantile or an empirical training-residual quantile (filtered historical simulation, FHS). Parameters and quantiles remain fixed throughout evaluation. A breach is $r_t<-\operatorname{VaR}_{\alpha,t}$. We retain all 1,843 daily and 376 weekly forecasts.
 
 We assess VaR validity using Kupiec's unconditional coverage (UC) test and Christoffersen's independence (IND) and conditional coverage (CC) tests, which jointly assess the frequency and temporal dependence of exceedances.
-\par\begingroup\centering
-\captionof{table}{VaR exceedances and coverage $p$-values}\label{tab:part2-var}
+
+\begin{table}[!htb]\centering
+\caption{VaR exceedances and coverage $p$-values}\label{tab:part2-var}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
 \toprule
@@ -334,22 +448,22 @@ Weekly $t$ & 5\% & 18.80 & 19 & 5.05 & .962 & .072 & .198\\
 Weekly FHS & 5\% & 18.80 & 16 & 4.26 & .497 & .168 & .309\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{4pt}
+\end{table}
 
-\par\begingroup\centering
+\begin{figure}[!htb]\centering
 \includegraphics[width=.495\linewidth]{part2/var/daily_var.pdf}\hfill
 \includegraphics[width=.495\linewidth]{part2/var/weekly_var.pdf}
-\captionof{figure}{VaR thresholds: daily left, weekly right; 1\% above, 5\% below. Gray: returns; orange: Student-$t$; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-var}
-\par\endgroup
+\caption{VaR thresholds: daily left, weekly right; 1\% above, 5\% below. Gray: returns; orange: Student-$t$; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-var}
+\end{figure}
+
 Figure~\ref{fig:part2-var} illustrates the VaR forecasts and their exceedances. Table~\ref{tab:part2-var} combines methods yielding identical exceedance sequences. Bold values indicate rejection at the 5\% significance level. Sparse expected transition counts, particularly for weekly VaR at 1\%, limit the reliability of asymptotic inference.
 
 For daily returns, conditional coverage is rejected at both levels. At 1\%, the number of exceedances exceeds its expected value (28 versus 18.43), whereas at 5\% the rejection reflects exceedance clustering rather than incorrect unconditional coverage.
 
 For weekly returns, none of the tests rejects at 5\%. However, the limited number of expected exceedances at the 1\% level weakens asymptotic inference. Filtered historical simulation produces broadly similar results to the parametric approach, with no clear evidence of superior calibration.
 
-\clearpage
-\begin{center}\section*{Part 3}\end{center}
-\subsection*{Model and VaR estimator}
+\assignmentpart{sec:part3}
+\subsection{Model and VaR estimator}
 We consider the zero-mean GARCH(1,1) model with i.i.d. innovations of zero mean and unit variance,
 \begin{equation}
 r_t=\sigma_t z_t,\qquad \sigma_t^2(\theta)=\omega+\alpha r_{t-1}^2+\beta\sigma_{t-1}^2(\theta),\qquad \theta=(\omega,\alpha,\beta)'.
@@ -362,10 +476,11 @@ Gaussian quasi-maximum likelihood (QML) gives $\widehat\theta$, the volatilities
 \end{equation}
 The estimated VaR contains two errors: one from the GARCH parameters $\widehat\theta$ and one from the residual quantile $\widehat\xi_p$. These errors are linked: if we overestimate the level of volatility, the residuals become too small, and the two errors largely cancel out in equation~\eqref{eq:part3-var}. We must therefore assess them together. An asymptotic confidence interval would also require the density of the innovations at $\xi_p$, which is difficult to estimate because there are few observations in the tail. The bootstrap avoids this problem: it repeats the whole estimation many times and shows how much the estimated VaR varies.
 
-\subsection*{Candidate bootstrap methods}
+\subsection{Candidate bootstrap methods}
 In equation~\eqref{eq:part3-garch} the i.i.d. variables are the innovations, so we resample residuals. Ljung--Box tests with 20 lags find no evidence of autocorrelation in $\widehat z_t$ ($p=.685$) or $\widehat z_t^2$ ($p=.952$). They do not detect a remaining leverage effect, which we discuss under the limitations. Table~\ref{tab:part3-candidates} summarizes the methods we considered with the help of AI.
-\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{Bootstrap methods considered}\label{tab:part3-candidates}
+
+\begin{table}[!htb]\centering
+\caption{Bootstrap methods considered}\label{tab:part3-candidates}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
@@ -377,13 +492,13 @@ Heavy-tail & Redraws from fitted heavy tails & Our own variant, no proof & Check
 Subsample & Redraws only 443 residuals & Very wide intervals & Alternative\\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\vspace{6pt}
+\end{table}
 
-The choice between the recursive and the fixed design is not decisive. Both compute $\sigma_{n+1}$ from the observed returns, as required by a VaR conditional on the observed past. We prefer the fixed design because Beutner, Heinemann and Smeekes (2024) prove its asymptotic validity for this two-step estimator, under regularity conditions that include i.i.d. innovations and $E(z_t^4)<\infty$. They do not extend the proof to the recursive design, whose bootstrap samples are dependent. In their simulations the two designs have similar coverage, and the fixed one gives shorter intervals in small samples.
+The choice between the recursive and the fixed design is not decisive. Both compute $\sigma_{n+1}$ from the observed returns, as required by a VaR conditional on the observed past. We prefer the fixed design because \citelink{beutner2024}{Beutner, Heinemann and Smeekes (2024)} prove its asymptotic validity for this two-step estimator, under regularity conditions that include i.i.d. innovations and $E(z_t^4)<\infty$. They do not extend the proof to the recursive design, whose bootstrap samples are dependent. In their simulations the two designs have similar coverage, and the fixed one gives shorter intervals in small samples.
 
-The other methods each address a possible weakness of the fixed design. The block bootstrap allows for some dependence between consecutive residuals. The heavy-tail bootstrap can generate losses larger than those observed. We use both as robustness checks. The subsample bootstrap of Spierdijk (2016) remains valid when $E(z_t^4)=\infty$. It draws only 443 residuals without replacement, builds a short return series from them and estimates the VaR again. Its interval is not centred on our estimate but on one of these random draws, and each draw uses much less data. The intervals are therefore much wider, and they change with the random seed. The main choice is therefore between a precise method (fixed design) and a more robust one (subsample). We use the fixed design as the main method, report the subsample interval alongside it, and compare them by simulation below.
+The other methods each address a possible weakness of the fixed design. The block bootstrap allows for some dependence between consecutive residuals. The heavy-tail bootstrap can generate losses larger than those observed. We use both as robustness checks. The subsample bootstrap of \citelink{spierdijk2016}{Spierdijk (2016)} remains valid when $E(z_t^4)=\infty$. It draws only 443 residuals without replacement, builds a short return series from them and estimates the VaR again. Its interval is not centred on our estimate but on one of these random draws, and each draw uses much less data. The intervals are therefore much wider, and they change with the random seed. The main choice is therefore between a precise method (fixed design) and a more robust one (subsample). We use the fixed design as the main method, report the subsample interval alongside it, and compare them by simulation below.
 
-\subsection*{Bootstrap algorithm}
+\subsection{Bootstrap algorithm}
 The fixed-design residual bootstrap proceeds as follows:
 \begin{enumerate}
 \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
@@ -397,12 +512,13 @@ We use the $B$ bootstrap values to build two 95\% confidence intervals. The \emp
 
 The \emph{basic} interval, called percentile interval in the course, reverses the two sides: $[2\widehat{\operatorname{VaR}}_p-q^*_{.975},\,2\widehat{\operatorname{VaR}}_p-q^*_{.025}]$. The idea is that if the bootstrap values tend to exceed the estimate, the estimate itself probably exceeds the true VaR, so the interval should extend further down. For our 1\% VaR, the central bootstrap values reach .53 points above the estimate but only .29 below. The basic interval puts the longer side below instead.
 
-Reversed tails requires the estimation error to have a symmetric distribution in large samples. This holds when $E(z_t^4)<\infty$, because the limit is Gaussian. The skewness in Figure~\ref{fig:part3-bootstrap} is then a finite-sample feature. In finite samples we prefer reversed tails because they contain the true VaR more often. This happens in all our simulations except when gains have a much heavier tail (discussed at the end). Beutner et al.\ find the same in their simulations, and relate it to a proof by Falk and Kaufmann (1991) for quantiles of i.i.d.\ data.
+Reversed tails requires the estimation error to have a symmetric distribution in large samples. This holds when $E(z_t^4)<\infty$, because the limit is Gaussian. The skewness in Figure~\ref{fig:part3-bootstrap} is then a finite-sample feature. In finite samples we prefer reversed tails because they contain the true VaR more often. This happens in all our simulations except when gains have a much heavier tail (discussed at the end). \citelink{beutner2024}{Beutner et al.}\ find the same in their simulations, and relate it to a proof by \citelink{falk1991}{Falk and Kaufmann (1991)} for quantiles of i.i.d.\ data.
 
-\subsection*{Application to daily returns}
+\subsection{Application to daily returns}
 We apply the algorithm to all 5,528 daily returns, with $B=9{,}999$ bootstrap replications. The forecast is for the first trading day after 18 December 2026. The estimated parameters are $\widehat\omega=.0482$ (in squared percentage points), $\widehat\alpha=.0692$ and $\widehat\beta=.9206$. They give a volatility forecast of $\widehat\sigma_{n+1}=1.957\%$. Multiplying it by the residual quantiles, $-2.583$ at 1\% and $-1.532$ at 5\%, and changing the sign gives the VaR in Table~\ref{tab:part3-var}.
-\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{One-step VaR (\% log-return) and 95\% bootstrap confidence intervals}\label{tab:part3-var}
+
+\begin{table}[!htb]\centering
+\caption{One-step VaR (\% log-return) and 95\% bootstrap confidence intervals}\label{tab:part3-var}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
@@ -416,35 +532,36 @@ Heavy-tail, reversed tails & [4.67, 5.50] & [2.86, 3.20]\\
 Subsample & [2.38, 5.48] & [1.91, 3.32]\\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\vspace{6pt}
+\end{table}
 
 \emph{Main result.} The 1\% VaR is 5.05\%, with a 95\% confidence interval from 4.77\% to 5.59\%. The 5\% VaR is 3.00\%, with an interval from 2.87\% to 3.17\%. According to the model, the probability that the next daily log-return falls below $-5.05\%$ is 1\%. The interval shows that estimation error alone could shift this threshold by up to about half a percentage point.
 
 \emph{Precision.} The 1\% VaR is less precise than the 5\% VaR: its interval is 16\% as long as the estimate, against 10\%. The reason is that few observations fall so far in the tail. Figure~\ref{fig:part3-bootstrap} shows that the bootstrap values also have a longer right tail, so the reversed-tails interval extends further above the estimate than below it. The basic interval does the opposite.
 
-\par\noindent\begin{minipage}{\linewidth}\centering
+\begin{figure}[!htb]\centering
 \includegraphics[width=.72\linewidth]{part3/bootstrap_var_interval.pdf}
-\captionof{figure}{Bootstrap distribution of the VaR. Blue: central 95\%; dashed: Gaussian innovations.}\label{fig:part3-bootstrap}
-\end{minipage}\par\vspace{4pt}
+\caption{Bootstrap distribution of the VaR. Blue: central 95\%; dashed: Gaussian innovations.}\label{fig:part3-bootstrap}
+\end{figure}
 
-\emph{Comparison with Gaussian innovations.} With the same volatility, Gaussian quantiles would give a VaR of 4.55\% at 1\% and 3.22\% at 5\%. Both lie outside our intervals. Assuming Gaussian innovations would therefore understate the 1\% VaR and overstate the 5\% VaR. At equal variance, heavy tails mean more very large losses but fewer moderate ones, so the 5\% quantile is closer to zero. This agrees with the heavy tails found in Part~1 and with the Student-$t$ innovations of Part~2, whose 1\% quantile ($-2.584$) is almost equal to our empirical one.
+\emph{Comparison with Gaussian innovations.} With the same volatility, Gaussian quantiles would give a VaR of 4.55\% at 1\% and 3.22\% at 5\%. Both lie outside our intervals. Assuming Gaussian innovations would therefore understate the 1\% VaR and overstate the 5\% VaR. At equal variance, heavy tails mean more very large losses but fewer moderate ones, so the 5\% quantile is closer to zero. This agrees with the heavy tails found in \hyperref[sec:part1]{Part~1} and with the Student-$t$ innovations of \hyperref[sec:part2]{Part~2}, whose 1\% quantile ($-2.584$) is almost equal to our empirical one.
 
-\emph{Comparison with Part~2.} For the same day, the GJR-$t$ model of Part~2, with its training-sample parameters, gives a VaR of 5.22\% at 1\% and 3.15\% at 5\%. Both lie inside our intervals. The difference from our estimate comes mainly from its higher volatility forecast (2.05\% against 1.96\%). Part~2 keeps its parameters and quantiles fixed; our intervals show how much estimation error such a forecast ignores.
+\emph{Comparison with \hyperref[sec:part2]{Part~2}.} For the same day, the GJR-$t$ model of \hyperref[sec:part2]{Part~2}, with its training-sample parameters, gives a VaR of 5.22\% at 1\% and 3.15\% at 5\%. Both lie inside our intervals. The difference from our estimate comes mainly from its higher volatility forecast (2.05\% against 1.96\%). \hyperref[sec:part2]{Part~2} keeps its parameters and quantiles fixed; our intervals show how much estimation error such a forecast ignores.
 
-\emph{Block and heavy-tail bootstraps.} The block and heavy-tail intervals are almost the same as ours. Our result therefore does not depend on ignoring the slight clustering of large losses in the residuals (Christoffersen independence $p$-values of .019 at 1\% and .031 at 5\%; Part~2 finds similar clustering out of sample).
+\emph{Block and heavy-tail bootstraps.} The block and heavy-tail intervals are almost the same as ours. Our result therefore does not depend on ignoring the slight clustering of large losses in the residuals (Christoffersen independence $p$-values of .019 at 1\% and .031 at 5\%; \hyperref[sec:part2]{Part~2} finds similar clustering out of sample).
 
 \emph{Subsample bootstrap.} The subsample interval is about four to five times longer. It is also unstable, because its centre is a random draw: with five other random seeds, it ranges from [1.32, 4.53] to [4.13, 7.26] at 1\%.
 
-\emph{Limitation.} The intervals measure estimation error only, assuming that the GARCH(1,1) model is correct. The residuals still show a leverage effect, which the asymmetric model of Part~2 is designed to capture: $\operatorname{Corr}(\widehat z_t,\widehat z_{t+1}^2)=-.055$. It is small but statistically significant (robust $t=-3.9$), so the i.i.d.\ assumption does not hold exactly. The block bootstrap keeps this dependence within each block and gives almost the same interval.
+\emph{Limitation.} The intervals measure estimation error only, assuming that the GARCH(1,1) model is correct. The residuals still show a leverage effect, which the asymmetric model of \hyperref[sec:part2]{Part~2} is designed to capture: $\operatorname{Corr}(\widehat z_t,\widehat z_{t+1}^2)=-.055$. It is small but statistically significant (robust $t=-3.9$), so the i.i.d.\ assumption does not hold exactly. The block bootstrap keeps this dependence within each block and gives almost the same interval.
 
-\subsection*{What if the fourth moment is infinite?}
-The precision of the QML estimator depends on $E(z_t^4)$. If this moment is infinite, a few extreme innovations dominate the estimation error. The estimator generally converges more slowly, and its distribution is no longer Gaussian, even in large samples (see Spierdijk, 2016). The standard bootstrap does not reproduce the behaviour of these extremes, so a 95\% interval may not contain the true VaR 95\% of the time. Drawing fewer than $n$ residuals, as the subsample bootstrap does, solves this problem in theory.
+\subsection{What if the fourth moment is infinite?}
+The precision of the QML estimator depends on $E(z_t^4)$. If this moment is infinite, a few extreme innovations dominate the estimation error. The estimator generally converges more slowly, and its distribution is no longer Gaussian, even in large samples (see \citelink{spierdijk2016}{Spierdijk, 2016}). The standard bootstrap does not reproduce the behaviour of these extremes, so a 95\% interval may not contain the true VaR 95\% of the time. Drawing fewer than $n$ residuals, as the subsample bootstrap does, solves this problem in theory.
 
-This may concern our data. The fourth moment of $z_t$ exists only if its tail index is above 4. Part~1 suggests an infinite fourth moment for returns, but this does not imply the same for $z_t$: GARCH volatility alone makes the tails of returns heavier. The GJR-$t$ model of Part~2, for example, has an infinite fourth moment for returns but a finite one for $z_t$, since $\widehat\nu=5.53$ (s.e. .495) is above 4. For the losses in our residuals, the Hill estimate based on the largest 2.5\% is 3.51, with an approximate 95\% interval of [2.9, 4.1]. The result depends on how many losses we use: the estimate is 3.81 [2.8, 4.8] with the largest 1\% and 3.02 [2.7, 3.4] with the largest 5\%. All three are below 4, but only the last interval excludes it. We therefore cannot exclude an infinite fourth moment, although the Student-$t$ estimate of Part~2 points to a finite one.
+This may concern our data. The fourth moment of $z_t$ exists only if its tail index is above 4. \hyperref[sec:part1]{Part~1} suggests an infinite fourth moment for returns, but this does not imply the same for $z_t$: GARCH volatility alone makes the tails of returns heavier. The GJR-$t$ model of \hyperref[sec:part2]{Part~2}, for example, has an infinite fourth moment for returns but a finite one for $z_t$, since $\widehat\nu=5.53$ (s.e. .495) is above 4. For the losses in our residuals, the Hill estimate based on the largest 2.5\% is 3.51, with an approximate 95\% interval of [2.9, 4.1]. The result depends on how many losses we use: the estimate is 3.81 [2.8, 4.8] with the largest 1\% and 3.02 [2.7, 3.4] with the largest 5\%. All three are below 4, but only the last interval excludes it. We therefore cannot exclude an infinite fourth moment, although the Student-$t$ estimate of \hyperref[sec:part2]{Part~2} points to a finite one.
 
 To see what happens in practice, we simulate returns for which the true VaR is known. For each of six innovation distributions, we generate 400 samples of 5,528 returns, with parameters close to our estimates, and count how often the interval contains the true VaR.
-\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
-\captionof{table}{Simulated 95\% intervals for the 1\% VaR}\label{tab:part3-coverage}
+
+\begin{table}[!htb]\centering
+\caption{Simulated 95\% intervals for the 1\% VaR}\label{tab:part3-coverage}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
@@ -460,23 +577,23 @@ $t_3$, much heavier losses & infinite & 91.8 & 87.2 & 91.0 & 33 & 36 & 274\\
 $t_3$, much heavier gains & infinite & \textbf{47.8} & \textbf{48.0} & 93.8 & 30 & 52 & 352\\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\vspace{4pt}
-{\small Average lengths. 199 bootstrap replications per sample; coverage standard errors at most 2.5 points.\par}\vspace{4pt}
+\par\vspace{3pt}{\small Average lengths. 199 bootstrap replications per sample; coverage standard errors at most 2.5 points.\par}
+\end{table}
 
 Table~\ref{tab:part3-coverage} gives three results. First, the fixed design works well when the fourth moment is finite. Second, when it is infinite, coverage usually falls only slightly, to between about 90\% and 94\%. It collapses to 48\% when gains have a much heavier tail than losses. The heavy-tail variant does not solve this problem. Third, the subsample bootstrap covers 91--94\% in all cases, but its intervals are 5 to 12 times longer. The conclusions at 5\% are similar, with a milder failure of the fixed design (80\%).
 
 The collapse to 48\% is not due to the infinite fourth moment alone: it also depends on the type of interval. In the same simulated samples, the basic interval covers 87\%. The VaR estimate is typically about 4\% too high, and the bootstrap values are shifted up by about another 3\%. Reversed tails keeps both errors, so the whole interval often lies above the true VaR, while the basic interval corrects for the shift. However, basic is not better in general: with symmetric $t_3$ innovations it covers 83\%, against 90\%.
 
-Our residuals do not look like the problematic case: their skewness is $-.14$, and losses have the heavier tail (the Hill estimate for gains is 4.02), as in the raw returns of Part~1. We therefore keep the fixed design as the main method, because it is much more precise and works reasonably well in the cases closest to our data. However, its validity is not guaranteed, and our intervals may be somewhat too narrow.
+Our residuals do not look like the problematic case: their skewness is $-.14$, and losses have the heavier tail (the Hill estimate for gains is 4.02), as in the raw returns of \hyperref[sec:part1]{Part~1}. We therefore keep the fixed design as the main method, because it is much more precise and works reasonably well in the cases closest to our data. However, its validity is not guaranteed, and our intervals may be somewhat too narrow.
 
-\subsection*{References}
+\subsection*{References}\addcontentsline{toc}{section}{References}
 {\small\setlength{\parindent}{0pt}\everypar{\hangindent=1.2em}
-Beutner, E., Heinemann, A. and Smeekes, S. (2024). A residual bootstrap for conditional Value-at-Risk. \emph{Journal of Econometrics}, 238(2), 105554.\par
-Engle, R. F. (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. \emph{Econometrica}, 50(4), 987--1007.\par
-Engle, R. F. and Ng, V. K. (1993). Measuring and testing the impact of news on volatility. \emph{Journal of Finance}, 48(5), 1749--1778.\par
-Falk, M. and Kaufmann, E. (1991). Coverage probabilities of bootstrap-confidence intervals for quantiles. \emph{Annals of Statistics}, 19(1), 485--495.\par
-Hill, B. M. (1975). A simple general approach to inference about the tail of a distribution. \emph{Annals of Statistics}, 3(5), 1163--1174.\par
-Spierdijk, L. (2016). Confidence intervals for ARMA--GARCH Value-at-Risk: The case of heavy tails and skewness. \emph{Computational Statistics \& Data Analysis}, 100, 545--559.\par
+\refentry{beutner2024}Beutner, E., Heinemann, A. and Smeekes, S. (2024). A residual bootstrap for conditional Value-at-Risk. \emph{Journal of Econometrics}, 238(2), 105554. \doi{10.1016/j.jeconom.2023.105554}.\par
+\refentry{engle1982}Engle, R. F. (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. \emph{Econometrica}, 50(4), 987--1007. \doi{10.2307/1912773}.\par
+\refentry{engleng1993}Engle, R. F. and Ng, V. K. (1993). Measuring and testing the impact of news on volatility. \emph{Journal of Finance}, 48(5), 1749--1778. \doi{10.1111/j.1540-6261.1993.tb05127.x}.\par
+\refentry{falk1991}Falk, M. and Kaufmann, E. (1991). Coverage probabilities of bootstrap-confidence intervals for quantiles. \emph{Annals of Statistics}, 19(1), 485--495. \doi{10.1214/aos/1176347995}.\par
+\refentry{hill1975}Hill, B. M. (1975). A simple general approach to inference about the tail of a distribution. \emph{Annals of Statistics}, 3(5), 1163--1174. \doi{10.1214/aos/1176343247}.\par
+\refentry{spierdijk2016}Spierdijk, L. (2016). Confidence intervals for ARMA--GARCH Value-at-Risk: The case of heavy tails and skewness. \emph{Computational Statistics \& Data Analysis}, 100, 545--559. \doi{10.1016/j.csda.2014.08.011}.\par
 }
 
 \end{document}

@@ -492,3 +492,14 @@ Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3
 ## 2026-12-23 — Part 3: student edit of the AI log
 
 Associated commit: Shorten Part 3 entries in USE_OF_AI.md. The student edited the Part 3 entries of `USE_OF_AI.md`, removing sections 3 and 4 and rewording some prompts. No new analytical, methodological or implementation decision.
+
+## 2026-12-23 — Paper: new LaTeX style
+
+Associated commit: Restyle the paper and add links and AI box. `paper/main.tex`, `paper/main.pdf`.
+
+- **Style:** the format of the group's earlier Machine Learning for Economists paper (Palatino, running header, numbered subsections, contents list, dark-blue links, framed box on page 1), but in one column and without an abstract, as the student asked. Text stays at 12pt on A4.
+- **Box on page 1:** links to the GitHub repository, `use_of_ai.pdf` and the two logs, with one sentence on how AI was used.
+- **Hyperlinks:** contents, equations, tables, figures, parts, citations, and a DOI for each reference (DOIs matched on Crossref).
+- **Layout:** to stay within 15 pages, side margins go from 20 to 16 mm, forced page breaks are removed, figures and tables are floats, and some figure widths change slightly. Trade-off: a figure can appear a little after the text that discusses it.
+- No change to the wording, numbers, tables, data or figure files. No new analytical or methodological decision.
+- **Limitation:** the repository is private, so the GitHub links open only for its collaborators.

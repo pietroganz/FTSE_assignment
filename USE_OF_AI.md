@@ -2191,3 +2191,12 @@ Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3
 - AI contribution: reviewed the text against the brief, course slides and saved results; recomputed most quoted numbers; found the two weak arguments (the explanation of the 48% coverage case and the defence of reversed tails); wrote the text changes and `part3_text_checks.py`; checked citation details with Crossref searches.
 - Outcome: the student approved making the changes.
 - Checks by the AI: 15 Part 3 tests pass; coverages reproduce `coverage.csv`; 15 pages, no warnings. The full simulation was not rerun, and the Part 2 VaR for the same day was not rechecked.
+
+## 2026-12-23 — Paper: new LaTeX style with Claude Code
+
+Associated commit: Restyle the paper and add links and AI box. Tool: Claude Code (Anthropic).
+
+- Student prompts (lightly edited for spelling and grammar): "Redraw the final PDF of the assignment, changing just the style of the LaTeX. Use the format of the previous assignment we created. Always one column. Add hyperlinks. Then at the start add a box that points to the use-of-AI PDF, the GitHub for the code, and how we used AI in the project"; "Don't add an abstract."
+- AI contribution: took the style from the group's earlier Machine Learning paper, rewrote the preamble and exhibit layout, added the links, wrote the text of the box, and looked up the DOIs on Crossref.
+- AI errors corrected: the first versions had 18 and 16 pages; an intermediate version merged some paragraphs around the figures.
+- Checks by the AI: 15 pages, no LaTeX warnings about overfull lines or references; a comparison of the old and new source found no difference in wording or numbers; all internal links resolve; rendered pages inspected. No analysis was rerun.
