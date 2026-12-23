@@ -2400,3 +2400,11 @@ Associated commit: Name final PDFs and rewrite README with tested replication st
   - The 999-replication diagnostic bootstrap was rerun: p-values within .001 of the saved ones.
   - Paper: 15 pages, only the link text on page 1 changed. Use-of-AI document: 2 pages, unchanged text.
 - No saved result was changed and no web search was used.
+
+## 2026-12-23 — Submission zip with Claude Code
+
+Associated commit: Mention the submission zip in the paper and README. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "Prepare the zip folder with the assignment, the use of AI, and the code with the data. Then, if the professor wants, there is also the repository. I will also add in the assignment the fact that the code is in the zip."
+- AI contribution: added the zip to the code and data line in the page-1 box, added a README note on running the code from the zip, and built the zip from this commit.
+- Checks by the AI: paper has 15 pages, no LaTeX warnings, and the text of pages 2–15 is identical. No analysis or web search.

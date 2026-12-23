@@ -56,6 +56,7 @@ Apart from the long simulation, each script takes from a few seconds to about tw
 
 - **Compare with our numbers:** run `git diff results` before `git restore results`. Re-estimated values can differ slightly in the last digits.
 - **Why `git restore results`:** the forecast and extreme-loss scripts check that their inputs match the saved estimates almost exactly, and stop if they do not.
+- **From the submitted zip:** skip `git clone` and work in the `code` folder. Replace `git restore results` with a fresh copy of `results/` from the zip. `part2_bootstrap_acf_bands.py` (Figure 8) reads the git history, so it needs the clone.
 - **One script only:** all intermediate results are saved, so any script also runs on its own in a fresh clone.
 
 The prices are in `data/processed/`. `prepare_safran_returns.py --download` built them from Yahoo Finance; do not rerun it to replicate our numbers, because Yahoo can revise past prices.

@@ -614,3 +614,7 @@ Associated commit: Name final PDFs and rewrite README with tested replication st
 - **Replication:** the README restores the saved results before the forecast scripts, because their input checks are stricter than the optimizer's reproducibility across machines. Alternative not taken: loosening those checks, which would change analysis code.
 - **Limitation:** the full Table 14 simulation (about 85 minutes) was not rerun.
 - No new analytical decision; saved results are unchanged.
+
+## 2026-12-23 — Submission zip
+
+Associated commit: Mention the submission zip in the paper and README. The submission is a zip with the two PDFs and a `code` folder (a copy of the repository files, with the processed data), plus the link to the repository. Limitation: `part2_bootstrap_acf_bands.py` needs the git history, so it runs only from a clone. No new analytical decision.
