@@ -2021,3 +2021,23 @@ Relevant user prompt (verbatim):
 
 - This authorizes staging, committing and pushing all pending work on main. Read AGENTS and reviewed pending file status. Refreshed origin and confirmed matching heads. Reverified the final paper/figure fingerprints, eleven-page total, unchanged Part I source/preamble, clean compilation log and whitespace check. No analytical work or research query was repeated; no independent student replication is inferred.
 - Include both updated logs in the commit, push to origin/main and verify remote equality and a clean working tree. These actions are preparation until their actual completion is checked.
+
+
+## 2026-12-23 — State the weekly forecast accuracy conclusion
+
+Associated commit: Clarify weekly volatility forecast comparison.
+
+Relevant user prompt (verbatim):
+
+> In `paper/main.tex`, in the subsection "Out-of-sample volatility forecasts", add the following sentence at the end of the paragraph discussing Table 10:
+>
+> "The aggregated daily forecasts outperform the weekly model under both MSE and QLIKE, with a 16.8% reduction in MSE."
+>
+> This explicitly answers the assignment question about which model provides more accurate weekly volatility forecasts.
+>
+> Preserve all other content, numerical results, formatting and page count. Recompile the paper and update the documentation according to `AGENTS.md`.
+>
+> then commit nd push
+
+- Read AGENTS and locate the paragraph by the forecast-loss table label; add the exact sentence with LaTeX percent escaping. Verify that removing that sentence recovers the prior source exactly. Check both loss rankings and the rounded 16.8% reduction against saved CSV values; no forecasts, estimation, simulation or statistical tests are rerun. No search query.
+- Compile without warnings/box errors, verify eleven pages and visually inspect pages 10–11. Update both logs, stage/commit and push as explicitly requested, checking the staged logs and synchronization afterward. No independent student verification is inferred; previous paper hashes describe earlier drafts.

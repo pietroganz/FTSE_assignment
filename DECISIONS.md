@@ -435,3 +435,11 @@ Associated commit: Refine Part II exposition and figure readability.
 - The user requested "push all", authorizing staging, committing and pushing all pending editorial revisions on main, superseding the earlier review restriction. Include the six-page Part II revision, nine targeted edits, refreshed VaR graphics, compiled paper, verification records and cumulative logs. No new analytical or methodological decision accompanies publication.
 - Refreshed origin successfully and confirmed HEAD and origin/main match before publication. Reverified final paper/figure hashes against the targeted verification record, eleven total pages, unchanged Part I source/preamble, clean compilation log and clean whitespace check. Earlier numerical-preservation and visual checks remain applicable; no new estimation, simulation or statistical analysis.
 - Verify both updated logs are staged before committing, then push and check remote equality and a clean working tree. This entry records authorization and preparation; publication completion is verified afterward.
+
+
+## 2026-12-23 — State the weekly forecast accuracy conclusion
+
+Associated commit: Clarify weekly volatility forecast comparison.
+
+- At the user's request, append one sentence to the paragraph following the forecast-loss table (tab:part2-forecasts-losses): aggregated daily forecasts outperform the weekly model on MSE and QLIKE, with 16.8% lower MSE. This states the existing descriptive finding explicitly; no new model, analysis or significance claim is introduced. All other paper source is byte-identical after removing the added sentence.
+- Check the claim against saved forecast_comparison.csv, compile cleanly with latexmk, verify eleven pages and inspect affected pages 10–11. Preserve all numerical results and global formatting; only natural paragraph flow changes. Previous verification records remain historical. Both documentation logs are updated for this commit. The user explicitly authorizes committing and pushing; refresh origin, confirm matching heads, verify both logs staged, then publish and check synchronization/clean status. These checks are AI-performed, not independent student replication.

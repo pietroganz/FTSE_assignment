@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798023901.75441 "main.tex" "main.pdf" "main" 1798023902.13261 0
+["pdflatex"] 1798024276.85179 "main.tex" "main.pdf" "main" 1798024277.26411 0
   "../figures/figure_1_prices.pdf" 1797938030.16474 98829 c5b8d905073be32085af59084eaafa66 ""
   "../figures/figure_2_returns.pdf" 1797938030.16791 91144 85aad16c85449e393d28f79fb9d36213 ""
   "../figures/figure_3_autocorrelations.pdf" 1797938030.1723 59206 31049761b7d1ed11dfbd3d3855e0f38d ""
@@ -76,8 +76,8 @@
   "/Users/pietromenci/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793963568 93469 9486ee367b0ea160cd84c22205b1e83c ""
   "/Users/pietromenci/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1790825484 2264068 747b021452be46da6f46dcd7382c9963 ""
   "/Users/pietromenci/Library/TinyTeX/texmf.cnf" 1790825445 637 edd806fb06a89761a6034e1968af9017 ""
-  "main.aux" 1798023902.05911 5884 824f9580f10696b187e60e90c872d6e4 "pdflatex"
-  "main.tex" 1798023901.24278 27691 457e4b478f35b47c519595b989673b6d ""
+  "main.aux" 1798024277.18374 5884 824f9580f10696b187e60e90c872d6e4 "pdflatex"
+  "main.tex" 1798024276.65197 27808 1abf5d331a1e2c8c1d32db7ea9864c21 ""
   (generated)
   "main.aux"
   "main.log"
