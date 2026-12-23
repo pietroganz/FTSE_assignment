@@ -596,3 +596,7 @@ Associated commit: Rewrite the use-of-AI document. `paper/use_of_ai.tex`, `paper
 ## 2026-12-23 — Use-of-AI document: table removed, more prompts
 
 Associated commit: Replace table with text and add prompts in the use-of-AI document. The student removed the summary table as not useful; who did what stays as a short paragraph. Five more prompts are shown. No new analytical or methodological decision.
+
+## 2026-12-23 — Use-of-AI document: one Part 3 prompt replaced
+
+Associated commit: Replace a Part 3 prompt in the use-of-AI document. The student chose a more informative prompt on the choice of bootstrap method. No new analytical or methodological decision.

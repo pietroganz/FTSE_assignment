@@ -74,7 +74,7 @@ In Part 2 the two tools had different roles: ChatGPT was used to discuss theory,
 
 \section{Selected prompts}
 
-These are a small selection. Prompts marked * are translated from Italian; the others are quoted from the log, where the Part 3 prompts were lightly edited for spelling and grammar. Some are shortened.
+These are a small selection. Prompts marked * are translated from Italian; the others are quoted from the log, with the Part 3 prompts lightly edited for spelling and grammar. Some are shortened or merged.
 
 \pagebreak
 \begin{itemize}
@@ -96,7 +96,7 @@ These are a small selection. Prompts marked * are translated from Italian; the o
 \item \lead{Part 3}
   \begin{itemize}
   \item ``Before writing the code, create a new chat where I can review the bootstrap theory I need for Part 3.''
-  \item ``Can we build a better bootstrap algorithm?''
+  \item ``Can we use the recursive design and studentizing? Are there other ways to build a bootstrap method? Go into the relevant literature and let's look together at the possibilities, considering the results of the previous part.''
   \item ``Is there a way to test heavy tails better than the normal bootstrap?''
   \item ``OK, go, but remove recursive and add the heavy tail, because that is what we expect from a stock, right?''
   \item ``Can you review Part 3 and see if it is a good answer, and if the arguments are sound and grammar.''
@@ -116,11 +116,11 @@ These are a small selection. Prompts marked * are translated from Italian; the o
 \begin{itemize}
 \item AI first computed returns in percentages; we asked for the notation of the slides.
 \item AI labelled the forecasts and VaR as Part 3 and wrote too much; the student corrected both.
-\item AI first dropped the subsample bootstrap, saying that no proof of its validity existed. It reversed this after reading Spierdijk (2016).
-\item In the other direction, AI corrected a standard error in the Part 2 draft, and the student's belief that Part 2 had used a block bootstrap.
+\item AI first dropped the subsample bootstrap for lack of a proof, but reversed this after reading Spierdijk (2016).
+\item AI corrected a standard error in the Part 2 draft, and our belief that Part 2 used a block bootstrap.
 \end{itemize}
 
 \lead{Checks.} The AI tools ran the checks: unit tests of the Part 2 and 3 code (97 in total), comparisons with independent formulas and libraries, comparisons of the numbers in the paper with the saved results, and inspection of the compiled pages. We reviewed the results and the text, but our log does not record a separate replication of the estimates by us.
 
-\lead{Sources.} AI did not read every source in full. For example, it could open only excerpts of Patton (2011) and Christoffersen (1998).
+\lead{Sources.} AI read some sources only in part, for example Patton (2011) and Christoffersen (1998).
 \end{document}

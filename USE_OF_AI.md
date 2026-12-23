@@ -2369,3 +2369,12 @@ Associated commit: Replace table with text and add prompts in the use-of-AI docu
 - Student prompt (lightly edited for spelling and grammar): "Remove only the table, I think it is not useful. Add more prompts if needed."
 - AI contribution: removed the table and kept its content (who did what, tools, how the text was written) as a short paragraph; added five prompts from this log (two for Part 1, one for Part 2, two for Part 3); shortened two sentences, removed one sub-label and slightly reduced margins and spacing to stay within two pages.
 - Checks by the AI: two pages, no LaTeX warnings, pages inspected. No analysis was rerun and no web search was used.
+
+## 2026-12-23 — Use-of-AI document: one Part 3 prompt replaced, with Claude Code
+
+Associated commit: Replace a Part 3 prompt in the use-of-AI document. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "Put this, or a better version of it", followed by the prompt on the recursive design and studentizing from the Part 3 entry above.
+- Student contribution: rejected "Can we build a better bootstrap algorithm?" for the PDF and chose its replacement.
+- AI contribution: light grammar edits to the chosen prompt; the PDF now says that some prompts are shortened or merged; shortened three sentences in the last section to stay within two pages.
+- Checks by the AI: two pages, no LaTeX warnings, changed page inspected. No analysis was rerun and no web search was used.
