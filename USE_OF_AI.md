@@ -2200,3 +2200,11 @@ Associated commit: Restyle the paper and add links and AI box. Tool: Claude Code
 - AI contribution: took the style from the group's earlier Machine Learning paper, rewrote the preamble and exhibit layout, added the links, wrote the text of the box, and looked up the DOIs on Crossref.
 - AI errors corrected: the first versions had 18 and 16 pages; an intermediate version merged some paragraphs around the figures.
 - Checks by the AI: 15 pages, no LaTeX warnings about overfull lines or references; a comparison of the old and new source found no difference in wording or numbers; all internal links resolve; rendered pages inspected. No analysis was rerun.
+
+## 2026-12-23 — Paper: list of figures with Claude Code
+
+Associated commit: Add list of figures beside the contents. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "Add two columns, one for the contents and the other for the figures, but be sure not to use any more vertical space."
+- AI contribution: the two-column block and the short figure titles. A first version wrapped two entries and pushed the text down; the AI changed the column widths.
+- Checks by the AI: 15 pages; the text on page 1 does not start lower than before; the text of pages 2–15 is identical; all internal links resolve.

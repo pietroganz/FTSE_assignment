@@ -503,3 +503,7 @@ Associated commit: Restyle the paper and add links and AI box. `paper/main.tex`,
 - **Layout:** to stay within 15 pages, side margins go from 20 to 16 mm, forced page breaks are removed, figures and tables are floats, and some figure widths change slightly. Trade-off: a figure can appear a little after the text that discusses it.
 - No change to the wording, numbers, tables, data or figure files. No new analytical or methodological decision.
 - **Limitation:** the repository is private, so the GitHub links open only for its collaborators.
+
+## 2026-12-23 — Paper: list of figures next to the contents
+
+Associated commit: Add list of figures beside the contents. On page 1 the contents (left) and the figures, grouped by part (right), sit side by side, with short figure titles used only in the list. The block takes no more vertical space than the contents alone; the body stays in one column, and pages 2–15 are unchanged. Tables are not listed. No new analytical or methodological decision.
