@@ -2378,3 +2378,11 @@ Associated commit: Replace a Part 3 prompt in the use-of-AI document. Tool: Clau
 - Student contribution: rejected "Can we build a better bootstrap algorithm?" for the PDF and chose its replacement.
 - AI contribution: light grammar edits to the chosen prompt; the PDF now says that some prompts are shortened or merged; shortened three sentences in the last section to stay within two pages.
 - Checks by the AI: two pages, no LaTeX warnings, changed page inspected. No analysis was rerun and no web search was used.
+
+## 2026-12-23 — Use-of-AI document: section on who did what removed, with Claude Code
+
+Associated commit: Remove the who-did-what section from the use-of-AI document. Tool: Claude Code (Anthropic).
+
+- Student prompt (verbatim, about the pasted Section 1): "This part can be eliminated".
+- AI contribution: removed the section and, on its own initiative, named the three tools (ChatGPT, Codex, Claude Code) in the opening sentence, since no other sentence listed them all.
+- Checks by the AI: two pages, no LaTeX warnings, both pages inspected. No analysis was rerun and no web search was used.

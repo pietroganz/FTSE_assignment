@@ -600,3 +600,7 @@ Associated commit: Replace table with text and add prompts in the use-of-AI docu
 ## 2026-12-23 — Use-of-AI document: one Part 3 prompt replaced
 
 Associated commit: Replace a Part 3 prompt in the use-of-AI document. The student chose a more informative prompt on the choice of bootstrap method. No new analytical or methodological decision.
+
+## 2026-12-23 — Use-of-AI document: section on who did what removed
+
+Associated commit: Remove the who-did-what section from the use-of-AI document. The student removed the section on who led each part, with which tool, and how each part's text was written. This supersedes the attribution point in the first entry on this document; the detail stays in `USE_OF_AI.md` and the git history. No new analytical or methodological decision.
