@@ -1,30 +1,134 @@
-\documentclass[a4paper,12pt]{article}
-\usepackage[margin=24mm]{geometry}
+\documentclass[a4paper,11pt]{article}
+% Deliverable (ii). Same style as main.tex. Source of the facts: USE_OF_AI.md and the git history.
+% Build: cd paper && latexmk -pdf use_of_ai.tex
+\usepackage[left=20mm,right=20mm,top=17mm,bottom=17mm,headsep=10pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,array,booktabs,tabularx}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.55}
+\hypersetup{colorlinks=true,linkcolor=darkblue,urlcolor=darkblue,
+  pdftitle={Use of AI in the Take-Home Assignment},
+  pdfauthor={Pietro Ganzerli, Pietro Menci, Gianluca Tisci}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\pagestyle{empty}
-\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par\nobreak}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\headheight}{15pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .6ex minus .2ex}{0.4ex}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,parsep=0pt,topsep=2pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\repo}{https://github.com/pietroganz/FTSE_assignment}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\small Financial and Time Series Econometrics}
+\chead{\small Use of AI}
+\rhead{\small Ganzerli, Menci, Tisci}
+\rfoot{\small\thepage}
+\fancypagestyle{titlepage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\rfoot{\small\thepage}}
 \begin{document}
+\thispagestyle{titlepage}
+\vspace*{-24pt}
 \begin{center}
-{\small Universit\`a di Bologna \quad Financial and Time Series Econometrics \quad 2026--27}\\[10pt]
-{\LARGE\bfseries Use of AI in the assignment}\\[10pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
-Pietro Ganzerli & Pietro Menci & Gianluca Tisci\\
-\small 0001226495 & \small 0001233621 & \small 0001223282
-\end{tabular*}
+  {\small University of Bologna --- MSc in Economics and Econometrics --- A.Y.\ 2026/2027}\\[8pt]
+  {\LARGE\textbf{Use of AI in the Take-Home Assignment}}\\[5pt]
+  {\large Financial and Time Series Econometrics}\\[8pt]
+  {\normalsize Pietro Ganzerli {\small(0001226495)} \qquad Pietro Menci {\small(0001233621)} \qquad Gianluca Tisci {\small(0001223282)}}
 \end{center}
 
-We used AI (Codex and Claude Code) to discuss econometric choices, search for sources, write and run Python code, and draft and revise the LaTeX paper. AI also helped maintain the project logs and resolve Git conflicts.
+We used AI throughout the assignment: to discuss econometric choices, search for sources, write and run the Python code, and draft and revise the paper. We set the questions, chose among the options and approved what went into the paper. Most of the code and much of the text were written by AI at our request. The full log of prompts, searches and checks is in \href{\repo/blob/main/USE_OF_AI.md}{\nolinkurl{USE_OF_AI.md}}, and the reasons for our choices are in \href{\repo/blob/main/DECISIONS.md}{\nolinkurl{DECISIONS.md}}.
 
-\topic{Data preparation}
-We chose Safran and asked for daily prices from a free provider. Our follow-up prompt specified how to construct weekly returns and wrote Python code to process the prices.
+\section{Who did what, and with which tool}
 
-\topic{Empirical properties of returns}
-We proposed the structure: unit-root tests, autocorrelation plots, normality tests and Hill
-estimates. AI implemented the calculations, produced tables and figures. We ansked for tests for no autocorrelation
-which are robust to conditional heteroskedasticity and we finally approved the HAC-based Wald test.
+Each of us led one part and worked with AI on it separately, between 21 and 23 December 2026.
 
-\medskip
-{\small The cumulative logs \texttt{USE\_OF\_AI.md} and \texttt{DECISIONS.md}
-record the detailed prompts, searches, checks and revisions.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l l l L@{}}
+\toprule
+Part & Student & AI tools & How the text was written \\
+\midrule
+Data and Part 1 & Ganzerli & Codex & Drafted by AI from the results, then revised at the student's request, paragraph by paragraph \\[2pt]
+Part 2 & Menci & ChatGPT, Codex & Draft text supplied by the student; AI converted it to \LaTeX, shortened it and revised it \\[2pt]
+Part 3 & Tisci & Claude Code & Drafted by AI, then revised with the student \\[2pt]
+Layout, repository & Tisci & Claude Code & Wording of the paper unchanged \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In Part 2 the two tools had different roles: ChatGPT was used to discuss theory, interpret results and draft some of the instructions, and Codex to write and run the code and edit the paper. This document was drafted by Claude Code from our log.
+
+\section{What we decided and what AI did}
+
+\lead{Data and Part 1.} We chose Safran, the post-merger sample and the notation of the slides. We also set the outline: unit-root tests, autocorrelations, non-normality, extreme losses and tail index.
+\begin{itemize}
+\item \emph{AI:} found the data source (Yahoo Finance), removed 54 stale-price rows, and wrote the code for tests, tables and figures. It chose technical settings such as the lag and bandwidth rules, and implemented the HAC-based Wald test for no autocorrelation.
+\item \emph{Changed by us:} we dropped the multiperiod regressions and the HAC normality tests, separated the unit-root and autocorrelation discussions, and asked for simpler explanations where the text was not clear to us.
+\end{itemize}
+
+\lead{Part 2.} We proposed evaluating models through standardized residuals and the news impact curve (NIC), and fixed the estimation sample and the candidate models after discussing them with ChatGPT.
+\begin{itemize}
+\item \emph{AI:} wrote and ran the code for estimation, bootstrap diagnostics, volatility forecasts and VaR backtests. It recommended GJR-GARCH-$t$ for daily returns, although EGARCH-$t$ had lower AIC and BIC, and AR(1)-GJR-GARCH-$t$ for weekly returns. The student approved both choices.
+\item \emph{Changed by us:} the student questioned the first comparison of theoretical and empirical NICs, which led to the Engle and Ng (1993) partially nonparametric curve. This change came after seeing the first results, so the original NIC distances are kept in the repository.
+\end{itemize}
+
+\lead{Part 3.} The student first reviewed bootstrap theory in a question-and-answer session with the AI, then gave it a five-step outline of the residual bootstrap to implement.
+\begin{itemize}
+\item \emph{AI:} wrote the code and tests, proposed alternative bootstrap methods, and built the coverage simulation. It recommended the fixed design as the main method and the subsample bootstrap as the alternative. The student accepted.
+\item \emph{Changed by us:} the student removed the recursive design from the comparison and added a heavy-tail variant.
+\end{itemize}
+
+\section{Selected prompts}
+
+These are a small selection. Prompts marked * are translated from Italian; the others are quoted from the log, where the Part 3 prompts were lightly edited for spelling and grammar. Some are shortened.
+
+\begin{itemize}
+\item \lead{Part 1}
+  \begin{itemize}
+  \item ``I was thinking of (i) testing the random walk hypothesis of stock prices with DF and ADF; (ii) testing uncorrelatedness of returns with a plot of sample autocorrelations [\dots] What do you think? Would you add or change anything in my outline?''*
+  \item ``I would completely remove the multiperiod regression part.''*
+  \end{itemize}
+\item \lead{Part 2}
+  \begin{itemize}
+  \item ``Say we choose a model $M$: how do I assess whether it did a good job? [\dots] 1) Once the model is estimated, I compute $z_t$ recursively and see whether it is iid or MDS, etc. 2) I check that the empirical news impact curve and the one implied by my model are similar.''*
+  \item ``How can you say that EGARCH is clearly favoured?''*
+  \item ``For each bootstrap replication, simulate returns under the fitted model, re-estimate the same specification and recompute the diagnostic statistics.''
+  \item ``Keep parameters and innovation quantiles fixed. Avoid look-ahead bias, new estimation and unnecessary simulations.''
+  \end{itemize}
+\item \lead{Part 3}
+  \begin{itemize}
+  \item ``Before writing the code, create a new chat where I can review the bootstrap theory I need for Part 3.''
+  \item ``Is there a way to test heavy tails better than the normal bootstrap?''
+  \item ``OK, go, but remove recursive and add the heavy tail, because that is what we expect from a stock, right?''
+  \end{itemize}
+\end{itemize}
+
+\section{Selected search queries run by the AI}
+
+\begin{itemize}
+\item \lead{Part 1:} ``testing serial correlation robust to conditional heteroskedasticity autocorrelations Lobato Nankervis Savin 2002 test''; ``Hill estimator tail index financial returns dependent data volatility clustering threshold Hill plot''.
+\item \lead{Part 2:} ``Engle Ng 1993 partially nonparametric news impact curve spline PNP model knots standard deviation''; ``Christoffersen 1998 Evaluating interval forecasts conditional coverage likelihood n00 n01 PDF''.
+\item \lead{Part 3:} ``Beutner Heinemann Smeekes `residual bootstrap' conditional Value-at-Risk GARCH fixed-design confidence interval reversed-tails equal-tailed''; ``Spierdijk confidence intervals ARMA-GARCH Value-at-Risk heavy tails skewness residual subsample bootstrap''.
+\end{itemize}
+
+\section{Errors, checks and limits}
+
+\lead{Errors found along the way.}
+\begin{itemize}
+\item AI first computed returns in percentages; we asked for the notation of the slides.
+\item AI labelled the forecasts and VaR as Part 3 and wrote too much; the student corrected both.
+\item AI first dropped the subsample bootstrap, saying that no proof of its validity existed. It reversed this after reading Spierdijk (2016).
+\item In the other direction, AI corrected a standard error in the Part 2 draft, and the student's belief that Part 2 had used a block bootstrap.
+\end{itemize}
+
+\lead{Checks.} The AI tools ran the checks: unit tests of the Part 2 and 3 code (97 in total), comparisons with independent formulas and libraries, comparisons of the numbers in the paper with the saved results, and inspection of the compiled pages. We reviewed the results and the text, but our log does not record a separate replication of the estimates by us.
+
+\lead{Sources.} AI did not read every source in full. For example, it could open only excerpts of Patton (2011) and Christoffersen (1998).
 \end{document}

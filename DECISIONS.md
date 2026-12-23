@@ -582,3 +582,13 @@ Associated commit: Reorganize the repository for readers.
 - **Not moved:** data, scripts, results, figures and tests. Saved manifests record their paths and hashes, so moving them would break the replication checks.
 - No new analytical decision; data, code, estimates, figures and both PDFs are unchanged.
 - **Limitation:** `part2_bootstrap_acf_bands.py` reads the bootstrap archive from the Git history, so it does not run from a ZIP copy.
+
+## 2026-12-23 — Use-of-AI document
+
+Associated commit: Rewrite the use-of-AI document. `paper/use_of_ai.tex`, `paper/use_of_ai.pdf`.
+
+- **Scope:** two pages covering all three parts, since the earlier one-page version covered only the data and Part 1. It has who did what, decisions against AI work, selected prompts and searches, and errors, checks and limits. The full record stays in `USE_OF_AI.md`.
+- **Attribution:** one lead student per part, taken from the git commits and log entries.
+- **HAC-based Wald test:** described as implemented by AI, because the log does not record a student request or approval for it.
+- **Limitation:** prompts are a selection, some shortened or translated from Italian.
+- No new analytical or methodological decision; the paper and results are unchanged.

@@ -2351,3 +2351,13 @@ Associated commit: Reorganize the repository for readers. Tool: Claude Code (Ant
 - Student prompt (verbatim): "yes, then reorganize better the repo if necessary so that is better to read and navigate".
 - AI contribution: proposed and made the changes listed in `DECISIONS.md`: new README, `docs/replication.md`, build files untracked, check records in `paper/verification/`, links at the top of the logs.
 - Checks by the AI: unit tests pass; the paper builds from a fresh clone; README links and script names exist; `part2_bootstrap_acf_bands.py` runs in a separate copy and reproduces its bands. The long simulations were not rerun.
+
+## 2026-12-23 — Use-of-AI document with Claude Code
+
+Associated commit: Rewrite the use-of-AI document. Tool: Claude Code (Anthropic).
+
+- Student prompts (lightly edited for spelling and grammar): "Now we need to draft the use-of-AI PDF with the information in the use-of-AI Markdown file. Try to give a short PDF, max 2/3 pages, with all the relevant information; say how it was written and who did it"; "Yes, replace it, commit and push to main."
+- AI contribution: read this log, `DECISIONS.md`, the git history and the brief; drafted the two-page `paper/use_of_ai.tex`, replacing the earlier one-page version; selected the prompts and searches and translated the Italian prompts.
+- Points the AI raised with the student: who did what is taken from commits and log entries; the log records no separate replication by the students; it does not say who drafted the Part 2 text; and it does not support the earlier version's statement that the students asked for and approved the HAC-based Wald test.
+- Outcome: the student approved replacing the document, without commenting on these points one by one.
+- Checks by the AI: two pages, no LaTeX warnings, both pages inspected; all 97 unit tests pass. No analysis was rerun and no web search was used.
