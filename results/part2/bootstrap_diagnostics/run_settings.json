@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "replications_per_model": 999,
+  "seed": 20261222,
+  "cases": [
+    {
+      "id": 0,
+      "frequency": "daily",
+      "model": "GJR-t",
+      "nobs": 3685,
+      "start": "2005-05-12",
+      "end": "2019-10-09",
+      "parameters": {
+        "mu": 0.000743857632119184,
+        "omega": 2.9648849751834017e-06,
+        "alpha[1]": 0.01813311449971494,
+        "gamma[1]": 0.07919316091629777,
+        "beta[1]": 0.9382286984633984,
+        "nu": 5.530359939944603
+      },
+      "backcast": 0.0002860480301937723,
+      "lags": [
+        5,
+        10,
+        20
+      ],
+      "starts": [
+        [
+          "default",
+          null
+        ],
+        [
+          "Gaussian_nu_5.0",
+          [
+            0.08553912025989116,
+            0.02155235736685963,
+            0.011218098817429613,
+            0.0513719004408614,
+            0.9578363328461503,
+            5.0
+          ]
+        ],
+        [
+          "Gaussian_nu_10.0",
+          [
+            0.08553912025989116,
+            0.02155235736685963,
+            0.011218098817429613,
+            0.0513719004408614,
+            0.9578363328461503,
+            10.0
+          ]
+        ],
+        [
+          "Gaussian_nu_30.0",
+          [
+            0.08553912025989116,
+            0.02155235736685963,
+            0.011218098817429613,
+            0.0513719004408614,
+            0.9578363328461503,
+            30.0
+          ]
+        ]
+      ],
+      "observed": [
+        {
+          "key": "LB_z_t_5",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 5,
+          "statistic": 8.788910542702459,
+          "conventional_p": 0.11778585905535631
+        },
+        {
+          "key": "LB_z_t_10",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 10,
+          "statistic": 13.398650140815727,
+          "conventional_p": 0.20222879079251083
+        },
+        {
+          "key": "LB_z_t_20",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 20,
+          "statistic": 31.303662592423773,
+          "conventional_p": 0.051307118171983586
+        },
+        {
+          "key": "LB_z_t_squared_5",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 5,
+          "statistic": 2.33983418527894,
+          "conventional_p": 0.8003989731078226
+        },
+        {
+          "key": "LB_z_t_squared_10",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 10,
+          "statistic": 5.113437272911258,
+          "conventional_p": 0.8834725244549958
+        },
+        {
+          "key": "LB_z_t_squared_20",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 20,
+          "statistic": 13.882806988860382,
+          "conventional_p": 0.8363878139237856
+        },
+        {
+          "key": "Engle_Ng_joint",
+          "test": "Engle-Ng joint",
+          "series": "z_t_squared",
+          "lag": 1,
+          "statistic": 0.9064327795772673,
+          "conventional_p": 0.8238751602231205
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "frequency": "daily",
+      "model": "EGARCH-t",
+      "nobs": 3685,
+      "start": "2005-05-12",
+      "end": "2019-10-09",
+      "parameters": {
+        "mu": 0.0006666919564723333,
+        "omega": -0.07494017171947978,
+        "alpha[1]": 0.10685793809177013,
+        "gamma[1]": -0.0731346381338328,
+        "beta[1]": 0.9899632473433114,
+        "nu": 5.659796378535628
+      },
+      "backcast": 0.0002860480301937723,
+      "lags": [
+        5,
+        10,
+        20
+      ],
+      "starts": [
+        [
+          "default",
+          null
+        ],
+        [
+          "Gaussian_nu_5.0",
+          [
+            0.07505697706112656,
+            0.0110503969335565,
+            0.06937308565851152,
+            -0.05287570017278237,
+            0.993244453725443,
+            5.0
+          ]
+        ],
+        [
+          "Gaussian_nu_10.0",
+          [
+            0.07505697706112656,
+            0.0110503969335565,
+            0.06937308565851152,
+            -0.05287570017278237,
+            0.993244453725443,
+            10.0
+          ]
+        ],
+        [
+          "Gaussian_nu_30.0",
+          [
+            0.07505697706112656,
+            0.0110503969335565,
+            0.06937308565851152,
+            -0.05287570017278237,
+            0.993244453725443,
+            30.0
+          ]
+        ]
+      ],
+      "observed": [
+        {
+          "key": "LB_z_t_5",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 5,
+          "statistic": 8.1280923655285,
+          "conventional_p": 0.14931606551563004
+        },
+        {
+          "key": "LB_z_t_10",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 10,
+          "statistic": 13.515000878324093,
+          "conventional_p": 0.1962849039562232
+        },
+        {
+          "key": "LB_z_t_20",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 20,
+          "statistic": 32.22172735815764,
+          "conventional_p": 0.04099223841007511
+        },
+        {
+          "key": "LB_z_t_squared_5",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 5,
+          "statistic": 2.9932139398970468,
+          "conventional_p": 0.7010321115234744
+        },
+        {
+          "key": "LB_z_t_squared_10",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 10,
+          "statistic": 4.628923094474643,
+          "conventional_p": 0.9145496707843432
+        },
+        {
+          "key": "LB_z_t_squared_20",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 20,
+          "statistic": 11.584474742495342,
+          "conventional_p": 0.9296360796176605
+        },
+        {
+          "key": "Engle_Ng_joint",
+          "test": "Engle-Ng joint",
+          "series": "z_t_squared",
+          "lag": 1,
+          "statistic": 0.31660334375844057,
+          "conventional_p": 0.9568761861162621
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "frequency": "weekly",
+      "model": "GJR-t",
+      "nobs": 751,
+      "start": "2005-05-20",
+      "end": "2019-10-04",
+      "parameters": {
+        "mu": 0.004163097138474067,
+        "omega": 3.633165596493154e-05,
+        "alpha[1]": 0.011640064348472968,
+        "gamma[1]": 0.11528338268010403,
+        "beta[1]": 0.9076625196847989,
+        "nu": 8.424286936500566
+      },
+      "backcast": 0.0014391621169942985,
+      "lags": [
+        4,
+        8,
+        12
+      ],
+      "starts": [
+        [
+          "default",
+          null
+        ],
+        [
+          "Gaussian_nu_5.0",
+          [
+            0.3466525064809038,
+            0.22430298348343775,
+            0.020098224746263993,
+            0.0722351998694966,
+            0.929814462272159,
+            5.0
+          ]
+        ],
+        [
+          "Gaussian_nu_10.0",
+          [
+            0.3466525064809038,
+            0.22430298348343775,
+            0.020098224746263993,
+            0.0722351998694966,
+            0.929814462272159,
+            10.0
+          ]
+        ],
+        [
+          "Gaussian_nu_30.0",
+          [
+            0.3466525064809038,
+            0.22430298348343775,
+            0.020098224746263993,
+            0.0722351998694966,
+            0.929814462272159,
+            30.0
+          ]
+        ],
+        [
+          "nested_GARCH_t",
+          [
+            0.504903050493703,
+            0.2947806573907008,
+            0.07587617068025254,
+            0.0,
+            0.9087406844097944,
+            8.798141621674846
+          ]
+        ]
+      ],
+      "observed": [
+        {
+          "key": "LB_z_t_4",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 4,
+          "statistic": 9.223889814440213,
+          "conventional_p": 0.05574054039858575
+        },
+        {
+          "key": "LB_z_t_8",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 8,
+          "statistic": 12.779018400728512,
+          "conventional_p": 0.11968246171021207
+        },
+        {
+          "key": "LB_z_t_12",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 12,
+          "statistic": 20.410988082691347,
+          "conventional_p": 0.05970002650508633
+        },
+        {
+          "key": "LB_z_t_squared_4",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 4,
+          "statistic": 0.6466530954452919,
+          "conventional_p": 0.9577410221233353
+        },
+        {
+          "key": "LB_z_t_squared_8",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 8,
+          "statistic": 14.886738660619246,
+          "conventional_p": 0.06138553348502354
+        },
+        {
+          "key": "LB_z_t_squared_12",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 12,
+          "statistic": 24.371103133450873,
+          "conventional_p": 0.018100861446011998
+        },
+        {
+          "key": "Engle_Ng_joint",
+          "test": "Engle-Ng joint",
+          "series": "z_t_squared",
+          "lag": 1,
+          "statistic": 1.9708606018673525,
+          "conventional_p": 0.5784766703705273
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "frequency": "weekly",
+      "model": "AR1-GJR-t",
+      "nobs": 751,
+      "start": "2005-05-20",
+      "end": "2019-10-04",
+      "parameters": {
+        "c": 0.004933173603989186,
+        "phi": -0.11272589049079719,
+        "omega": 3.623619682721094e-05,
+        "alpha[1]": 0.015306824354679477,
+        "gamma[1]": 0.10878756319550305,
+        "beta[1]": 0.9062987552592133,
+        "nu": 8.15343259032012
+      },
+      "backcast": 0.0014391621169942985,
+      "lags": [
+        4,
+        8,
+        12
+      ],
+      "starts": [
+        [
+          "nested_constant_mean",
+          [
+            0.41630971384740667,
+            0.0,
+            0.36331655964931536,
+            0.011640064348472968,
+            0.11528338268010403,
+            0.9076625196847989,
+            8.424286936500566
+          ]
+        ],
+        [
+          "negative_phi",
+          [
+            0.45794068523214737,
+            -0.1,
+            0.36331655964931536,
+            0.011640064348472968,
+            0.11528338268010403,
+            0.9076625196847989,
+            8.424286936500566
+          ]
+        ],
+        [
+          "positive_phi",
+          [
+            0.374678742462666,
+            0.1,
+            0.36331655964931536,
+            0.011640064348472968,
+            0.11528338268010403,
+            0.9076625196847989,
+            8.424286936500566
+          ]
+        ],
+        [
+          "default",
+          null
+        ]
+      ],
+      "observed": [
+        {
+          "key": "LB_z_t_4",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 4,
+          "statistic": 2.8369373747541964,
+          "conventional_p": 0.5854736382445557
+        },
+        {
+          "key": "LB_z_t_8",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 8,
+          "statistic": 6.882246340463346,
+          "conventional_p": 0.5493891879693815
+        },
+        {
+          "key": "LB_z_t_12",
+          "test": "Ljung-Box",
+          "series": "z_t",
+          "lag": 12,
+          "statistic": 15.10782989959809,
+          "conventional_p": 0.2355924475624516
+        },
+        {
+          "key": "LB_z_t_squared_4",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 4,
+          "statistic": 0.8498470226369368,
+          "conventional_p": 0.9316431952555773
+        },
+        {
+          "key": "LB_z_t_squared_8",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 8,
+          "statistic": 15.052232289370941,
+          "conventional_p": 0.05813775767779227
+        },
+        {
+          "key": "LB_z_t_squared_12",
+          "test": "Ljung-Box",
+          "series": "z_t_squared",
+          "lag": 12,
+          "statistic": 23.764685638859135,
+          "conventional_p": 0.02189256898198424
+        },
+        {
+          "key": "Engle_Ng_joint",
+          "test": "Engle-Ng joint",
+          "series": "z_t_squared",
+          "lag": 1,
+          "statistic": 3.3143381690594333,
+          "conventional_p": 0.3456520190500106
+        }
+      ]
+    }
+  ],
+  "options": {
+    "maxiter": 3000,
+    "ftol": 1e-10
+  },
+  "input_sha256": {
+    "results/part2/daily/model_summary.json": "ca8d2ccefdcf3f490c7cda7112002a6084f97f15141d4311313270e66fda6f51",
+    "results/part2/final_comparison/daily/engle_ng_tests.csv": "4dd5368e5cbb8e743b69b15d5c8c9661237554d258a8993d03ec67f3e0c02c5f",
+    "results/part2/final_comparison/daily/models.json": "2fdb7b900405924360a2be7a6f2a62d66084ac60aae5bc4ec2c5ecaad9aea42b",
+    "results/part2/final_comparison/daily/residual_tests.csv": "a6338134352d839e8af548c678cd0fad8c2ae8306ba6e73348edb4a9fc8f504d",
+    "results/part2/final_comparison/daily/student_fitted_paths.csv": "e69f4f7fa86d8cc63dbdcfead1b5537cc079b511c6989d973edae73d4bee668b",
+    "results/part2/final_comparison/daily/student_optimizer_attempts.json": "60e79b527e5ff37caa3a8d47fb8b1855323ee3165ef55fb5f4054cab32c47eb1",
+    "results/part2/final_comparison/weekly/engle_ng_tests.csv": "d2ba20596c393762acfcda127612da728152e3c8356b26e9a88d33cae7217b01",
+    "results/part2/final_comparison/weekly/models.json": "591fcaa12122213ae5fc80260488a61457b35b5de9b37747a4a63814dc30561b",
+    "results/part2/final_comparison/weekly/residual_tests.csv": "f079a099c12f6503120336e2e78e01d36bf38ad1966d47c75b3dd2c6568bb7ee",
+    "results/part2/final_comparison/weekly/student_fitted_paths.csv": "d0d8911a92aa3055bed4425ae3fabb270274eae819e333eeb82415975b8131f6",
+    "results/part2/final_comparison/weekly/student_optimizer_attempts.json": "8a06a145ed4b6112ffe17800604e6ebab52296520ee9091f35851f329431068b",
+    "results/part2/weekly/model_summary.json": "ac7b6799ae7dde04c2452873a048eab09377ebc902b15680deb0bec4c596b6fd",
+    "results/part2/weekly_ar_comparison/ar_fitted_paths.csv": "6d0273754e14eec2730c2f168d26f76c7c218223983f233d1b84de3d1291b82f",
+    "results/part2/weekly_ar_comparison/engle_ng_tests.csv": "1c6e4252492cbfbd6462dd1162c46f29d30b1dcdf504c727b2846ad0633db554",
+    "results/part2/weekly_ar_comparison/models.json": "f2811b4222aa0c69ff69ae5b2199536a6d90c1a5991ae601610ecae0832f181c",
+    "results/part2/weekly_ar_comparison/optimizer_attempts.json": "a77685cef26d1057b2ea2d75a600929e17c00798135e631627a5f8a4b3119ea8",
+    "results/part2/weekly_ar_comparison/residual_tests.csv": "d5594006d944e24050f9032b0379928b8a1431466954c35e7d9cb78521460fec"
+  },
+  "code_sha256": {
+    "scripts/part2_bootstrap_diagnostics.py": "cad0bb6045543500c38b0d788dc16c0b7bd96efdc75eaa9ce83c6eef93d1c6b0",
+    "scripts/part2_student_models.py": "18647b7a4a4889ffb31469e14e02917e31b516416a906d128d784ba0f64fb1fc",
+    "scripts/part2_volatility_models.py": "7eeb5dbdd8a96fe737cc75537fef136e76f714183af4c68eac41f604afa9fcdc",
+    "scripts/part2_weekly_ar_gjr.py": "f7907cb881ff4896ba654cf643bffbf48c3e3679dad92129e5e74b37cf6ec341",
+    "scripts/compare_part2_models.py": "4337db9e1d668fcf3ee7b6a2e4decd3e8c91310f095fbb63e72f1b67e963b369",
+    "scripts/fit_part2_garch.py": "4d953e73b5a728a2a80dd21690b9399b951d7f65832be43a10b80f1ca41a6019"
+  },
+  "initialization": "conditional on saved fixed backcast; no warmup; AR r0=0"
+}

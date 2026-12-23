@@ -1,0 +1,5 @@
+frequency,model,requested,valid,simulation_failures,refit_failures,numerical_filter_failures,diagnostic_failures,optimizer_attempts,unsuccessful_attempts,attempts_with_warnings,nu_at_lower_bound,nu_at_upper_bound
+daily,GJR-t,999,998,0,1,0,0,4995,34,34,0,0
+daily,EGARCH-t,999,999,0,0,0,0,4995,0,0,0,0
+weekly,GJR-t,999,999,0,0,0,0,5994,3,3,0,0
+weekly,AR1-GJR-t,999,999,0,0,0,0,4995,0,0,0,0

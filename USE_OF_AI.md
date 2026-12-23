@@ -1384,6 +1384,113 @@ Associated commit: Merge PART-2 into main.
 - Ran the entire combined unit-test suite: 42 passed. Parsed all 18 Python scripts/test files. Independently compared the working files with source Git blobs: all 276 unique non-documentation files match exactly, with no changed data, code, numerical results, figures or compiled paper files. Checked documentation preservation and absence of conflict markers. These are AI-performed integration checks, not a new econometric rerun or independent student verification.
 - No research/search queries, new model, data source, holdout analysis, regenerated paper/figure or Part III work was introduced. The merge does not imply new student approval of selected-model adequacy. Verify both updated logs are staged in the merge commit, publish main, and verify remote commit identity and that both source tips are ancestors. Publication completion is checked after the commit/push rather than asserted prematurely in this entry.
 
+## 2026-12-22 — Student approval of final Part II model selection
+
+Associated commit: Record final student-approved Part II model selection.
+
+### Student prompts
+
+The preceding diagnostic question (lightly edited for spelling and grammar):
+
+> Perché sembra sempre che le curvature diminuiscano attorno a tre deviazioni standard negative? L'ho visto anche con altri dati.
+
+The subsequent explicit student decision and publication instruction (verbatim):
+
+> ok. Direi che abbiamo scelto i due modelli. Scrivilo su github ***
+
+### AI contribution and student decision
+
+- In the preceding discussion, ChatGPT considered possible explanations for the apparent flattening of the estimated news-response function in the negative tail, including a subquadratic response, sparse local observations, estimation sensitivity and the role of lagged volatility. These are hypotheses, not established mechanisms. No universal threshold at three standard deviations was inferred. The PNP reference already controls for lagged variance, and its spline specification and uncertainty remain limitations.
+- The student explicitly approved the two specifications previously recommended in the Part II synthesis: daily constant-mean GJR-GARCH(1,1) with standardized Student-t innovations; weekly AR(1)-GJR-GARCH(1,1) with standardized Student-t innovations. This is a student model-selection decision, not merely an AI recommendation.
+- ChatGPT inspected the current repository instructions and cumulative logs and recorded the approval in both documentation files. No further fitting, external research, numerical validation, holdout analysis or forecasting was performed in this interaction. No claim of independent student replication or full model adequacy is made. Prior unfavorable diagnostics and PNP results remain preserved.
+
+## 2026-12-22 — Refitted parametric-bootstrap diagnostic calibration
+
+Associated commit: Calibrate Part II diagnostics by parametric bootstrap.
+
+### Relevant user prompt (verbatim)
+
+> Continue Part II on the `PART-2` branch.
+>
+> Check the robustness of the residual diagnostics used for model selection, considering only:
+>
+> - Daily: GJR-GARCH-t and EGARCH-t.
+> - Weekly: constant-mean GJR-GARCH-t and AR(1)-GJR-GARCH-t.
+>
+> Recompute the following tests using parametric bootstrap calibration:
+>
+> - Ljung-Box on standardized residuals.
+> - Ljung-Box on squared standardized residuals.
+> - Engle-Ng joint sign and size bias test.
+>
+> For each bootstrap replication, simulate returns under the fitted model, re-estimate the same specification and recompute the diagnostic statistics.
+>
+> Use 999 replications, a fixed random seed and the original sample sizes, lag orders and estimation conventions. Report convergence failures and Monte Carlo uncertainty. Do not silently discard failed replications.
+>
+> Produce a concise comparison table reporting conventional and bootstrap p-values, highlighting changes in rejection decisions at the 5% significance level.
+>
+> Assess whether the results materially affect our model selection. Distinguish model-based bootstrap calibration from robustness to arbitrary distributional misspecification.
+>
+> Do not estimate additional candidate specifications or access the holdout sample.
+>
+> Preserve previous results, update the documentation and AI logs according to `AGENTS.md`, and run relevant tests.
+>
+> Then push
+
+### Actual source review and research
+
+- Read AGENTS, existing README/log entries and the Student, weekly AR, filtering and diagnostic implementations. Inspected saved fitted paths, parameters, optimizer histories and conventional statistics. Fetched remote history and retained the newly published student model-selection approval at c1dbd44 alongside the prior main merge; resolved cumulative-log synchronization conflicts by preserving both complete histories. No approval of a new model or independent student verification is inferred.
+- Web search queries actually issued: `parametric bootstrap GARCH residual portmanteau diagnostic tests reestimate model`; `site.arch.readthedocs.io simulation EGARCH backcast starting_values`; `Phipson Smyth 2010 permutation p values never zero Monte Carlo`.
+- Consulted official arch fit/backcast/ARX documentation and installed arch 9.0.0 source for simulation, backcast transformations, scaling and initialization; online stable documentation identifies 7.2. Consulted the Engle-Ng primary Wiley text for the joint auxiliary-regression statistic, and Phipson-Smyth's primary abstract for Monte Carlo plus-one context. The exact randomization-test result is not claimed for an estimated composite-null parametric bootstrap. An attempted official SciPy proportion_ci page was inaccessible; local installed functionality is used for exact binomial Monte Carlo intervals. No market data or holdout information was sought.
+
+### AI implementation and attribution
+
+- Added a reproducible conditional Student-t parametric-bootstrap script for exactly four existing model/frequency pairs. Each assigned ID simulates a fresh training-length return path, re-estimates all parameters of the same specification and recomputes the original diagnostics. Preserved original backcasts, AR presample return, scale/bounds/optimizer conventions and diagnostic horizons/definitions; added a generating-parameter numerical start to the archived original starts without re-estimating Gaussian/nested candidates.
+- Implemented independent fitted-filter checks, deterministic per-slot seed streams, parent/worker data/output guards, full optimizer/failure records, lossless compressed checkpoints, fingerprint-checked resume, full-denominator failure bounds, plus-one p-values, Monte Carlo SE/binomial intervals and explicit 5% decision comparisons. All previous outputs remain outside the new write scope.
+- Chose and documented a conditional finite-start bootstrap rather than an unconditional stationary start, with no warmup or claim of finite EGARCH-t unconditional variance. Distinguished re-estimation calibration under the fitted law from arbitrary distributional/dynamic misspecification robustness, and from an exact composite-null test. Updated repository documentation and prepared a separate model-selection assessment based on the completed results.
+- Executed a smoke run with three simulations/refits for each of the four cases (12 valid slots) and ran the complete 54-test suite, including 12 new tests of recursions/mean dynamics, independent diagnostic definitions, unit transformations, seed streams, failure retention, Monte Carlo decisions and access guards. These are AI-performed implementation checks, not independent student replication. The full requested 999-per-model run and final verification are documented after completion below; no unfinished run is represented as completed here.
+
+### Completed results, revisions and final checks
+
+- Completed 999 assigned slots per case (3,996 total) with 3,995 valid. Daily GJR-t ID 510 failed all five SLSQP starts with status 8; it is retained without replacement. All 20,979 attempt records are archived, including 37 unsuccessful starts. An initial progress message misclassified the failed slot as a filter failure; inspection showed it was an optimizer failure and AI corrected the message. Final tables/logs report the actual category; no simulation/filter/diagnostic failures occurred.
+- Refined failed-slot Monte Carlo reporting after the run: only the tail-summary function and its report description changed. The final interval envelopes complete-B exact binomial intervals over all possible failed exceedance counts, and its plug-in MC SE is maximized over the failure bounds. Compared old/new ASTs to verify that all simulation, seeding, fitting, parameter transformation and diagnostic functions were identical. Archived the original execution source, recorded original/final hashes and raw-archive digests in `postprocessing_revision.json`, performed an audited compatible reporting-fingerprint migration and regenerated summaries through resume without a new draw/refit. All raw archives and the failed outcome remained unchanged. This reporting refinement is not a second bootstrap run.
+- Authored the comparison/assessment: three nominal 5% decisions reverse, all with MC intervals crossing 5%; daily GJR residual LB(20) becomes a bounded point rejection [0.046,0.047], daily EGARCH LB(20) becomes nonrejecting at 0.051, and weekly constant-GJR LB(4) becomes a borderline rejection at 0.048. Weekly AR residual LB stays nonrejecting; squared-residual LB(12) has bootstrap p=0.037 and interval [0.0263,0.0505], so its 5% classification is MC-sensitive. Joint Engle-Ng stays nonrejecting. AI recommends retaining the student-approved models with updated caveats; this is a robustness assessment, not a new student decision or proof of adequate specification.
+- Reran all 54 tests on final source. Independently checked every archived ID/seed, all likelihood selections/parameter transformations, all 28 p-values/bounds/MC SEs/intervals/decision flags, and all numerical status counts. Used independent beta quantiles for binomial envelopes. For IDs 1/999 of all four cases, independently checked library simulation, C variance recursion, dot-product LB, numpy least-squares Engle-Ng and Student likelihood; maximum discrepancies were below 8.2e-13 for statistics and 1.9e-12 for likelihoods. Twelve two-worker smoke refits exactly match the first three full-run refits per model with four workers, confirming scheduling-independent results for those samples.
+- Verified raw archives unchanged by reporting revisions, current input/code fingerprints, preservation of 276 earlier non-documentation files out of 279 tracked files, and only the intended README/DECISIONS/USE_OF_AI modifications. Data byte hashing was solely for preservation outside analysis. Stored the actual checks in `validation.json`. No parameter covariance or existing model estimate was relabeled as an independently verified student result. No additional candidate, arbitrary-distribution robustness claim, holdout-based analysis or Part III work was introduced.
+- The user explicitly requested pushing after completion. Stage the implementation, tests, new numerical/audit outputs, README and both updated logs together, verify both cumulative logs before committing, then push PART-2 and verify the remote hash. Completion of publication is checked afterward rather than asserted prematurely in this log.
+- Final handoff check: fingerprint-matched complete resume changed no output artifact and performed no new refit/draw; no incomplete checkpoints remain. Reviewed the full comparison and assessment. Final source/input digests and the test-source fingerprint are recorded, and the new student-approval source tip is included in the PART-2 history being committed.
+
+
+## 2026-12-22 — Student request about bootstrap ACF bands
+
+- Student prompt (Italian, spelling lightly corrected; logging marker omitted): “Ok, allora forse sarebbe meglio mettere le bande di confidenza risultanti dal parametric bootstrap piuttosto che quelle da +/-1.96/radice di T? Già che le abbiamo calcolate mi sembrano più accurate, cosa ne pensi?”
+- AI response: recommended pointwise 95% model-based bootstrap reference bands for the ACF of standardized and squared standardized residuals, using empirical lag-specific 2.5%/97.5% quantiles from the existing simulated/refitted models. Explained that the bands account for refitting under the maintained fitted Student-t GARCH null but are not general heteroskedasticity-robust or simultaneous confidence bands.
+- AI inspected the GitHub bootstrap script and daily GJR-t replication CSV. Individual ACF ordinates are not archived in the diagnostic statistics; the script records seed entropy, simulated-return hashes and decimal refitted parameters, permitting proposed deterministic reconstruction of the same paths and filters without repeating optimization. Reconstruction and verification have not yet been performed. Suggested checking saved return hashes and diagnostic statistics, and retaining explicit reporting of the failed daily replication. Only these documentation entries are implemented in this commit; no new estimation, figures or paper edits.
+
+
+## 2026-12-22 — Prompt for implementing bootstrap ACF bands
+
+- Student prompt (Italian, spelling lightly corrected; logging marker clarified in the subsequent message “era ****”): “Ok, fai un prompt per implementare nel paper le bande di confidenza calcolate a partire dal bootstrap parametrico anziché dagli intervalli canonici.”
+- AI produced the following Codex prompt:
+
+> Replace the conventional ±1.96/√T reference bands in the Part II standardized residual ACF plots with 95% pointwise parametric bootstrap reference bands.
+>
+> - Use the existing bootstrap replications for the selected daily GJR-t and weekly AR(1)-GJR-t models.
+> - Reconstruct simulated returns and standardized residuals using the archived seeds and refitted parameters. Do not repeat parameter optimization.
+> - Verify reconstruction against the saved return hashes and diagnostic statistics.
+> - For each displayed lag, compute the empirical 2.5% and 97.5% quantiles of the bootstrap ACFs of standardized and squared standardized residuals.
+> - Account transparently for the failed daily replication (998 valid daily and 999 valid weekly replications).
+> - Replace the shaded areas in the existing figures, preserving their layout, scale and graphical style.
+> - Leave the Q-Q plots unchanged.
+>
+> Update the figure caption in `paper/main.tex` accordingly. Refer to the new bands as "95% pointwise parametric bootstrap reference bands with model re-estimation", not as simultaneous confidence bands or generally heteroskedasticity-robust bands.
+>
+> Preserve previous numerical results and model selection. Compile and inspect the paper, update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, and run relevant verification checks.
+>
+> Do not stage, commit or push until reviewed.
+
+- AI supplied implementation instructions only; the reconstruction, graphical edits and paper verification were not performed by this assistant. The present commit updates the cumulative logs only, as authorized by the student's clarified four-asterisk marker.
+
 ## 2026-12-22 — Review draft: Part II of the LaTeX paper
 
 Proposed change: append Part II on main; no commit is created in this task.
@@ -2226,3 +2333,11 @@ Associated commit: Merge figure and table lists, move box under contents. Tool: 
 - Student contribution: rejected the AI's three-column layout and chose the new one.
 - AI contribution: merged the two lists and placed the box below the contents, in the left column.
 - Checks by the AI: 15 pages; the text of pages 2–15 is identical; wording and numbers unchanged; all internal links resolve.
+
+## 2026-12-23 — Merge the remaining PART-2 commits with Claude Code
+
+Associated commit: Merge remaining PART-2 work into main. Tool: Claude Code (Anthropic).
+
+- Student prompts (verbatim): "ok wait everything is pushed in origin we have the final pdf?"; "yes, then reorganize better the repo if necessary so that is better to read and navigate".
+- AI contribution: found that four PART-2 commits were missing from `main`, merged them after the student's approval, and resolved the conflicts in `README.md` and the two logs.
+- Checks by the AI: all 97 unit tests pass; no log entry of either branch was lost. The bootstrap itself was not rerun.
