@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  23 DEC 2026 15:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.6.7)  23 DEC 2026 15:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -445,9 +445,9 @@ var/daily_var.pdf> <../figures/part2/var/weekly_var.pdf>] [12
 File: ../figures/part3/bootstrap_var_interval.pdf Graphic file (type pdf)
 <use ../figures/part3/bootstrap_var_interval.pdf>
 Package pdftex.def Info: ../figures/part3/bootstrap_var_interval.pdf  used on i
-nput line 421.
+nput line 426.
 (pdftex.def)             Requested size: 348.26233pt x 132.4418pt.
- [13 <../figures/part3/bootstrap_var_interval.pdf>] [14] [15]
+ [13] [14 <../figures/part3/bootstrap_var_interval.pdf>] [15]
 (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -455,13 +455,13 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4284 strings out of 467525
- 76122 string characters out of 5418983
+ 4286 strings out of 467525
+ 76146 string characters out of 5418983
  490569 words of memory out of 5000000
- 33183 multiletter control sequences out of 15000+600000
- 635671 words of font info for 67 fonts, out of 8000000 for 9000
+ 33184 multiletter control sequences out of 15000+600000
+ 636017 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,736b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,907b,346s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -476,11 +476,12 @@ xlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texli
 ve/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texliv
 e/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/
 2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/20
-26/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb>
-Output written on main.pdf (15 pages, 1363864 bytes).
+26/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/202
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb>
+Output written on main.pdf (15 pages, 1381366 bytes).
 PDF statistics:
- 730 PDF objects out of 1000 (max. 8388607)
- 328 compressed objects within 4 object streams
+ 735 PDF objects out of 1000 (max. 8388607)
+ 331 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
  176 words of extra memory for PDF output out of 10000 (max. 10000000)
 

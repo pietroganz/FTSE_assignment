@@ -264,6 +264,7 @@ Daily conditional coverage rejects at both levels. Weekly nonrejections, particu
 .venv/bin/python scripts/part3_figure.py                              # Figure 13, from the saved results
 .venv/bin/python scripts/part3_compare_bootstraps.py apply            # fixed, subsample, heavy-tail, block on Safran
 .venv/bin/python scripts/part3_compare_bootstraps.py simulate --samples 400 --reps 199   # Table 14, about 85 minutes
+.venv/bin/python scripts/part3_text_checks.py                         # leverage t, Hill estimates, bias check; under 1 minute
 .venv/bin/python -m unittest tests.test_part3_bootstrap_var tests.test_part3_compare_bootstraps -v
 ```
 
@@ -273,4 +274,6 @@ Fixed-design residual bootstrap for a zero-mean GARCH(1,1) estimated by Gaussian
 
 `part3_compare_bootstraps.py` (method descriptions in its docstring) writes to `results/part3/comparison/`: `safran_intervals.csv` (Table 13), `coverage.csv` and `coverage_samples.csv.gz` (Table 14), and the settings with code hashes in `apply_settings.json` and `simulate_settings.json`. Changing either Part III script invalidates these hashes. `other_seeds/seed_1`–`seed_5` repeat `apply` with seeds 1–5 (`--seed k --results-dir results/part3/comparison/other_seeds/seed_k`); the paper quotes them for the instability of the subsample interval.
 
-Several diagnostics quoted in the Part III text are computed ad hoc, not by a saved script: the Ljung–Box and Christoffersen independence tests on the residuals, residual skewness, leverage correlation, Hill indices, the Gaussian-quantile VaR and the Part 2 GJR-t VaR for the same day.
+`part3_text_checks.py` writes `results/part3/text_checks.json`: the residual leverage correlation with its robust t-statistic, the Hill estimates at 1%, 2.5% and 5%, and the bias of the VaR estimate and of the bootstrap when gains have a much heavier tail.
+
+Some diagnostics quoted in the Part III text are still computed ad hoc, not by a saved script: the Ljung–Box and Christoffersen independence tests on the residuals, residual skewness, the Gaussian-quantile VaR and the Part 2 GJR-t VaR for the same day.

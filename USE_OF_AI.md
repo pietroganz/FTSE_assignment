@@ -2202,3 +2202,12 @@ Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Tool:
   - The paper compiles without warnings, and the rendered pages were inspected.
   - The figure script was not rerun for this commit.
 - Not done: no independent replication by the student. Several diagnostics in the text were computed ad hoc by the AI, not by a saved script (listed in the README).
+
+## 2026-12-23 — Part 3: review with Claude Code
+
+Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3). Tool: Claude Code (Anthropic).
+
+- Student prompts (lightly edited for spelling and grammar): "Can you review Part 3 and see if it is a good answer, and if the arguments are sound, clear and understandable by a human?"; "OK, do the changes, but also how would you solve the smaller problems?"
+- AI contribution: reviewed the text against the brief, course slides and saved results; recomputed most quoted numbers; found the two weak arguments (the explanation of the 48% coverage case and the defence of reversed tails); wrote the text changes and `part3_text_checks.py`; checked citation details with Crossref searches.
+- Outcome: the student approved making the changes. No independent student replication.
+- Checks by the AI: 15 Part 3 tests pass; coverages reproduce `coverage.csv`; 15 pages, no warnings. The full simulation was not rerun, and the Part 2 VaR for the same day was not rechecked.

@@ -477,3 +477,14 @@ Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Code:
   - The fixed design's validity is not guaranteed if E(z⁴) = ∞.
   - Several diagnostics quoted in the text were computed ad hoc, not by a saved script (README lists them).
   - The data end on 18 December 2026, after the brief's 16 December deadline; raised with the student, not resolved.
+
+## 2026-12-23 — Part 3: review and clarifications
+
+Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3). Paper Part 3, `scripts/part3_text_checks.py`, `results/part3/text_checks.json`.
+
+- **Reversed tails kept.** Motivation: the limit is Gaussian, hence symmetric, if E(z⁴) < ∞; better coverage in our simulations and in Beutner et al. The course's percentile (basic) interval stays in Table 13.
+- **The 48% coverage case** is now attributed also to the interval type: basic covers 87% in the same samples. Median estimation error is +3.9% and median bootstrap shift +2.8%. Basic is not adopted, because it covers less in the other five cases.
+- **Leverage in the residuals** is reported as significant (robust t = −3.9), so i.i.d. is only approximate.
+- **Hill estimates** are reported at 1%, 2.5% and 5% (3.81, 3.51, 3.02).
+- Reference list added; Figure 13 moved. Main estimates and intervals unchanged.
+- **Limitation:** Falk and Kaufmann (1991) is known only through Beutner et al.
