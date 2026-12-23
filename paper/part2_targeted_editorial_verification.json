@@ -1,0 +1,50 @@
+{
+  "verified_on": "2026-12-23",
+  "change": "Nine requested targeted editorial/style changes; follows pending six-page editorial draft",
+  "part_I_source_and_five_renders_identical": true,
+  "unchanged_saved_data_and_result_files": 189,
+  "all_inline_table_numeric_contents_preserved": 11,
+  "PDF_pages": 11,
+  "part_II_pages": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "VaR_PDF_media_boxes_unchanged": {
+    "figures/part2/var/daily_var.pdf": [
+      0.0,
+      0.0,
+      512.36375,
+      417.76125
+    ],
+    "figures/part2/var/weekly_var.pdf": [
+      0.0,
+      0.0,
+      512.36375,
+      417.76125
+    ]
+  },
+  "plot_changes": {
+    "legend_font_multiplier": 1.25,
+    "marker_linear_dimension_multiplier": 1.4,
+    "scatter_area_multiplier": 1.96,
+    "VaR_line_width_before": 0.85,
+    "VaR_line_width_after": 1.0
+  },
+  "plotting_only": "Called plot_var on saved daily/weekly VaR forecasts. Patched main, fixed_quantiles, coverage_backtests, ARCHModel.fit and ARCHModel.simulate to raise if called.",
+  "checks": "Clean latexmk; all six Part II pages inspected; final 8\u20139 reinspected after caption/table keep-together wrapper; other final pages pixel-identical to inspected renders. All references resolve.",
+  "paper_sha256": {
+    "paper/main.tex": "50b0f7a50817dc9a4d19e6128404e5c5d62f560bd1a8177f473fca7bbe1f3157",
+    "paper/main.pdf": "8ca8f70847bddc39b2502f7ffde62a7f3af0c89c3eae825bf6e97f0e3f74c285"
+  },
+  "figure_sha256": {
+    "figures/part2/var/daily_var.pdf": "b6005fbc9967c096493d3be1dab9c34c8b5f73d2450f259c1432517d4f6af601",
+    "figures/part2/var/daily_var.png": "48783fb49e31f7759a4793e5034fa27868517af5ff7f0b8cc3823dd9b22044ad",
+    "figures/part2/var/weekly_var.pdf": "eec7c31a5060f874ecf440f1846462ef2f29ecbaac1d1ab05302cbb20e83c044",
+    "figures/part2/var/weekly_var.png": "5294b05dca4d53c035fa7beb9cb00987fb25a671ec9ae790f8051af3b7a40b81"
+  },
+  "stage_commit_push": "None"
+}

@@ -202,16 +202,16 @@ def plot_var(frequency, forecasts):
         ax.plot(sample.target, sample["return"], color=".65", linewidth=.5, label="Realized return")
         for method, color, style, marker in [("Student-t", "#ba401c", "-", "o"), ("FHS", "#245d92", "--", "x")]:
             v = forecasts[(forecasts.alpha == alpha) & (forecasts.method == method)]
-            ax.plot(v.target, v.return_quantile, color=color, linestyle=style, linewidth=.85, label=method)
+            ax.plot(v.target, v.return_quantile, color=color, linestyle=style, linewidth=1.0, label=method)
             hit = v[v.exceedance]
             marker_style = {"facecolors": "none", "edgecolors": color} if marker == "o" else {"color": color}
-            ax.scatter(hit.target, hit["return"], s=18 if marker == "o" else 12, marker=marker,
+            ax.scatter(hit.target, hit["return"], s=(18 if marker == "o" else 12) * 1.4**2, marker=marker,
                        linewidths=.7, label=f"{method} breach", zorder=4, **marker_style)
         ax.axhline(0, color=".6", linewidth=.4)
         ax.set_title(f"{frequency.capitalize()}: {100*alpha:g}% lower-tail threshold", loc="left", fontsize=9)
         ax.set_ylabel("Decimal return")
         ax.grid(alpha=.12)
-    axes[0].legend(loc="upper right", ncol=3, fontsize=6.9, frameon=False)
+    axes[0].legend(loc="upper right", ncol=3, fontsize=6.9 * 1.25, frameon=False)
     axes[-1].set_xlabel("Target trading date")
     fig.tight_layout(pad=.7)
     for ext in ("pdf", "png"):

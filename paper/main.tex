@@ -123,14 +123,12 @@ At 1\%, loss and gain indices are 3.06 and 3.51 daily, and 3.25 and 3.91 weekly.
 
 
 \clearpage
-\begin{center}
-\section*{Part 2}
-\end{center}
-
+\begin{center}\section*{Part 2}\end{center}
 \subsection*{Candidate specifications and model selection}
-Estimation uses 3,685 daily returns (12 May 2005--9 October 2019) and 751 weekly returns (20 May 2005--4 October 2019): the first two-thirds of each sample. We compare information criteria, residual diagnostics, news impacts and stylized facts.
+Estimation uses 3,685 daily and 751 weekly returns, corresponding to the first two-thirds of each sample (ending on 9 and 4 October 2019, respectively).
 
-\par\vspace{5pt}\begingroup\centering
+Volatility clustering motivates the standard GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses in Part~1 motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals of the Gaussian models motivate specifications with Student-$t$ innovations. We compare models using information criteria, residual diagnostics and their ability to reproduce the empirical properties documented in Part~1.
+\par\begingroup\centering
 \captionof{table}{Information criteria by model and sampling frequency}\label{tab:part2-ic}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -149,12 +147,12 @@ EGARCH-$t$ & $-19443.9$ & $-19406.6$ & $-2729.2$ & $-2701.5$\\
 AR(1)-GJR-$t$ & --- & --- & $-2736.7$ & $-2704.3$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{5pt}
-Daily EGARCH-$t$ wins AIC/BIC but implies infinite unconditional variance. We select GJR-$t$, retaining finite variance. Dashes denote unestimated cases; compare criteria only within frequency.
+\par\endgroup\vspace{4pt}
 
-Weekly AR(1)-GJR-$t$ improves AIC/BIC by 7.35/2.73 and reduces residual ACF(1) from $-.082$ to .021.
+For daily returns, EGARCH-$t$ minimizes AIC and BIC in Table~\ref{tab:part2-ic}, but its fitted dynamics imply infinite unconditional variance. We select GJR-$t$, second under both criteria, with a finite second but infinite fourth moment, consistent with Part~1's suggestive tail evidence. Dashes denote unestimated cases; criteria are comparable only within frequency.
 
-\subsection*{Selected specifications}
+For weekly returns, GJR-$t$ minimizes both information criteria among constant-mean specifications. Its standardized residuals exhibit negative first-order autocorrelation ($-.082$, preliminary HAC $p=.016$), motivating an AR(1) conditional mean. This extension reduces residual autocorrelation to .021 and improves AIC and BIC by 7.35 and 2.73 points, respectively.
+
 The selected models satisfy
 \begin{align}
 r_t &= c+\phi r_{t-1}+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\label{eq:part2-mean}\\
@@ -162,9 +160,8 @@ r_t &= c+\phi r_{t-1}+\varepsilon_t,\qquad \varepsilon_t=\sigma_t z_t,\label{eq:
 +\gamma\varepsilon_{t-1}^2\mathbf{1}_{\{\varepsilon_{t-1}<0\}}
 +\beta\sigma_{t-1}^2.\label{eq:part2-gjr}
 \end{align}
-Innovations $z_t$ are standardized Student-$t$; daily $\phi=0$. Estimates use conditional likelihood and robust standard errors, in decimal-return units.
-
-\par\vspace{5pt}\begingroup\centering
+In equations~\eqref{eq:part2-mean}--\eqref{eq:part2-gjr}, $z_t$ is i.i.d. standardized Student-$t$, with zero mean, unit variance and $\nu$ degrees of freedom; daily $\phi=0$. Conditional likelihood estimates and robust standard errors are reported in decimal-return units in Table~\ref{tab:part2-parameters}. Positive asymmetry coefficients imply stronger responses to negative innovations. Persistence $\alpha+\beta+\gamma/2$ is .996 daily and .976 weekly.
+\par\begingroup\centering
 \captionof{table}{Selected-model estimates, with robust standard errors in parentheses}\label{tab:part2-parameters}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
@@ -179,10 +176,10 @@ $\beta$ & .9382 (.0133) & .9063 (.0234)\\
 $\nu$ & 5.530 (.495) & 8.153 (2.250)\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{5pt}
+\par\endgroup\vspace{4pt}
 
-\newpage
-\subsection*{Diagnostics and news impacts}
+\subsection*{Specification analysis}
+We assess adequacy using Ljung--Box tests on standardized and squared standardized residuals, testing for remaining linear and volatility dependence, respectively. The joint Engle--Ng test assesses remaining sign and size bias. To account for parameter estimation under the fitted model, we calibrate the tests with 999 parametric-bootstrap replications and model re-estimation.
 % Existing vector panels are cropped only for presentation; no statistics are recomputed.
 \par\begingroup\centering
 \begin{minipage}{.94\linewidth}\centering
@@ -224,33 +221,79 @@ $\nu$ & 5.530 (.495) & 8.153 (2.250)\\
 &\multicolumn{2}{c}{Daily}&\multicolumn{2}{c}{Weekly}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Test & Conventional & Bootstrap & Conventional & Bootstrap\\\midrule
-LB($z$) & .0513 & .046--.047 & .2356 & .196\\
-LB($z^2$) & .8364 & .662--.663 & .0219 & .037\\
+LB($z$) & .0513 & \textbf{.046--.047} & .2356 & .196\\
+LB($z^2$) & .8364 & .662--.663 & \textbf{.0219} & \textbf{.037}\\
 Engle--Ng & .8239 & .757--.758 & .3457 & .267\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{3pt}
-Ljung--Box lags: 20 daily, 12 weekly. Daily bounds retain one failed refit. Both borderline Monte Carlo intervals cross .05; calibration is model-based.
+\par\endgroup\vspace{4pt}
 
+The Ljung--Box tests in Table~\ref{tab:part2-diagnostics} use 20 daily and 12 weekly lags. Bold values indicate rejection at the 5\% significance level. Bootstrap p-value bounds account for one failed daily replication.
+
+For daily returns, bootstrap calibration yields a borderline rejection of zero residual autocorrelation, while providing no evidence of dependence in squared residuals. For weekly returns, no remaining linear autocorrelation is detected, but some volatility dependence remains. Neither model is rejected by the joint Engle--Ng test. The borderline daily residual and weekly squared-residual decisions are sensitive to Monte Carlo uncertainty: their 95\% intervals cross .05. Calibration is conditional on the fitted model, not robust to arbitrary misspecification. The Q-Q plots in Figure~\ref{fig:part2-diagnostics} fit the centre reasonably well, with remaining tail departures, particularly weekly.
+
+\subsection*{Replication of stylized facts}
+To assess whether the selected models reproduce the stylized facts of Part I, we simulate 500 paths per model, each of the same length as the corresponding estimation sample.
+\par\begingroup\centering
+\captionof{table}{Training statistics and medians of 500 saved simulated paths}\label{tab:part2-stylized}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Daily}&\multicolumn{2}{c}{Weekly}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Statistic & Empirical & Simulated & Empirical & Simulated\\\midrule
+ACF(1), returns & $-0.037$ & $-0.001$ & $-0.096$ & $-0.113$\\
+ACF(1), absolute returns & $0.176$ & $0.223$ & $0.179$ & $0.136$\\
+Sample kurtosis & $7.74$ & $11.09$ & $6.01$ & $5.24$\\
+Leverage, lead 1 & $-0.041$ & $-0.023$ & $-0.127$ & $-0.053$\\
+\bottomrule
+\end{tabular*}
+\par\endgroup\vspace{4pt}
+
+Table~\ref{tab:part2-stylized} shows that the simulated series broadly reproduce volatility clustering and heavy tails, although median simulated leverage correlations are weaker than those observed. The leverage statistic is $\operatorname{Corr}(r_t,r_{t+1}^2)$, computed from raw returns. The weekly AR(1) specification also captures the negative first-order autocorrelation of training returns.
+
+These simulated finite-sample statistics must be distinguished from theoretical population moments. At the estimated parameters, both models imply finite unconditional variances. The daily model implies an infinite fourth moment, consistent with the suggestive tail-index evidence of Part~1, whereas the weekly model implies a finite fourth moment. A finite simulated sample kurtosis does not establish existence of the corresponding population moment.
 \par\begingroup\centering
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/daily_nic.pdf}\hfill
 \includegraphics[width=.495\linewidth,trim=0 40bp 0 50bp,clip]{part2/pnp_nic/weekly_nic.pdf}
-\captionof{figure}{NICs: daily/weekly. Black: PNP; blue: model, with common variance within frequency. Bars: $\pm2$ conditional HAC SEs; open points: $n<20$.}\label{fig:part2-nic}
+\captionof{figure}{NICs: daily/weekly. Black: PNP; blue: model, with common variance within frequency. Bars: $\pm2$ conditional HAC standard errors, excluding first-stage estimation uncertainty; open points: $n<20$.}\label{fig:part2-nic}
 \par\endgroup
-Fitted persistence: .996/.976. Both laws have finite variance; only weekly a finite fourth moment. Simulations broadly reproduce clustering, tails and asymmetry. NICs depart at daily $-3$ SD; sparse weekly tails are inconclusive.
+Following Engle and Ng (1993), Figure~\ref{fig:part2-nic} compares theoretical News Impact Curves with partially nonparametric estimates, holding previous conditional variance fixed at a common value within each frequency. Both models reproduce stronger volatility responses to moderate negative innovations. The daily specification overestimates the response around $-3$ innovation standard deviations. The weekly specification broadly matches the empirical news impact curve for moderate shocks, while discrepancies in the tails should be interpreted with caution given the limited number of observations.
 
-\newpage
-\subsection*{Out-of-sample variance forecasts}
-Variances $h_t=\sigma_t^2$ update; parameters remain fixed. Daily five-step forecasts concern the fifth future return. Weekly aggregation sums same-origin daily forecasts over actual trading sessions (3--5), against $RV_w=\sum r_t^2$.
+\subsection*{Extreme losses}
+We reconsider the five largest losses at each frequency over the full sample, using conditional rather than unconditional moments:
+\begin{equation}
+z_t=\frac{r_t-m_t}{\sigma_t},\qquad m_t=c+\phi r_{t-1}.
+\label{eq:part2-extreme-z}
+\end{equation}
+\noindent\begin{minipage}{\linewidth}
+\input{../results/part2/extreme_losses/table.tex}
+\end{minipage}
 
+In equation~\eqref{eq:part2-extreme-z}, $m_t=c$ daily and $m_t=c+\phi r_{t-1}$ weekly, consistently with equation~\eqref{eq:part2-mean}. Conditional standardization reduces the magnitude of all ten extremes in Table~\ref{tab:part2-extreme-losses}. The largest daily loss, on 18 March 2020, decreases from 12.15 to 3.41 standard deviations, illustrating the importance of accounting for time-varying volatility.
+
+Nevertheless, residuals as large as $-5.44$ daily and $-4.81$ weekly remain, indicating that volatility dynamics alone do not account for all extreme observations. Conditional variances within the estimation sample are obtained from fitted filters, while subsequent values use fixed-parameter one-step forecasts. Each variance uses only lagged innovations and variances, before observing the corresponding return; training filters nevertheless use parameters estimated on the whole training sample.
+
+\subsection*{Out-of-sample volatility forecasts}
+Keeping parameters fixed, we update variances as returns arrive. One-step forecasts follow equation~\eqref{eq:part2-gjr}. For longer horizons, with $h_t=\sigma_t^2$,
+\begin{equation}
+\widehat h_{t+j\mid t}=\widehat\omega+
+(\widehat\alpha+\widehat\beta+\widehat\gamma/2)\widehat h_{t+j-1\mid t},\qquad j\geq2.
+\label{eq:part2-forecast}
+\end{equation}
 \par\begingroup\centering
-\includegraphics[width=.94\linewidth]{part2/forecasts/daily_forecasts.pdf}
+\includegraphics[width=.90\linewidth]{part2/forecasts/daily_forecasts.pdf}
 \captionof{figure}{Daily variance forecasts: one step above, five steps below; gray: $r_t^2$, orange: forecast.}\label{fig:part2-forecasts-daily}
-\par\endgroup\vspace{3pt}
+\par\endgroup
+Figure~\ref{fig:part2-forecasts-daily}'s five-step forecast concerns the fifth future daily return, not cumulative five-day variance. For a week of $k$ actual trading sessions, common-origin aggregation gives
+\begin{equation}
+\widehat{RV}^{D}_{t+k\mid t}=\sum_{j=1}^k\widehat h_{t+j\mid t},\qquad RV_{t+k}=\sum_{j=1}^k r_{t+j}^2.
+\label{eq:part2-weekly-rv}
+\end{equation}
 \par\begingroup\centering
-\includegraphics[width=.94\linewidth]{part2/forecasts/weekly_comparison.pdf}
-\captionof{figure}{Weekly realized variance (gray), aggregated daily forecasts (orange) and weekly forecasts (blue).}\label{fig:part2-forecasts-weekly}
-\par\endgroup\vspace{3pt}
+\includegraphics[width=.90\linewidth]{part2/forecasts/weekly_comparison.pdf}
+\captionof{figure}{Weekly realized variance (gray), common-origin aggregated daily forecasts (orange) and weekly forecasts (blue).}\label{fig:part2-forecasts-weekly}
+\par\endgroup
 \par\begingroup\centering
 \captionof{table}{Out-of-sample variance forecast losses; lower is better}\label{tab:part2-forecasts-losses}
 \small
@@ -264,35 +307,19 @@ Daily GJR-$t$, weekly aggregation & 375 & 52.8375 & $-5.38550$\\
 Weekly AR(1)-GJR-$t$, one step & 375 & 63.4810 & $-5.32702$\\
 \bottomrule
 \end{tabular*}
-\par\endgroup\vspace{3pt}
-Weekly comparisons use 375 aligned weeks (18 October 2019--18 December 2026), excluding the first overlapping week. MSE is in decimal-return fourth-power units; QLIKE is $\log f+y/f$. Daily aggregation lowers weekly MSE by 16.8\%; proxy noise limits interpretation.
-
-\newpage
-\subsection*{One-step value-at-risk forecasts}
-We reuse the one-step forecasts, holding parameters and training innovation quantiles fixed. For $\alpha\in\{.01,.05\}$, use standardized Student-$t$ or empirical training quantiles (FHS):
-\[
-q_{\alpha,t}=m_t+\sqrt{h_t}\,c_\alpha,
-\quad \operatorname{VaR}^{\rm loss}_{\alpha,t}=-q_{\alpha,t},
-\quad I_t=\mathbf{1}\{r_t<q_{\alpha,t}\}.
-\]
-Evaluation covers 1,843 daily and 376 weekly returns.
-
-\par\vspace{5pt}\begingroup\centering
-\includegraphics[width=\linewidth]{part2/var/daily_var.pdf}
-\captionof{figure}{Daily VaR: 1\% above, 5\% below. Gray: decimal returns; orange: Student-$t$ threshold; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-daily-var}
-\par\endgroup
-
-\subsection*{Extreme losses}
-\input{../results/part2/extreme_losses/table.tex}
-Conditioning reduces the extremes; large residuals remain. Training values are fitted filters.
-
-\newpage
-\subsection*{Coverage and exceedance dependence}
-\par\begingroup\centering
-\includegraphics[width=\linewidth]{part2/var/weekly_var.pdf}
-\captionof{figure}{Weekly VaR; notation and markers as in Figure~\ref{fig:part2-daily-var}.}\label{fig:part2-weekly-var}
 \par\endgroup\vspace{4pt}
 
+The comparison uses 375 common out-of-sample weeks (18 October 2019--18 December 2026), excluding the first week whose forecast origin precedes the daily estimation cutoff. MSE and QLIKE average $(y-f)^2$ and $\log f+y/f$, respectively, where $y$ is the realized variance proxy and $f$ its forecast.
+
+\subsection*{Value-at-Risk and backtesting}
+We compute one-step VaR at 1\% and 5\% using
+\begin{equation}
+\operatorname{VaR}_{\alpha,t}=-\left(m_t+\sqrt{h_t}\,c_\alpha\right),
+\label{eq:part2-var}
+\end{equation}
+where $c_\alpha$ is a fitted standardized Student-$t$ quantile or an empirical training-residual quantile (filtered historical simulation, FHS). Parameters and quantiles remain fixed throughout evaluation. A breach is $r_t<-\operatorname{VaR}_{\alpha,t}$. We retain all 1,843 daily and 376 weekly forecasts.
+
+We assess VaR validity using Kupiec's unconditional coverage (UC) test and Christoffersen's independence (IND) and conditional coverage (CC) tests, which jointly assess the frequency and temporal dependence of exceedances.
 \par\begingroup\centering
 \captionof{table}{VaR exceedances and coverage $p$-values}\label{tab:part2-var}
 \small
@@ -302,14 +329,22 @@ Frequency/method & $\alpha$ & Expected & Observed & Rate(\%) & $p_{\rm UC}$ & $p
 Daily $t$/FHS & 1\% & 18.43 & 28 & 1.52 & \textbf{.037} & .073 & \textbf{.023}\\
 Daily $t$/FHS & 5\% & 92.15 & 94 & 5.10 & .844 & \textbf{.009} & \textbf{.033}\\
 \addlinespace
-Weekly $t$/FHS$^\dagger$ & 1\% & 3.76 & 8 & 2.13 & .056 & .555 & .134\\
+Weekly $t$/FHS & 1\% & 3.76 & 8 & 2.13 & .056 & .555 & .134\\
 Weekly $t$ & 5\% & 18.80 & 19 & 5.05 & .962 & .072 & .198\\
 Weekly FHS & 5\% & 18.80 & 16 & 4.26 & .497 & .168 & .309\\
 \bottomrule
 \end{tabular*}
 \par\endgroup\vspace{4pt}
-Combined rows have identical hit sequences; bold: $p<.05$. UC is Kupiec; IND/CC are Christoffersen tests conditional on the first hit. $\dagger$ Only 3.76 expected breaches, with no consecutive breaches. All transition tests have small expected cells; asymptotic calibration is weak. All tests are computable.
 
-Daily conditional coverage rejects at both levels: excess 1\% breaches and 5\% clustering. Weekly nonrejections are less reassuring at 1\%, where UC is borderline ($p=.0561$). FHS reduces weekly 5\% breaches from 19 to 16.
+\par\begingroup\centering
+\includegraphics[width=.495\linewidth]{part2/var/daily_var.pdf}\hfill
+\includegraphics[width=.495\linewidth]{part2/var/weekly_var.pdf}
+\captionof{figure}{VaR thresholds: daily left, weekly right; 1\% above, 5\% below. Gray: returns; orange: Student-$t$; dashed blue: FHS. Circles/crosses mark breaches. Thresholds equal negative loss VaR.}\label{fig:part2-var}
+\par\endgroup
+Figure~\ref{fig:part2-var} illustrates the VaR forecasts and their exceedances. Table~\ref{tab:part2-var} combines methods yielding identical exceedance sequences. Bold values indicate rejection at the 5\% significance level. Sparse expected transition counts, particularly for weekly VaR at 1\%, limit the reliability of asymptotic inference.
+
+For daily returns, conditional coverage is rejected at both levels. At 1\%, the number of exceedances exceeds its expected value (28 versus 18.43), whereas at 5\% the rejection reflects exceedance clustering rather than incorrect unconditional coverage.
+
+For weekly returns, none of the tests rejects at 5\%. However, the limited number of expected exceedances at the 1\% level weakens asymptotic inference. Filtered historical simulation produces broadly similar results to the parametric approach, with no clear evidence of superior calibration.
 
 \end{document}

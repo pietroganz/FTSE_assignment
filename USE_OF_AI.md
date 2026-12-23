@@ -1745,3 +1745,279 @@ Relevant user prompts (verbatim):
 - These instructions authorize staging, committing and pushing all completed extreme-loss work on main, superseding the earlier review restriction. No independent student verification is inferred.
 - Reread AGENTS and pending changes; verified the private GitHub repository/push permission, refreshed origin and confirmed synchronized heads. Rechecked fingerprints, the unchanged six-test record, clean compilation and five-page Part II budget. No analysis, fitting, simulation or research query was repeated.
 - Include both updated logs in the publication commit, then push and verify remote equality and a clean working tree. Completion is checked afterward rather than asserted prematurely.
+
+
+## 2026-12-23 — Student-approved Part II editorial revision (review draft)
+
+Relevant user prompt (verbatim from the supplied attachment):
+
+> Revise Part II of `paper/main.tex` on the `main` branch according to the following approved editorial decisions.
+>
+> ## General instructions
+>
+> - Part I is the benchmark for writing style, notation, layout, captions, table formatting and level of methodological detail.
+> - Preserve Part I entirely unchanged.
+> - Aim for six pages for Part II, instead of the current five.
+> - Use complete, concise sentences rather than telegraphic statements. Motivate methodological choices, present empirical evidence and discuss its implications.
+> - Explicitly reference tables, figures and equations in the text, as in Part I.
+> - Preserve all existing numerical results and selected models.
+> - Do not perform new estimation, simulations, bootstrap replications or econometric analyses.
+> - Verify all numerical statements against the existing saved results.
+> - Maintain continuous equation, table and figure numbering.
+>
+> Follow the section order and approved text below. Minor editorial adjustments are allowed to improve consistency and fit the page limit, but do not remove substantive methodological arguments.
+>
+> ## 1. Candidate specifications and model selection
+>
+> Retain the existing information criteria table.
+>
+> Restore the motivation for the candidate specifications and the selected models using the following text:
+>
+> Estimation uses 3,685 daily and 751 weekly returns, corresponding to the first two-thirds of each sample.
+>
+> Volatility clustering motivates the standard GARCH specification. Its estimated persistence (.996 daily and .990 weekly) motivates IGARCH, while the evidence of asymmetric volatility responses in Part I motivates GJR-GARCH and EGARCH. Heavy tails in the standardized residuals of the Gaussian models motivate specifications with Student-t innovations.
+>
+> We compare models using information criteria, residual diagnostics and their ability to reproduce the empirical properties documented in Part I.
+>
+> [Existing information criteria table]
+>
+> For daily returns, EGARCH-t minimizes both AIC and BIC. However, its fitted dynamics imply an infinite unconditional variance. We therefore select GJR-t, which ranks second under both criteria and implies a finite second but infinite fourth moment, consistent with the suggestive tail-index evidence of Part I.
+>
+> For weekly returns, GJR-t minimizes both information criteria among constant-mean specifications. Its standardized residuals exhibit negative first-order autocorrelation (−.082, preliminary HAC p-value .016), motivating an AR(1) conditional mean. This extension reduces residual autocorrelation to .021 and improves AIC and BIC by 7.35 and 2.73 points, respectively.
+>
+> Retain the existing selected-model equations and parameter estimates table. Explicitly define the standardized Student-t innovations as i.i.d. with zero mean, unit variance and ν degrees of freedom.
+>
+> Explain that the positive asymmetry coefficients imply stronger volatility responses to negative innovations. Report the estimated persistence α + β + γ/2 for both models.
+>
+> ## 2. Specification analysis
+>
+> Retain the existing six-panel residual diagnostic figure, including:
+>
+> - ACFs of standardized residuals.
+> - ACFs of squared standardized residuals.
+> - Q-Q plots against the fitted standardized Student-t distributions.
+> - Existing pointwise parametric bootstrap reference bands.
+>
+> Retain the complete diagnostic table, including both conventional and bootstrap p-values. This comparison is consistent with the methodological presentation of Part I.
+>
+> Use the following text:
+>
+> We assess the adequacy of the selected specifications using Ljung–Box tests on standardized and squared standardized residuals, testing for remaining linear and volatility dependence, respectively. The joint Engle–Ng test assesses remaining sign and size bias.
+>
+> To account for parameter estimation under the fitted model, we calibrate the tests by parametric bootstrap with 999 replications and model re-estimation.
+>
+> [Existing diagnostic figure and table]
+>
+> For daily returns, bootstrap calibration yields a borderline rejection of zero residual autocorrelation, while providing no evidence of dependence in squared residuals. For weekly returns, no remaining linear autocorrelation is detected, but some volatility dependence remains. Neither model is rejected by the joint Engle–Ng test. The borderline daily residual and weekly squared-residual rejection decisions are sensitive to Monte Carlo uncertainty.
+>
+> Retain the explanation of the failed daily replication and clarify that bootstrap calibration is conditional on the fitted model, not robust to arbitrary misspecification.
+>
+> Inspect the existing Q-Q plots and add one concise, evidence-based sentence discussing distributional fit.
+>
+> ## 3. Replication of stylized facts
+>
+> Create a separate subsection addressing the assignment's question of whether the selected models reproduce the stylized facts documented in Part I.
+>
+> Use the existing results from the 500 simulated paths for each selected model. Do not run new simulations.
+>
+> Include a compact table comparing empirical training-sample statistics with simulated medians and, if space permits, the corresponding 95% simulation ranges.
+>
+> Include the following statistics:
+>
+> | Statistic | Daily empirical | Daily simulated median | Weekly empirical | Weekly simulated median |
+> |---|---:|---:|---:|---:|
+> | ACF(1) of returns | Retrieve saved value | Retrieve saved value | −.096 | −.113 |
+> | ACF(1) of absolute returns | .176 | .223 | .179 | .136 |
+> | Sample kurtosis | 7.74 | 11.09 | 6.01 | 5.24 |
+> | Leverage correlation, lead 1 | −.041 | −.023 | −.127 | −.053 |
+>
+> Verify all values and define the precise leverage statistic used. Clearly distinguish simulated finite-sample statistics from theoretical population moments.
+>
+> Use the following discussion:
+>
+> To assess whether the selected models reproduce the empirical properties of returns, we simulate 500 paths of the same length as the estimation samples.
+>
+> [Simulation results table]
+>
+> The simulated series broadly reproduce volatility clustering and heavy tails, although the median simulated leverage correlations are weaker than those observed in the data. The weekly AR(1) specification also captures the negative first-order autocorrelation of training returns.
+>
+> At the estimated parameters, both models imply finite unconditional variances. The daily model implies an infinite fourth moment, consistent with the tail-index evidence of Part I, whereas the weekly model implies a finite fourth moment.
+>
+> [Existing daily and weekly News Impact Curves]
+>
+> Following Engle and Ng (1993), we compare the theoretical News Impact Curves with partially nonparametric estimates, holding previous conditional variance fixed at a common value within each frequency. Both models reproduce stronger volatility responses to moderate negative innovations. However, the daily specification overestimates the response around −3 innovation standard deviations, while the weekly specification exhibits discrepancies in curvature. The limited number of extreme observations warrants caution in interpreting tail responses.
+>
+> Retain both existing NIC figures and the explanation of conditional HAC standard errors and sparse observations. Do not modify their estimates.
+>
+> ## 4. Extreme losses
+>
+> Move the existing extreme-loss subsection and table from their current position between the VaR subsections to immediately after the stylized facts and before volatility forecasting.
+>
+> Retain the entire existing table, including daily and weekly losses.
+>
+> Use the following text:
+>
+> We reconsider the five largest losses at each frequency over the full sample, standardizing returns by their estimated conditional rather than unconditional moments:
+>
+> \[
+> z_t=\frac{r_t-m_t}{\sigma_t}.
+> \]
+>
+> [Existing extreme-loss table]
+>
+> Conditional standardization reduces the magnitude of all ten extremes. The largest daily loss, on 18 March 2020, decreases from 12.15 to 3.41 standard deviations, illustrating the importance of accounting for time-varying volatility.
+>
+> Nevertheless, residuals as large as −5.44 daily and −4.81 weekly remain, indicating that volatility dynamics alone do not account for all extreme observations. Conditional variances within the estimation sample are obtained from fitted filters, while subsequent values use fixed-parameter one-step forecasts.
+>
+> Define m_t consistently with the selected conditional mean specification.
+>
+> ## 5. Out-of-sample volatility forecasts
+>
+> Retain the daily one-step and five-step forecast plots, the weekly forecast comparison plot and the existing forecast loss table.
+>
+> Reduce figure dimensions moderately where necessary, without compromising readability.
+>
+> Use the following text:
+>
+> Keeping the estimated parameters fixed, we update conditional variances as new returns become available. One-step forecasts follow directly from the estimated GJR recursion. For longer horizons,
+>
+> \[
+> \hat h_{t+j|t}=\hat\omega+
+> \left(\hat\alpha+\hat\beta+\frac{\hat\gamma}{2}\right)
+> \hat h_{t+j-1|t},\qquad j\geq2,
+> \]
+>
+> where \(h_t=\sigma_t^2\).
+>
+> [Daily one-step and five-step variance forecasts]
+>
+> The five-step forecast refers to the conditional variance of the fifth future daily return, rather than cumulative five-day variance.
+>
+> To compare weekly forecasts, we aggregate daily variance predictions from a common forecast origin. For a week comprising \(k\) trading sessions, the daily-model forecast and realized variance are respectively
+>
+> \[
+> \widehat{RV}^{D}_{t+k|t}=\sum_{j=1}^{k}\hat h_{t+j|t},
+> \qquad
+> RV_{t+k}=\sum_{j=1}^{k}r_{t+j}^2.
+> \]
+>
+> [Weekly variance forecasts and realized variance]
+>
+> [Existing forecast loss table]
+>
+> Over 375 common out-of-sample weeks, the daily model outperforms the weekly model under both MSE and QLIKE, reducing MSE by 16.8%. Higher-frequency observations therefore appear to improve weekly volatility forecasts in our sample, although realized variance remains a noisy proxy for latent volatility.
+>
+> Preserve the explanation of sample alignment, trading holidays and exclusion of the first overlapping week.
+>
+> Briefly define MSE and QLIKE using the implemented conventions. Acknowledge that raw squared returns are an imperfect variance proxy, particularly when conditional means are nonzero.
+>
+> Do not introduce a Diebold–Mariano test or claim statistically significant predictive superiority.
+>
+> ## 6. Value-at-Risk and backtesting
+>
+> Combine the current VaR and coverage subsections into a coherent subsection.
+>
+> Retain the existing backtesting table in full.
+>
+> Combine the daily and weekly VaR figures into a compact four-panel figure if this remains readable. If necessary to satisfy the six-page limit, omit the VaR figure from the paper while preserving the original files in the repository. This is the preferred place to save space.
+>
+> Use the following text:
+>
+> We compute one-step-ahead VaR forecasts at the 1% and 5% levels using
+>
+> \[
+> \operatorname{VaR}_{\alpha,t}
+> =-\left(m_t+\sqrt{h_t}\,c_\alpha\right),
+> \]
+>
+> where \(c_\alpha\) denotes either the quantile of the fitted standardized Student-t distribution or the empirical quantile of training standardized residuals (filtered historical simulation). Parameters and innovation quantiles remain fixed throughout the evaluation period.
+>
+> We assess VaR validity using Kupiec's unconditional coverage test, which tests whether the probability of an exceedance equals the nominal level, and Christoffersen's independence and conditional coverage tests, which assess first-order exceedance dependence and the joint validity of coverage and independence, respectively.
+>
+> [Combined VaR figure, if space permits]
+>
+> [Existing VaR exceedances and backtesting table]
+>
+> For daily returns, conditional coverage is rejected at both levels. At 1%, the number of exceedances exceeds its expected value (28 versus 18.43), whereas at 5% the rejection reflects exceedance clustering rather than incorrect unconditional coverage.
+>
+> For weekly returns, none of the tests rejects at 5%. However, the limited number of expected exceedances at the 1% level weakens asymptotic inference. Filtered historical simulation produces broadly similar results to the parametric approach, with no clear evidence of superior calibration.
+>
+> Retain the existing caveats regarding sparse expected transition counts, identical breach sequences and asymptotic inference.
+>
+> ## 7. Final layout and verification
+>
+> Prioritize the following when fitting Part II into six pages:
+>
+> 1. Preserve substantive methodological explanations and interpretations.
+> 2. Preserve all numerical tables.
+> 3. Preserve residual diagnostic and NIC figures.
+> 4. Reduce forecast figure dimensions if necessary.
+> 5. Compact or omit VaR figures before removing substantive text.
+>
+> Do not reduce global font size, margins or other formatting settings used in Part I.
+>
+> Avoid unnecessarily rigid page breaks, excessive whitespace and isolated headings. Ensure that the final layout follows the visual style of Part I.
+>
+> Compile the complete paper and inspect every page of Part II. Verify that Part I remains unchanged, all references and numbering are correct, and every assignment question is answered.
+>
+> Update `DECISIONS.md` and `USE_OF_AI.md` according to `AGENTS.md`, documenting that this editorial revision follows student-approved decisions and reuses existing econometric results.
+>
+> Report the final page count, any deviations from the approved draft, omitted figures and unresolved issues.
+>
+> Do not stage, commit or push until reviewed.
+
+
+- Read the attachment, AGENTS.md, README.md, existing decision/AI histories, current paper and saved results. Used the PDF skill to compile, render and inspect the paper. No web/research query was used.
+- Implemented the approved editorial order and methodological explanations. Added the saved-simulation summary table without generating paths; retained every previous numerical table and all original figure inputs. Compacted the two existing VaR figures into four panels, retained the six-panel diagnostic/NIC figures and moderately resized forecast plots. Added explanatory equations/references; Part I and global formatting remain unchanged. Optional simulation ranges are omitted for space; all substantive approved arguments are retained.
+- Verified saved statistics and model/moment conclusions, including the weekly AR motivation/IC gains, fixed-horizon/alignment/loss conventions, extreme-loss standardizations and VaR counts/tests. Read the original bootstrap comparison from archived commit 1845006711ff04a3118e58a0ada70e50fe879e74 because it is not present in the checkout; no bootstrap run or reconstruction was repeated. Existing Monte Carlo intervals/failure counts and all diagnostic table entries match it.
+- Clean latexmk build: eleven pages, with Part II occupying six. Inspected every Part II page and reinspected final pages 10–11 after the last figure insertion. Checked all references/unique labels and numbering, ten original inline table bodies, sixteen new simulation-summary entries, all five Part I rendered pages and the unchanged source prefix. Confirmed no changes to 303 tracked data/result/figure/code/test files. Actual check record: paper/part2_editorial_verification.json. No econometric tests were rerun because this is an editorial change; no estimation, simulation, bootstrap, model selection or holdout analysis was performed. No independent student verification is inferred. No staging, commit or push.
+
+
+## 2026-12-23 — Nine targeted Part II editorial/figure changes (review draft)
+
+Relevant user prompt excerpts (verbatim):
+
+> Make the following nine targeted editorial changes to `paper/main.tex` and the relevant figure-generation code.
+
+> bold all p-values below .05 and add the note: "Bold values indicate rejection at the 5% significance level."
+
+> "Bootstrap p-value bounds account for one failed daily replication."
+
+> "To assess whether the selected models reproduce the stylized facts of Part I, we simulate 500 paths per model, each of the same length as the corresponding estimation sample."
+
+> "The weekly specification broadly matches the empirical news impact curve for moderate shocks, while discrepancies in the tails should be interpreted with caution given the limited number of observations."
+
+> "Bars: ±2 conditional HAC standard errors, excluding first-stage estimation uncertainty."
+
+> "The comparison uses 375 common out-of-sample weeks (18 October 2019–18 December 2026), excluding the first week whose forecast origin precedes the daily estimation cutoff. MSE and QLIKE average ((y-f)^2) and (\log f+y/f), respectively, where (y) is the realized variance proxy and (f) its forecast."
+
+> "We assess VaR validity using Kupiec’s unconditional coverage (UC) test and Christoffersen’s independence (IND) and conditional coverage (CC) tests, which jointly assess the frequency and temporal dependence of exceedances."
+
+> improve readability by increasing legend font sizes by approximately 25%, exceedance marker dimensions by 40%, and slightly increasing VaR line widths. Preserve the existing figure layout, colours and dimensions within the paper. Regenerate the figure using saved results, without repeating econometric calculations.
+
+> "Figure 12 illustrates the VaR forecasts and their exceedances. Table 11 combines methods yielding identical exceedance sequences. Bold values indicate rejection at the 5% significance level. Sparse expected transition counts, particularly for weekly VaR at 1%, limit the reliability of asymptotic inference."
+
+> Retain the detailed methodological qualifications in the repository documentation. Remove any redundant explanation or unused footnote markers.
+
+> Preserve all numerical results and all unrelated text.
+> Do not perform new estimation, simulations or statistical analyses.
+> Compile and visually inspect the paper, maintaining the current page count.
+> Update the documentation according to `AGENTS.md`.
+>
+> Do not commit or push until reviewed.
+
+- Read AGENTS, current documentation, targeted LaTeX labels and existing VaR plotting code. Applied the nine approved changes; no research/search query. No substantive model, data or numerical result changed. Detailed caveats removed from paper remain documented in DECISIONS and saved analysis documentation.
+- Regenerated only daily/weekly VaR PDF/PNG plots by importing plot_var and passing saved forecasts.csv data. Actual protected invocation patched analysis main, fixed_quantiles, coverage_backtests, ARCHModel.fit and ARCHModel.simulate to raise if called. Increased legend fonts by 25%, marker linear dimensions by 40% (area multiplier 1.96) and VaR widths .85→1.0; verified identical PDF media boxes. No estimation, quantile calculation, backtesting or simulation was repeated.
+- Clean eleven-page build; inspect all six Part II pages and reinspect final pages 8–9 after preventing the extreme-loss caption/table split. Other final pages match already inspected renders byte-for-byte. Confirm all saved data/results unchanged, every table's numerical contents unchanged, references resolved, Part I source/preamble and five page renders identical. Record actual verification in paper/part2_targeted_editorial_verification.json. Older verification records describe historical drafts. These are AI checks, not independent student replication. Nothing staged, committed or pushed.
+
+
+## 2026-12-23 — Publish reviewed Part II editorial revisions
+
+Associated commit: Refine Part II exposition and figure readability.
+
+Relevant user prompt (verbatim):
+
+> push all
+
+- This authorizes staging, committing and pushing all pending work on main. Read AGENTS and reviewed pending file status. Refreshed origin and confirmed matching heads. Reverified the final paper/figure fingerprints, eleven-page total, unchanged Part I source/preamble, clean compilation log and whitespace check. No analytical work or research query was repeated; no independent student replication is inferred.
+- Include both updated logs in the commit, push to origin/main and verify remote equality and a clean working tree. These actions are preparation until their actual completion is checked.

@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797956820.6277 "main.tex" "main.pdf" "main" 1797956821.03835 0
+["pdflatex"] 1798023901.75441 "main.tex" "main.pdf" "main" 1798023902.13261 0
   "../figures/figure_1_prices.pdf" 1797938030.16474 98829 c5b8d905073be32085af59084eaafa66 ""
   "../figures/figure_2_returns.pdf" 1797938030.16791 91144 85aad16c85449e393d28f79fb9d36213 ""
   "../figures/figure_3_autocorrelations.pdf" 1797938030.1723 59206 31049761b7d1ed11dfbd3d3855e0f38d ""
@@ -12,8 +12,8 @@
   "../figures/part2/forecasts/weekly_comparison.pdf" 1797950378.60086 28675 947c05d819b95bc5ee852a9d87e7978e ""
   "../figures/part2/pnp_nic/daily_nic.pdf" 1797936442.03602 27017 1255595dc8207d833577c246e6290786 ""
   "../figures/part2/pnp_nic/weekly_nic.pdf" 1797936442.03805 26713 6193a0d7a9f691eb435ee532139c8356 ""
-  "../figures/part2/var/daily_var.pdf" 1797952944.04437 87134 eb96fe5efb57f95dddcd1e63c13acd6d ""
-  "../figures/part2/var/weekly_var.pdf" 1797952944.70476 34884 f20c53272c89642be2c629688f9755e9 ""
+  "../figures/part2/var/daily_var.pdf" 1798023879.67527 87163 bdf2ae263f393ffbc0cb92537ed17438 ""
+  "../figures/part2/var/weekly_var.pdf" 1798023880.33803 34888 8e181c6c30150c6f3ac7b96dcc1d6ead ""
   "../figures/part2/weekly_ar_comparison/distribution_qq_comparison.pdf" 1797936442.05443 32139 7c8352c80473378a2389087fda091e57 ""
   "../figures/part2/weekly_ar_comparison/residual_acf_comparison.pdf" 1797948559.74417 20849 e4d7c39ffe0e37d5cd6d26cf47b94ff5 ""
   "../results/part2/extreme_losses/table.tex" 1797956819.74991 1087 00fca9b1f6e0fc378042fafceb431694 ""
@@ -76,8 +76,8 @@
   "/Users/pietromenci/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793963568 93469 9486ee367b0ea160cd84c22205b1e83c ""
   "/Users/pietromenci/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1790825484 2264068 747b021452be46da6f46dcd7382c9963 ""
   "/Users/pietromenci/Library/TinyTeX/texmf.cnf" 1790825445 637 edd806fb06a89761a6034e1968af9017 ""
-  "main.aux" 1797956820.9654 5608 04d46aa6bcd995c7009f35d8aee3a578 "pdflatex"
-  "main.tex" 1797956816.87813 21220 8222289f31df3293ec97cc48e3d2b6bf ""
+  "main.aux" 1798023902.05911 5884 824f9580f10696b187e60e90c872d6e4 "pdflatex"
+  "main.tex" 1798023901.24278 27691 457e4b478f35b47c519595b989673b6d ""
   (generated)
   "main.aux"
   "main.log"
