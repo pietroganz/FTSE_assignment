@@ -28,3 +28,6 @@ paper/.aux/
 *.lof
 *.lot
 *.synctex.gz
+
+# Replication check runs
+/bootstrap_check/

@@ -2386,3 +2386,17 @@ Associated commit: Remove the who-did-what section from the use-of-AI document. 
 - Student prompt (verbatim, about the pasted Section 1): "This part can be eliminated".
 - AI contribution: removed the section and, on its own initiative, named the three tools (ChatGPT, Codex, Claude Code) in the opening sentence, since no other sentence listed them all.
 - Checks by the AI: two pages, no LaTeX warnings, both pages inspected. No analysis was rerun and no web search was used.
+
+## 2026-12-23 — Final PDFs and shorter README with Claude Code
+
+Associated commit: Name final PDFs and rewrite README with tested replication steps. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "Create a final PDF with our names, both for the use of AI and the assignment. Then in the README be sure to be brief and eliminate what is not useful. Add a way to replicate the code and how the code works."
+- AI contribution: renamed the two PDFs with the students' surnames, updated the link to the use-of-AI PDF in the paper, and rewrote the README.
+- Errors the AI found in the old README and corrected: the Table 14 command lacked `--samples 400 --reps 199`; the packages do not install on Python 3.15; the forecast and extreme-loss scripts stop if run right after re-estimating the models on another machine, so the README now restores the saved results first.
+- Checks by the AI, in fresh clones with Python 3.14:
+  - All 97 unit tests pass, and every script in the README's list ran except the full Table 14 simulation (only a small test of it) and the data download.
+  - Part 1 numbers match the saved ones and Part 3 changes no files. For the selected Part 2 models, estimates and standard errors match to four digits; for weekly EGARCH-t, not selected, the standard error of the mean changes from .00105 to .00101.
+  - The 999-replication diagnostic bootstrap was rerun: p-values within .001 of the saved ones.
+  - Paper: 15 pages, only the link text on page 1 changed. Use-of-AI document: 2 pages, unchanged text.
+- No saved result was changed and no web search was used.

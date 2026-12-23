@@ -604,3 +604,13 @@ Associated commit: Replace a Part 3 prompt in the use-of-AI document. The studen
 ## 2026-12-23 — Use-of-AI document: section on who did what removed
 
 Associated commit: Remove the who-did-what section from the use-of-AI document. The student removed the section on who led each part, with which tool, and how each part's text was written. This supersedes the attribution point in the first entry on this document; the detail stays in `USE_OF_AI.md` and the git history. No new analytical or methodological decision.
+
+## 2026-12-23 — Final PDF names and replication instructions
+
+Associated commit: Name final PDFs and rewrite README with tested replication steps.
+
+- **PDF names:** `paper/Ganzerli_Menci_Tisci_Assignment.pdf` and `paper/Ganzerli_Menci_Tisci_Use_of_AI.pdf` replace `main.pdf` and `use_of_ai.pdf`, so there is one copy of each. The LaTeX sources keep their names.
+- **README:** one table of scripts, with what each does and where its output appears, replaces the folder list and the separate exhibit table.
+- **Replication:** the README restores the saved results before the forecast scripts, because their input checks are stricter than the optimizer's reproducibility across machines. Alternative not taken: loosening those checks, which would change analysis code.
+- **Limitation:** the full Table 14 simulation (about 85 minutes) was not rerun.
+- No new analytical decision; saved results are unchanged.

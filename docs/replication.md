@@ -76,7 +76,7 @@ The first missing daily return (the price baseline dated 2005-05-11) is excluded
 
 ### Reproduce Part II
 
-Use Python 3.11+ (tested with Python 3.14.5). The direct dependencies are pinned in `requirements-part2.txt`; installed versions and input/script SHA-256 digests are recorded in the run manifest. From the repository root on macOS/Linux:
+Use Python 3.11 to 3.14 (tested with Python 3.14; some pinned packages do not install on 3.15). The direct dependencies are pinned in `requirements-part2.txt`; installed versions and input/script SHA-256 digests are recorded in the run manifest. From the repository root on macOS/Linux:
 
 ```bash
 python3 -m venv .venv
@@ -215,7 +215,7 @@ Central variance magnitudes are close (PNP/model ratios at zero: 1.024 daily, 1.
 ## Part II: refitted parametric-bootstrap residual diagnostics
 
 ```bash
-.venv/bin/python scripts/part2_bootstrap_diagnostics.py --replications 999 --seed 20261222 --workers 4 --resume
+.venv/bin/python scripts/part2_bootstrap_diagnostics.py --replications 999 --seed 20261222 --workers 4 --output-dir bootstrap_check
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -227,7 +227,7 @@ The bootstrap is conditional on the original fixed saved backcast, used in both 
 
 With all replications valid, the upper-tail estimate is `(1+exceedances)/1000`, so resolution is 0.001. Any failed slot is retained without replacement; worst-case p-value bounds include it in the denominator, and the primary point p-value is left missing rather than silently reporting only successful fits. Monte Carlo intervals flag decisions sensitive to 999-replication simulation noise. These are fitted-model Student-t calibrations with re-estimation, not protection against arbitrary distributional/dynamic misspecification, exact composite-null tests, simultaneous tests or proof of residual independence. The bootstrap does not change AIC/BIC, NICs, population-moment implications, previous results or the student-approved model selection record.
 
-`--resume` validates code/input/settings fingerprints and completes only missing replication IDs; it never redraws a failed ID. An already complete compatible run can regenerate its tables without refitting. Optional small replication counts/output directories are for implementation checks, not the reported 999-replication analysis. Existing artifacts are preserved; use a separate output directory for a different configuration.
+On another machine `--resume` can stop, because tiny numerical differences change the fingerprints; the command above writes a new run to a separate folder instead. `--resume` validates code/input/settings fingerprints and completes only missing replication IDs; it never redraws a failed ID. An already complete compatible run can regenerate its tables without refitting. Optional small replication counts/output directories are for implementation checks, not the reported 999-replication analysis. Existing artifacts are preserved; use a separate output directory for a different configuration.
 
 The completed run has 3,996 slots and 3,995 valid replications. Daily GJR-t slot 510 failed all five SLSQP starts; it remains in the archived records and full-denominator bounds. Three 5% decisions change (daily residual LB at 20 for both models, weekly constant-mean residual LB at 4), but all three have MC intervals spanning 5%. The approved daily GJR-t / weekly AR(1)-GJR-t selection is retained; weekly AR squared-residual LB(12) remains a point rejection at bootstrap p=0.037, with MC interval [0.0263,0.0505]. Final checks: 54 tests passed and independent numerical/archive/preservation checks are recorded in `validation.json`. A reporting-only revision makes failed-slot MC intervals conservative over every unknown outcome; `postprocessing_revision.json` and the archived `execution_source.py.gz` preserve its provenance, with all simulation/refit/statistic functions and raw records unchanged.
 
