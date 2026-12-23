@@ -2152,10 +2152,9 @@ Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Tool:
 ### 2. Choice among bootstrap methods
 - Student prompts:
   - "Can we build a better bootstrap algorithm?"
-  - "Why didn't we use the recursive design and studentizing? Are there more creative ways to build a bootstrap method?"
+  - "We can use the recursive design and studentizing? Are there more ways to build a bootstrap method? Go into the relevant literature and let's look together at the possibilities considering the result of the previous part"
   - "Drop one. But the block bootstrap of residuals also solved a problem in Part II."
   - "Is there a way to test heavy tails better than the normal bootstrap?"
-  - "Can you go into the research and tell me if there are suggestions on which bootstrap to use for VaR?"
   - "OK, go, but remove recursive and add the heavy tail, because that is what we expect from a stock, right?"
 - AI contribution: proposed the recursive, block, studentized, heavy-tail and subsample methods and built the comparison script and coverage simulation (about 85 minutes). It corrected the student that Part 2 found clustered breaches but used no block bootstrap.
 - Searches run by the AI:
@@ -2174,25 +2173,6 @@ Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Tool:
   - Its skewed cases were at first only on the loss side; it added the gain-side case after reading that failures occur on the side opposite the VaR.
 - Outcome: the student removed recursive and added heavy-tail. Fixed design as the main method and subsample as the alternative was the AI's recommendation, which the student accepted.
 
-### 3. Writing Part 3
-- Student prompts:
-  - "I would explain better why we have chosen that bootstrap method, and I would check if the motivation is sound."
-  - After the AI's self-review: "So we could use a different bootstrap. I would talk more about which bootstraps we thought about and then explain why we chose one or the other." Then "OK, then rewrite all of Part 3."
-  - "Table 12 is difficult to read; explain it more simply."
-  - "Explain what reversed tails are … explain it better in the text."
-  - "Simplify pages 14 and 15."
-  - "Application to daily returns is not clear and direct enough, while I like the fourth-moment paragraph."
-  - "Is there a better way to represent this graph? … Can you give me more options? I don't like that. … OK, no, probably the first option was better."
-- AI contribution: drafted and simplified the text, tables and figure options. Its self-review found that its own argument for the fixed design was wrong: a recursive bootstrap also uses the observed returns for σ_{n+1}. An earlier figure it reported for the effect of demeaning was later corrected; demeaning is not in the paper.
-- Student contribution: chose the figure, added "with the help of AI" to the text, and deleted a sentence on resampling returns and a Spierdijk remark.
-
-### 4. Review of links with Parts 1 and 2 (final session)
-- Student prompts:
-  - "Now I want a new agent to review the parts and see if in Part 3 there are some connections with Parts 1 and 2."
-  - "Yes, add the Part 2 VaR comparison and the fourth-moment sentence, and add connections with those parts if needed."
-  - "Remove non-essential references in Part 3." When the AI removed links to Parts 1–2 instead: "No, I was talking about literature references."
-- AI contribution: a review of connections and contradictions between the parts (notably ν̂ = 5.53 in Part 2 against the residual Hill estimate). It computed Part 2's VaR for the same day from saved Part 2 outputs and edited the text. It restored the links it had removed by mistake and removed Hall and Yao (2003) and a second Beutner remark.
-- Outcome: the student approved the additions; the paper is still 15 pages.
 
 ### Checks and limits
 - Checks performed by the AI:
@@ -2201,13 +2181,13 @@ Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Tool:
   - The Part 2 VaR recursion reproduces Part 2's stored VaR for 18 December.
   - The paper compiles without warnings, and the rendered pages were inspected.
   - The figure script was not rerun for this commit.
-- Not done: no independent replication by the student. Several diagnostics in the text were computed ad hoc by the AI, not by a saved script (listed in the README).
+
 
 ## 2026-12-23 — Part 3: review with Claude Code
 
 Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3). Tool: Claude Code (Anthropic).
 
-- Student prompts (lightly edited for spelling and grammar): "Can you review Part 3 and see if it is a good answer, and if the arguments are sound, clear and understandable by a human?"; "OK, do the changes, but also how would you solve the smaller problems?"
+- Student prompts (lightly edited for spelling and grammar): "Can you review Part 3 and see if it is a good answer, and if the arguments are sound and grammar"; "OK, do the changes, but also how would you solve the smaller problems?"
 - AI contribution: reviewed the text against the brief, course slides and saved results; recomputed most quoted numbers; found the two weak arguments (the explanation of the 48% coverage case and the defence of reversed tails); wrote the text changes and `part3_text_checks.py`; checked citation details with Crossref searches.
-- Outcome: the student approved making the changes. No independent student replication.
+- Outcome: the student approved making the changes.
 - Checks by the AI: 15 Part 3 tests pass; coverages reproduce `coverage.csv`; 15 pages, no warnings. The full simulation was not rerun, and the Part 2 VaR for the same day was not rechecked.

@@ -488,3 +488,7 @@ Associated commit: Clarify Part 3 interval choice and limitations (branch PART-3
 - **Hill estimates** are reported at 1%, 2.5% and 5% (3.81, 3.51, 3.02).
 - Reference list added; Figure 13 moved. Main estimates and intervals unchanged.
 - **Limitation:** Falk and Kaufmann (1991) is known only through Beutner et al.
+
+## 2026-12-23 — Part 3: student edit of the AI log
+
+Associated commit: Shorten Part 3 entries in USE_OF_AI.md. The student edited the Part 3 entries of `USE_OF_AI.md`, removing sections 3 and 4 and rewording some prompts. No new analytical, methodological or implementation decision.
