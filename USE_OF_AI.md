@@ -2208,3 +2208,12 @@ Associated commit: Add list of figures beside the contents. Tool: Claude Code (A
 - Student prompt (lightly edited for spelling and grammar): "Add two columns, one for the contents and the other for the figures, but be sure not to use any more vertical space."
 - AI contribution: the two-column block and the short figure titles. A first version wrapped two entries and pushed the text down; the AI changed the column widths.
 - Checks by the AI: 15 pages; the text on page 1 does not start lower than before; the text of pages 2–15 is identical; all internal links resolve.
+
+## 2026-12-23 — Paper: list of tables with Claude Code
+
+Associated commit: Add list of tables on page 1. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "I will add also the tables."
+- AI contribution: the third column and the short table titles; it chose three columns because one shared list would have pushed the text down.
+- AI error corrected: in the previous commit Figure 7 was listed under the wrong part.
+- Checks by the AI: 15 pages; the text on page 1 does not start lower than before; the text of pages 2–15 is identical; all internal links resolve.

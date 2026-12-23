@@ -507,3 +507,7 @@ Associated commit: Restyle the paper and add links and AI box. `paper/main.tex`,
 ## 2026-12-23 — Paper: list of figures next to the contents
 
 Associated commit: Add list of figures beside the contents. On page 1 the contents (left) and the figures, grouped by part (right), sit side by side, with short figure titles used only in the list. The block takes no more vertical space than the contents alone; the body stays in one column, and pages 2–15 are unchanged. Tables are not listed. No new analytical or methodological decision.
+
+## 2026-12-23 — Paper: tables added to the page-1 lists
+
+Associated commit: Add list of tables on page 1. Contents, figures and tables now sit in three columns, in 8.5pt type (the body stays at 12pt, in one column), with short titles used only in the lists. The block takes no more vertical space than before, and pages 2–15 are unchanged. Correction: Figure 7 was listed under Part 2 because it lands after that heading; exhibits are now grouped by the part that defines them. No new analytical or methodological decision.
