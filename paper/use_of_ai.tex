@@ -1,10 +1,10 @@
 \documentclass[a4paper,11pt]{article}
 % Deliverable (ii). Same style as main.tex. Source of the facts: USE_OF_AI.md and the git history.
 % Build: cd paper && latexmk -pdf use_of_ai.tex
-\usepackage[left=20mm,right=20mm,top=17mm,bottom=17mm,headsep=10pt,footskip=24pt]{geometry}
+\usepackage[left=18mm,right=18mm,top=16mm,bottom=16mm,headsep=10pt,footskip=24pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{mathpazo}
-\usepackage{amsmath,array,booktabs,tabularx}
+\usepackage{amsmath}
 \usepackage{microtype}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
@@ -21,8 +21,7 @@
 \setlength{\headheight}{15pt}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{1.6ex plus .6ex minus .2ex}{0.4ex}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,parsep=0pt,topsep=2pt}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,parsep=0pt,topsep=2pt}
 \newcommand{\lead}[1]{\textbf{#1}}
 \newcommand{\repo}{https://github.com/pietroganz/FTSE_assignment}
 \pagestyle{fancy}
@@ -49,19 +48,7 @@ We used AI throughout the assignment: to discuss econometric choices, search for
 
 Each of us led one part and worked with AI on it separately, between 21 and 23 December 2026.
 
-\begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}l l l L@{}}
-\toprule
-Part & Student & AI tools & How the text was written \\
-\midrule
-Data and Part 1 & Ganzerli & Codex & Drafted by AI from the results, then revised at the student's request, paragraph by paragraph \\[2pt]
-Part 2 & Menci & ChatGPT, Codex & Draft text supplied by the student; AI converted it to \LaTeX, shortened it and revised it \\[2pt]
-Part 3 & Tisci & Claude Code & Drafted by AI, then revised with the student \\[2pt]
-Layout, repository & Tisci & Claude Code & Wording of the paper unchanged \\
-\bottomrule
-\end{tabularx}
-\end{center}
+Ganzerli prepared the data and Part 1 with Codex: AI drafted the text from the results and revised it at the student's request. Menci did Part 2 with ChatGPT and Codex: the student supplied a draft text, which AI converted to \LaTeX, shortened and revised. Tisci did Part 3 with Claude Code: AI drafted the text and then revised it with the student. Tisci also used Claude Code for the layout of the paper and the repository, without changing the wording of the paper.
 
 In Part 2 the two tools had different roles: ChatGPT was used to discuss theory, interpret results and draft some of the instructions, and Codex to write and run the code and edit the paper. This document was drafted by Claude Code from our log.
 
@@ -70,7 +57,7 @@ In Part 2 the two tools had different roles: ChatGPT was used to discuss theory,
 \lead{Data and Part 1.} We chose Safran, the post-merger sample and the notation of the slides. We also set the outline: unit-root tests, autocorrelations, non-normality, extreme losses and tail index.
 \begin{itemize}
 \item \emph{AI:} found the data source (Yahoo Finance), removed 54 stale-price rows, and wrote the code for tests, tables and figures. It chose technical settings such as the lag and bandwidth rules, and implemented the HAC-based Wald test for no autocorrelation.
-\item \emph{Changed by us:} we dropped the multiperiod regressions and the HAC normality tests, separated the unit-root and autocorrelation discussions, and asked for simpler explanations where the text was not clear to us.
+\item \emph{Changed by us:} we dropped the multiperiod regressions and the HAC normality tests, separated the unit-root and autocorrelation discussions, and asked for simpler explanations where needed.
 \end{itemize}
 
 \lead{Part 2.} We proposed evaluating models through standardized residuals and the news impact curve (NIC), and fixed the estimation sample and the candidate models after discussing them with ChatGPT.
@@ -82,31 +69,37 @@ In Part 2 the two tools had different roles: ChatGPT was used to discuss theory,
 \lead{Part 3.} The student first reviewed bootstrap theory in a question-and-answer session with the AI, then gave it a five-step outline of the residual bootstrap to implement.
 \begin{itemize}
 \item \emph{AI:} wrote the code and tests, proposed alternative bootstrap methods, and built the coverage simulation. It recommended the fixed design as the main method and the subsample bootstrap as the alternative. The student accepted.
-\item \emph{Changed by us:} the student removed the recursive design from the comparison and added a heavy-tail variant.
+\item \emph{Changed by us:} the student removed the recursive design and added a heavy-tail variant.
 \end{itemize}
 
 \section{Selected prompts}
 
 These are a small selection. Prompts marked * are translated from Italian; the others are quoted from the log, where the Part 3 prompts were lightly edited for spelling and grammar. Some are shortened.
 
+\pagebreak
 \begin{itemize}
 \item \lead{Part 1}
   \begin{itemize}
   \item ``I was thinking of (i) testing the random walk hypothesis of stock prices with DF and ADF; (ii) testing uncorrelatedness of returns with a plot of sample autocorrelations [\dots] What do you think? Would you add or change anything in my outline?''*
   \item ``I would completely remove the multiperiod regression part.''*
+  \item ``I did not understand why we run DF and ADF on returns here.''*
+  \item ``Why do you give the percentage when you use the Gaussian distribution, but count the number of days for the actual distribution? I need two comparable percentages.''*
   \end{itemize}
 \item \lead{Part 2}
   \begin{itemize}
   \item ``Say we choose a model $M$: how do I assess whether it did a good job? [\dots] 1) Once the model is estimated, I compute $z_t$ recursively and see whether it is iid or MDS, etc. 2) I check that the empirical news impact curve and the one implied by my model are similar.''*
   \item ``How can you say that EGARCH is clearly favoured?''*
+  \item ``Would there be a way to make our model interpretable with a NIC like the one in the slides? I mean making the comparison between the theoretical and the empirical one informative.''*
   \item ``For each bootstrap replication, simulate returns under the fitted model, re-estimate the same specification and recompute the diagnostic statistics.''
   \item ``Keep parameters and innovation quantiles fixed. Avoid look-ahead bias, new estimation and unnecessary simulations.''
   \end{itemize}
 \item \lead{Part 3}
   \begin{itemize}
   \item ``Before writing the code, create a new chat where I can review the bootstrap theory I need for Part 3.''
+  \item ``Can we build a better bootstrap algorithm?''
   \item ``Is there a way to test heavy tails better than the normal bootstrap?''
   \item ``OK, go, but remove recursive and add the heavy tail, because that is what we expect from a stock, right?''
+  \item ``Can you review Part 3 and see if it is a good answer, and if the arguments are sound and grammar.''
   \end{itemize}
 \end{itemize}
 
@@ -120,7 +113,6 @@ These are a small selection. Prompts marked * are translated from Italian; the o
 
 \section{Errors, checks and limits}
 
-\lead{Errors found along the way.}
 \begin{itemize}
 \item AI first computed returns in percentages; we asked for the notation of the slides.
 \item AI labelled the forecasts and VaR as Part 3 and wrote too much; the student corrected both.

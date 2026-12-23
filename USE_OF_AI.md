@@ -2361,3 +2361,11 @@ Associated commit: Rewrite the use-of-AI document. Tool: Claude Code (Anthropic)
 - Points the AI raised with the student: who did what is taken from commits and log entries; the log records no separate replication by the students; it does not say who drafted the Part 2 text; and it does not support the earlier version's statement that the students asked for and approved the HAC-based Wald test.
 - Outcome: the student approved replacing the document, without commenting on these points one by one.
 - Checks by the AI: two pages, no LaTeX warnings, both pages inspected; all 97 unit tests pass. No analysis was rerun and no web search was used.
+
+## 2026-12-23 — Use-of-AI document: table removed, more prompts, with Claude Code
+
+Associated commit: Replace table with text and add prompts in the use-of-AI document. Tool: Claude Code (Anthropic).
+
+- Student prompt (lightly edited for spelling and grammar): "Remove only the table, I think it is not useful. Add more prompts if needed."
+- AI contribution: removed the table and kept its content (who did what, tools, how the text was written) as a short paragraph; added five prompts from this log (two for Part 1, one for Part 2, two for Part 3); shortened two sentences, removed one sub-label and slightly reduced margins and spacing to stay within two pages.
+- Checks by the AI: two pages, no LaTeX warnings, pages inspected. No analysis was rerun and no web search was used.

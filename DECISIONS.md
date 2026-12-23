@@ -592,3 +592,7 @@ Associated commit: Rewrite the use-of-AI document. `paper/use_of_ai.tex`, `paper
 - **HAC-based Wald test:** described as implemented by AI, because the log does not record a student request or approval for it.
 - **Limitation:** prompts are a selection, some shortened or translated from Italian.
 - No new analytical or methodological decision; the paper and results are unchanged.
+
+## 2026-12-23 — Use-of-AI document: table removed, more prompts
+
+Associated commit: Replace table with text and add prompts in the use-of-AI document. The student removed the summary table as not useful; who did what stays as a short paragraph. Five more prompts are shown. No new analytical or methodological decision.
