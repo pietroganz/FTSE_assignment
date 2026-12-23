@@ -2408,3 +2408,10 @@ Associated commit: Mention the submission zip in the paper and README. Tool: Cla
 - Student prompt (lightly edited for spelling and grammar): "Prepare the zip folder with the assignment, the use of AI, and the code with the data. Then, if the professor wants, there is also the repository. I will also add in the assignment the fact that the code is in the zip."
 - AI contribution: added the zip to the code and data line in the page-1 box, added a README note on running the code from the zip, and built the zip from this commit.
 - Checks by the AI: paper has 15 pages, no LaTeX warnings, and the text of pages 2–15 is identical. No analysis or web search.
+
+## 2026-12-23 — Submission zip: tested and made smaller, with Claude Code
+
+Associated commit: Note the limits of the submission zip in the README. Tool: Claude Code (Anthropic). Follow-up to the previous prompt; no new student prompt.
+
+- AI contribution: testing the zip showed one test group failing without the git history (the ACF-band tests), now stated in the README. The AI also left the PNG copies of the figures out of the zip, to keep it small enough for email.
+- Checks by the AI: the tests and scripts are run from the unzipped folder after this commit. No analysis was changed and no web search was used.

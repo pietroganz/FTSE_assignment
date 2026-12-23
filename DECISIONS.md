@@ -618,3 +618,7 @@ Associated commit: Name final PDFs and rewrite README with tested replication st
 ## 2026-12-23 — Submission zip
 
 Associated commit: Mention the submission zip in the paper and README. The submission is a zip with the two PDFs and a `code` folder (a copy of the repository files, with the processed data), plus the link to the repository. Limitation: `part2_bootstrap_acf_bands.py` needs the git history, so it runs only from a clone. No new analytical decision.
+
+## 2026-12-23 — Submission zip without PNG figures
+
+Associated commit: Note the limits of the submission zip in the README. The zip leaves out the PNG figures, which duplicate the PDF ones, to stay under email size limits. They remain in the repository. No new analytical decision.
