@@ -1,6 +1,6 @@
 \documentclass[a4paper,12pt]{article}
 \usepackage[margin=20mm,footskip=13mm]{geometry}
-\usepackage{amsmath,graphicx,booktabs,caption}
+\usepackage{amsmath,array,graphicx,booktabs,caption}
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \graphicspath{{../figures/}}
 \setlength{\parindent}{1.2em}
@@ -346,5 +346,122 @@ Figure~\ref{fig:part2-var} illustrates the VaR forecasts and their exceedances. 
 For daily returns, conditional coverage is rejected at both levels. At 1\%, the number of exceedances exceeds its expected value (28 versus 18.43), whereas at 5\% the rejection reflects exceedance clustering rather than incorrect unconditional coverage.
 
 For weekly returns, none of the tests rejects at 5\%. However, the limited number of expected exceedances at the 1\% level weakens asymptotic inference. Filtered historical simulation produces broadly similar results to the parametric approach, with no clear evidence of superior calibration.
+
+\clearpage
+\begin{center}\section*{Part 3}\end{center}
+\subsection*{Model and VaR estimator}
+We consider the zero-mean GARCH(1,1) model with i.i.d. innovations of zero mean and unit variance,
+\begin{equation}
+r_t=\sigma_t z_t,\qquad \sigma_t^2(\theta)=\omega+\alpha r_{t-1}^2+\beta\sigma_{t-1}^2(\theta),\qquad \theta=(\omega,\alpha,\beta)'.
+\label{eq:part3-garch}
+\end{equation}
+Gaussian quasi-maximum likelihood (QML) gives $\widehat\theta$, the volatilities $\widehat\sigma_t=\sigma_t(\widehat\theta)$ and the residuals $\widehat z_t=r_t/\widehat\sigma_t$. With $\widehat\xi_p$ the empirical $p$-quantile of the residuals, the one-step VaR estimator is
+\begin{equation}
+\widehat{\operatorname{VaR}}_p=-\widehat\sigma_{n+1}\widehat\xi_p,\qquad p\in\{.01,.05\}.
+\label{eq:part3-var}
+\end{equation}
+The estimated VaR contains two errors: one from the GARCH parameters $\widehat\theta$ and one from the residual quantile $\widehat\xi_p$. These errors are linked: if we overestimate the level of volatility, the residuals become too small, and the two errors largely cancel out in equation~\eqref{eq:part3-var}. We must therefore assess them together. An asymptotic confidence interval would also require the density of the innovations at $\xi_p$, which is difficult to estimate because there are few observations in the tail. The bootstrap avoids this problem: it repeats the whole estimation many times and shows how much the estimated VaR varies.
+
+\subsection*{Candidate bootstrap methods}
+In equation~\eqref{eq:part3-garch} the i.i.d. variables are the innovations, so we resample residuals. Ljung--Box tests with 20 lags find no evidence of autocorrelation in $\widehat z_t$ ($p=.685$) or $\widehat z_t^2$ ($p=.952$). Table~\ref{tab:part3-candidates} summarizes the methods we considered with the help of AI.
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Bootstrap methods considered}\label{tab:part3-candidates}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Method & How it works & Main limitation & Role\\\midrule
+Fixed design & Redraws residuals, keeps volatility & Needs $E(z_t^4)<\infty$ & \textbf{Main method}\\
+Recursive & Redraws residuals, rebuilds volatility & Validity harder to prove & Not used\\
+Block & Redraws groups of 18 residuals & No proof for this estimator & Check\\
+Heavy-tail & Redraws from fitted heavy tails & Our own variant, no proof & Check\\
+Subsample & Redraws only 443 residuals & Very wide intervals & Alternative\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\vspace{6pt}
+
+The choice between the recursive and the fixed design is not decisive. Both compute $\sigma_{n+1}$ from the observed returns, as required by a VaR conditional on the observed past. We prefer the fixed design because Beutner, Heinemann and Smeekes (2024) prove its asymptotic validity for this two-step estimator, under regularity conditions that include i.i.d. innovations and $E(z_t^4)<\infty$. They do not extend the proof to the recursive design, whose bootstrap samples are dependent. In their simulations the two designs have similar coverage, and the fixed one gives shorter intervals in small samples.
+
+The other methods each address a possible weakness of the fixed design. The block bootstrap allows for some dependence between consecutive residuals. The heavy-tail bootstrap can generate losses larger than those observed. We use both as robustness checks. The subsample bootstrap of Spierdijk (2016) remains valid when $E(z_t^4)=\infty$, but its intervals are much wider. The main choice is therefore between a precise method (fixed design) and a more robust one (subsample). We use the fixed design as the main method, report the subsample interval alongside it, and compare them by simulation below.
+
+\subsection*{Bootstrap algorithm}
+The fixed-design residual bootstrap proceeds as follows:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Estimate equation~\eqref{eq:part3-garch} by QML and store $\widehat\theta$, $\widehat\sigma_t$, $\widehat z_t$ and $\widehat{\operatorname{VaR}}_p$.
+\item Draw $z_1^*,\ldots,z_n^*$ independently with replacement from $\{\widehat z_1,\ldots,\widehat z_n\}$ and set $r_t^*=\widehat\sigma_t z_t^*$.
+\item Obtain $\widehat\theta^*$ by minimizing $\sum_{t=1}^n\{\log\sigma_t^2(\theta)+r_t^{*2}/\sigma_t^2(\theta)\}$, where $\sigma_t^2(\theta)$ is computed from the \emph{observed} returns. Let $\widehat\xi_p^*$ be the empirical $p$-quantile of $r_t^*/\sigma_t(\widehat\theta^*)$.
+\item Compute $\operatorname{VaR}_p^*=-\sigma_{n+1}(\widehat\theta^*)\,\widehat\xi_p^*$, again using the observed returns.
+\item Repeat steps 2--4 $B$ times and let $q^*_{a}$ be the $a$-quantile of the $B$ values of $\operatorname{VaR}_p^*$.
+\end{enumerate}
+We use the $B$ bootstrap values to build two 95\% confidence intervals. The \emph{reversed-tails} interval is the simpler one. We sort the values, discard the lowest and the highest 2.5\%, and keep the range of the remaining ones, $[q^*_{.025},\,q^*_{.975}]$.
+
+The \emph{basic} interval follows the textbook argument. If the bootstrap values can exceed the estimate by a given amount, the estimate itself may exceed the true VaR by the same amount, so the interval should extend further down. This gives $[2\widehat{\operatorname{VaR}}_p-q^*_{.975},\,2\widehat{\operatorname{VaR}}_p-q^*_{.025}]$. The two intervals have the same length, but their longer sides lie on opposite sides of the estimate, hence the name reversed tails. They coincide only if the two sides are equal.
+
+We prefer reversed tails because they contain the true VaR more often in our simulations: the basic interval covers less in all cases except when gains have a much heavier tail.
+
+\subsection*{Application to daily returns}
+We apply the algorithm to all 5,528 daily returns, with $B=9{,}999$ bootstrap replications. The forecast is for the first trading day after 18 December 2026. The estimated parameters are $\widehat\omega=.0482$ (in squared percentage points), $\widehat\alpha=.0692$ and $\widehat\beta=.9206$. They give a volatility forecast of $\widehat\sigma_{n+1}=1.957\%$. Multiplying it by the residual quantiles, $-2.583$ at 1\% and $-1.532$ at 5\%, and changing the sign gives the VaR in Table~\ref{tab:part3-var}.
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{One-step VaR (\% log-return) and 95\% bootstrap confidence intervals}\label{tab:part3-var}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+& 1\% VaR & 5\% VaR\\\midrule
+Estimate (bootstrap standard error) & 5.05 (.21) & 3.00 (.08)\\
+\addlinespace
+Fixed design, reversed tails & \textbf{[4.77, 5.59]} & \textbf{[2.87, 3.17]}\\
+Fixed design, basic & [4.52, 5.34] & [2.82, 3.12]\\
+Block, reversed tails & [4.74, 5.59] & [2.86, 3.19]\\
+Heavy-tail, reversed tails & [4.67, 5.50] & [2.86, 3.20]\\
+Subsample & [2.38, 5.48] & [1.91, 3.32]\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\vspace{6pt}
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.72\linewidth]{part3/bootstrap_var_interval.pdf}
+\captionof{figure}{Bootstrap distribution of the VaR. Blue: central 95\% of values; dashed: Gaussian innovations.}\label{fig:part3-bootstrap}
+\end{minipage}\par\vspace{4pt}
+
+\emph{Main result.} The 1\% VaR is 5.05\%, with a 95\% confidence interval from 4.77\% to 5.59\%. The 5\% VaR is 3.00\%, with an interval from 2.87\% to 3.17\%. According to the model, the probability that the next daily log-return falls below $-5.05\%$ is 1\%. The interval shows that estimation error alone could shift this threshold by up to about half a percentage point.
+
+\emph{Precision.} The 1\% VaR is less precise than the 5\% VaR: its interval is 16\% as long as the estimate, against 10\%. The reason is that few observations fall so far in the tail. Figure~\ref{fig:part3-bootstrap} shows that the bootstrap values also have a longer right tail, so the interval extends further above the estimate than below it.
+
+\emph{Comparison with Gaussian innovations.} With the same volatility, Gaussian quantiles would give a VaR of 4.55\% at 1\% and 3.22\% at 5\%. Both lie outside our intervals. Assuming Gaussian innovations would therefore understate the 1\% VaR, which matters most for extreme losses. This agrees with the heavy tails found in Part~1 and with the Student-$t$ innovations of Part~2, whose 1\% quantile ($-2.584$) is almost equal to our empirical one.
+
+\emph{Comparison with Part~2.} For the same day, the GJR-$t$ model of Part~2, with its training-sample parameters, gives a VaR of 5.22\% at 1\% and 3.15\% at 5\%. Both lie inside our intervals. The difference from our estimate comes mainly from its higher volatility forecast (2.05\% against 1.96\%). Part~2 keeps its parameters and quantiles fixed; our intervals show how much estimation error such a forecast ignores.
+
+\emph{Comparison with the other bootstraps.} The block and heavy-tail intervals are almost the same as ours. Our result therefore does not depend on ignoring the slight clustering of large losses in the residuals (Christoffersen independence $p$-values of .019 at 1\% and .031 at 5\%; Part~2 finds similar clustering out of sample). The subsample interval is four to five times longer and unstable: with five other random seeds, it ranges from [1.32, 4.53] to [4.13, 7.26] at 1\%.
+
+\emph{Limitation.} The intervals measure estimation error only, assuming that the GARCH(1,1) model is correct. The residuals still show a small leverage effect, with $\operatorname{Corr}(\widehat z_t,\widehat z_{t+1}^2)=-.055$, which the asymmetric model of Part~2 is designed to capture.
+
+\subsection*{What if the fourth moment is infinite?}
+The precision of the QML estimator depends on $E(z_t^4)$. If this moment is infinite, a few extreme innovations dominate the estimation error. The estimator generally converges more slowly, and its distribution is no longer Gaussian, even in large samples. The standard bootstrap does not reproduce the behaviour of these extremes, so a 95\% interval may not contain the true VaR 95\% of the time. Drawing fewer than $n$ residuals, as the subsample bootstrap does, solves this problem in theory.
+
+This may concern our data. The fourth moment of $z_t$ exists only if its tail index is above 4. Part~1 suggests an infinite fourth moment for returns, but this does not imply the same for $z_t$: GARCH volatility alone makes the tails of returns heavier. The GJR-$t$ model of Part~2, for example, has an infinite fourth moment for returns but a finite one for $z_t$, since $\widehat\nu=5.53$ (s.e. .495) is above 4. For the losses in our residuals, the Hill estimate based on the largest 2.5\% is 3.51, with an approximate 95\% interval of [2.9, 4.1]. We therefore cannot exclude an infinite fourth moment, although the Student-$t$ estimate of Part~2 points to a finite one.
+
+To see what happens in practice, we simulate returns for which the true VaR is known. For each of six innovation distributions, we generate 400 samples of 5,528 returns, with parameters close to our estimates, and count how often the interval contains the true VaR.
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{Simulated 95\% intervals for the 1\% VaR}\label{tab:part3-coverage}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Coverage (\%)}&\multicolumn{3}{c}{Length (\% of true VaR)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Innovations & $E(z_t^4)$ & Fixed & Heavy-tail & Subsample & Fixed & Heavy-tail & Subsample\\\midrule
+Gaussian & finite & 94.5 & 93.8 & 93.8 & 10 & 10 & 53\\
+Student-$t_6$ & finite & 94.5 & 96.5 & 94.2 & 15 & 16 & 80\\
+\addlinespace
+Student-$t_3$ & infinite & 90.2 & 92.8 & 91.5 & 27 & 33 & 201\\
+$t_3$, heavier losses & infinite & 94.0 & 92.8 & 92.0 & 30 & 36 & 215\\
+$t_3$, much heavier losses & infinite & 91.8 & 87.2 & 91.0 & 33 & 36 & 274\\
+$t_3$, much heavier gains & infinite & \textbf{47.8} & \textbf{48.0} & 93.8 & 30 & 52 & 352\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\vspace{4pt}
+{\small Lengths are averages. 199 bootstrap replications per sample; coverage standard errors are at most 2.5 points.\par}\vspace{4pt}
+
+Table~\ref{tab:part3-coverage} gives three results. First, the fixed design works well when the fourth moment is finite. Second, when it is infinite, coverage usually falls only slightly, to between about 90\% and 94\%. It collapses to 48\% when gains have a much heavier tail than losses. The heavy-tail variant does not solve this problem. Third, the subsample bootstrap covers 91--94\% in all cases, but its intervals are 5 to 12 times longer. The conclusions at 5\% are similar, with a milder failure of the fixed design (80\%).
+
+Our residuals do not look like the problematic case: their skewness is $-.14$, and losses have the heavier tail (the Hill estimate for gains is 4.02), as in the raw returns of Part~1. We therefore keep the fixed design as the main method, because it is much more precise and works reasonably well in the cases closest to our data. However, its validity is not guaranteed, and our intervals may be somewhat too narrow.
 
 \end{document}

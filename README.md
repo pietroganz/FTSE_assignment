@@ -256,3 +256,21 @@ VaR and variance forecasting both belong to Part II. Reuse its saved means/varia
 `results/part2/var/summary.md` gives the compact table and interpretation. Forecast CSVs, `backtests.csv` and `fixed_quantiles.csv` preserve every numerical result, likelihood, transition count and sparse/boundary/non-computable flag. `figures/part2/var/` contains the two PDF/PNG figures. The entire Part II occupies **five pages**, including model selection, diagnostics/NICs, variance forecasts and VaR; Part I is unchanged. Full implementation conventions remain in the manifest, script and cumulative logs.
 
 Daily conditional coverage rejects at both levels. Weekly nonrejections, particularly borderline 1% UC, are qualified by sparse tail and transition information. Asymptotic calibration, training uncertainty and multiplicity limit interpretation; selections remain unchanged.
+
+## Part III: bootstrap confidence interval for the one-step VaR
+
+```bash
+.venv/bin/python scripts/part3_bootstrap_var.py                       # main method, about 1 minute
+.venv/bin/python scripts/part3_figure.py                              # Figure 13, from the saved results
+.venv/bin/python scripts/part3_compare_bootstraps.py apply            # fixed, subsample, heavy-tail, block on Safran
+.venv/bin/python scripts/part3_compare_bootstraps.py simulate --samples 400 --reps 199   # Table 14, about 85 minutes
+.venv/bin/python -m unittest tests.test_part3_bootstrap_var tests.test_part3_compare_bootstraps -v
+```
+
+Fixed-design residual bootstrap for a zero-mean GARCH(1,1) estimated by Gaussian QML, with the empirical residual quantile, applied to all 5,528 daily returns. The script uses 9,999 replications and a fixed seed. `--sample train` uses the first two thirds, `--demean` subtracts the sample mean first, and `--reps`, `--seed`, `--results-dir` and `--figures-dir` can be changed; send check runs to another directory, because the default one is overwritten.
+
+`results/part3/bootstrap_var/` contains `intervals.csv` (basic and reversed-tails intervals at 90% and 95%, in percent log returns), `draws.csv` (all replications) and `summary.json`. The main script also draws a diagnostic figure, `figures/part3/bootstrap_var.pdf` (and PNG), which the paper does not use. The paper's Figure 13 is `figures/part3/bootstrap_var_interval.pdf`, drawn by `part3_figure.py`.
+
+`part3_compare_bootstraps.py` (method descriptions in its docstring) writes to `results/part3/comparison/`: `safran_intervals.csv` (Table 13), `coverage.csv` and `coverage_samples.csv.gz` (Table 14), and the settings with code hashes in `apply_settings.json` and `simulate_settings.json`. Changing either Part III script invalidates these hashes. `other_seeds/seed_1`–`seed_5` repeat `apply` with seeds 1–5 (`--seed k --results-dir results/part3/comparison/other_seeds/seed_k`); the paper quotes them for the instability of the subsample interval.
+
+Several diagnostics quoted in the Part III text are computed ad hoc, not by a saved script: the Ljung–Box and Christoffersen independence tests on the residuals, residual skewness, leverage correlation, Hill indices, the Gaussian-quantile VaR and the Part 2 GJR-t VaR for the same day.

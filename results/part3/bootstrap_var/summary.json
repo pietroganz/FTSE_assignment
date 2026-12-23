@@ -1,0 +1,39 @@
+{
+  "assignment_part": "III",
+  "design": "fixed-design residual bootstrap",
+  "sample": "full",
+  "first_return": "2005-05-12",
+  "last_return": "2026-12-18",
+  "n": 5528,
+  "return_units": "percent log return",
+  "subtracted_mean": 0.0,
+  "parameters": {
+    "omega": 0.04823118033148825,
+    "alpha": 0.0692405285751545,
+    "beta": 0.9205785403727168
+  },
+  "persistence": 0.9898190689478713,
+  "initial_variance": 2.8996834645691822,
+  "sigma_next": 1.9565302112219696,
+  "residual_quantiles": {
+    "0.01": -2.5825988934573707,
+    "0.05": -1.532017161750514
+  },
+  "residual_mean": 0.03679370504563938,
+  "residual_second_moment": 1.0000725281495522,
+  "residual_fourth_moment": 5.952391789433078,
+  "replications": 9999,
+  "failed_replications": 0,
+  "seed": 20261222,
+  "replications_at_persistence_bound": 87,
+  "replications_with_alpha_at_zero": 0,
+  "input_sha256": "8621ba97d4d82fa5e2bd55d84d30bf7073b023d3c508e084b4d450cb6efa2677",
+  "code_sha256": "670642772f16c673da95bacd89c03b15fdbb1c8953f188429d00a0fa100b61f7",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9"
+  },
+  "reference": "Beutner, Heinemann and Smeekes (2024), Algorithms 1-2, https://arxiv.org/abs/1808.09125"
+}

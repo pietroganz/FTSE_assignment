@@ -451,3 +451,29 @@ Associated commit: Document supplementary Part II review discussions.
 - At the student's request, append the approved supplementary discussion record to USE_OF_AI.md. Group interactions by econometric topic and identify paraphrased or translated prompts explicitly. Distinguish the student's questions and approvals, ChatGPT's explanations and suggestions, Codex's earlier implementation and recorded checks, and independent verification not performed.
 - The record consolidates the motivations for previously approved choices: retain the conditional extreme-loss and forecast procedures, preserve common-origin forecast alignment and both loss functions, retain all three complementary VaR backtests, qualify sparse-count inference and NIC tail comparisons, and state relative weekly forecast performance explicitly without claiming statistical significance. These decisions and their implementations are already documented in earlier entries; no substantive new analytical, methodological or implementation decision is introduced.
 - Documentation only: preserve the existing histories, paper, numerical results, figures and analysis code. Include both updated logs in the same commit, in accordance with AGENTS.md. No new estimation, simulation, statistical testing or independent replication.
+
+## 2026-12-23 — Part 3: bootstrap confidence interval for the one-step VaR
+
+Associated commit: Complete Part 3 bootstrap VaR analysis (branch PART-3). Code: `scripts/part3_bootstrap_var.py`, `scripts/part3_compare_bootstraps.py`, `scripts/part3_figure.py`; results in `results/part3/`; paper Part 3, Tables 12–14 and Figure 13.
+
+- **Model and estimator, as the brief imposes:** zero-mean GARCH(1,1) with i.i.d. innovations, Gaussian QML, VaR = −σ̂_{n+1}ξ̂_p with the empirical residual quantile, on all 5,528 daily returns. The full sample is used because the forecast is for the day after 18 December 2026. Part 2's GJR-t with a mean is not used here. Demeaning is not part of the brief; a check in the final session gives a 1% VaR of 5.08 (mean added back) against 5.05.
+- **Main method: fixed-design residual bootstrap** (Beutner, Heinemann and Smeekes, 2024): redraw residuals, keep σ̂_t, re-estimate θ and ξ_p, and compute σ_{n+1} from the observed returns. B = 9,999 and seed 20261222; residuals are neither recentred nor rescaled (their Remark 3). Reason: it is the only design with a validity proof for this two-step estimator (it needs E(z⁴) < ∞). An earlier reason, that VaR is conditional on the observed past, was dropped as wrong: the recursive design also uses the observed returns for σ_{n+1}.
+- **Alternatives:**
+  - The recursive design is not used: there is no proof, it gave similar coverage, and the student removed it from the comparison.
+  - Circular block bootstrap (blocks of 18 ≈ n^{1/3}): a check for the clustering of tail breaches in the residuals (Christoffersen IND p = .019 and .031).
+  - Heavy-tail variant (empirical body, Pareto tails beyond the 2.5% order statistics): added at the student's request, as our own variant with no proof.
+  - Subsample bootstrap (Spierdijk, 2016; ℓ = 443): the alternative that stays valid if E(z⁴) = ∞, but it is 4–5 times longer and unstable across seeds 1–5.
+- **Interval:** reversed tails (quantiles of VaR*) rather than basic, because of better coverage in our simulation and in Beutner et al. Trade-off: the course notes call these "naive" and "percentile" respectively and recommend the latter.
+- **Infinite fourth moment:** simulation with 6 innovation laws, 400 samples × 199 replications, θ₀ = (.048, .069, .921). The fixed design covers 90–95% except when gains have a much heavier tail (48%). It stays the main method because the residuals have the heavier loss tail: skewness −.14, Hill 3.51 for losses against 4.02 for gains at 2.5%.
+- **Links to Parts 1–2, from the review in the final session:**
+  - Part 2's GJR-t gives 5.22% and 3.15% for the same day, inside both intervals. Computed from saved Part 2 parameters and the last filtered variance; the same recursion reproduces Part 2's stored VaR for 18 December.
+  - Part 1's infinite fourth moment refers to returns, not z_t, and Part 2's ν̂ = 5.53 implies a finite E(z⁴).
+  - The Gaussian VaR is linked to Part 1's heavy tails and Part 2's t quantile.
+- **Literature cited in the paper:** only Beutner et al. and Spierdijk. Hall and Yao (2003) was removed (only its abstract was read), as was a second Beutner remark.
+- **Figure 13:** the student chose the histogram with the numbers and the Gaussian line; the method-comparison figure stays out of the paper.
+- **Limitations:**
+  - The intervals cover estimation error only, given GARCH(1,1).
+  - Leverage remains in the residuals (Corr(ẑ_t, ẑ²_{t+1}) = −.055), which also conflicts with the i.i.d. assumption.
+  - The fixed design's validity is not guaranteed if E(z⁴) = ∞.
+  - Several diagnostics quoted in the text were computed ad hoc, not by a saved script (README lists them).
+  - The data end on 18 December 2026, after the brief's 16 December deadline; raised with the student, not resolved.

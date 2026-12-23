@@ -1,0 +1,44 @@
+{
+  "mode": "simulate",
+  "reps": 199,
+  "seed": 20261222,
+  "samples": 400,
+  "n": 5528,
+  "theta0": [
+    0.048,
+    0.069,
+    0.921
+  ],
+  "tail_fraction": 0.025,
+  "block_length": "round(n^(1/3))",
+  "subsample_length": 443,
+  "innovations": {
+    "normal": [
+      "inf",
+      1.0
+    ],
+    "t6": [
+      "6",
+      1.0
+    ],
+    "t3": [
+      "3",
+      1.0
+    ],
+    "loss_skew_t3": [
+      "3",
+      0.6666666666666666
+    ],
+    "strong_loss_skew_t3": [
+      "3",
+      0.2
+    ],
+    "strong_gain_skew_t3": [
+      "3",
+      5.0
+    ]
+  },
+  "confidence": 0.95,
+  "code_sha256": "4e5eeb16b96bd8732d52667cddaeb9f7591b9eccb30e0d984ba39180ca3b0834",
+  "core_sha256": "670642772f16c673da95bacd89c03b15fdbb1c8953f188429d00a0fa100b61f7"
+}
